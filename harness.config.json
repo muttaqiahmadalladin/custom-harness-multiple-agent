@@ -1,44 +1,250 @@
 {
-  "maxDepth": 2,
-  "maxChildren": 4,
-  "maxNodes": 20,
+  "preset": "glm-opus",
   "policy": "auto",
-  "nodeTimeoutSec": 600,
-  "runTimeoutSec": 1800,
-  "preset": "high-to-low",
-
+  "checkOrchestrators": true,
+  "limits": {
+    "maxDepth": 2,
+    "maxDelegations": 4,
+    "maxNodes": 16,
+    "maxAttempts": 2,
+    "nodeTimeoutSec": 600,
+    "runTimeoutSec": 2400
+  },
+  "profiles": {
+    "glm": {
+      "backend": "opencode",
+      "model": "opencode/glm-5.3",
+      "variant": "low",
+      "note": "GLM 5.3, low reasoning"
+    },
+    "glm-high": {
+      "backend": "opencode",
+      "model": "opencode/glm-5.3",
+      "variant": "high"
+    },
+    "glm-flash": {
+      "backend": "opencode",
+      "model": "opencode/glm-5.3-flash",
+      "variant": "low"
+    },
+    "kimi": {
+      "backend": "opencode",
+      "model": "opencode/kimi-k3.1-pro",
+      "variant": "low"
+    },
+    "qwen-max": {
+      "backend": "opencode",
+      "model": "opencode/qwen3.8-max",
+      "variant": "low"
+    },
+    "deepseek-pro": {
+      "backend": "opencode",
+      "model": "opencode/deepseek-v4-pro",
+      "variant": "high"
+    },
+    "opus-low": {
+      "backend": "opencode",
+      "model": "opencode/claude-opus-5-5",
+      "variant": "low",
+      "note": "Opus 5.5 via OpenCode, file + web tools"
+    },
+    "opus-low-slim": {
+      "backend": "opencode-slim",
+      "model": "opencode/claude-opus-5-5",
+      "variant": "low",
+      "note": "Opus 5.5, no tools, minimal prompt"
+    },
+    "sonnet-low": {
+      "backend": "opencode",
+      "model": "opencode/claude-sonnet-5-5",
+      "variant": "low"
+    },
+    "sonnet-low-slim": {
+      "backend": "opencode-slim",
+      "model": "opencode/claude-sonnet-5-5",
+      "variant": "low"
+    },
+    "gpt-5.5-none": {
+      "backend": "opencode",
+      "model": "opencode/gpt-5.5",
+      "variant": "none"
+    },
+    "gpt-5.4-none": {
+      "backend": "opencode-slim",
+      "model": "opencode/gpt-5.4",
+      "variant": "none"
+    },
+    "cc-opus-low": {
+      "backend": "claude-code",
+      "model": "opus",
+      "effort": "low",
+      "note": "Claude Code (your Claude login), Opus, low effort (can orchestrate)"
+    },
+    "cc-opus-ultracode": {
+      "backend": "claude-code",
+      "model": "opus",
+      "effort": "ultracode",
+      "note": "Claude Code Ultracode: runs its own workflow subagents (implies xhigh effort)"
+    },
+    "cc-sonnet-low": {
+      "backend": "claude-code",
+      "model": "sonnet",
+      "effort": "low",
+      "note": "Claude Code Sonnet, low effort (can orchestrate)"
+    },
+    "cc-haiku-low": {
+      "backend": "claude-code",
+      "model": "haiku",
+      "effort": "low",
+      "note": "Claude Code Haiku, low effort"
+    },
+    "free-flint": {
+      "backend": "opencode",
+      "model": "opencode/flint-40b-free",
+      "variant": "low",
+      "note": "free"
+    },
+    "free-flint-slim": {
+      "backend": "opencode-slim",
+      "model": "opencode/flint-40b-free",
+      "variant": "low",
+      "note": "free"
+    },
+    "free-deepseek": {
+      "backend": "opencode-slim",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "variant": "low",
+      "note": "free"
+    },
+    "free-pickle": {
+      "backend": "opencode-slim",
+      "model": "opencode/big-pickle",
+      "note": "free"
+    },
+    "mock-orchestrator": {
+      "backend": "mock",
+      "model": "mock",
+      "note": "no model: splits into 3 parts, retries push-backs"
+    },
+    "mock-leaf": {
+      "backend": "mock",
+      "model": "mock",
+      "note": "no model: canned answers, some push back on attempt 1"
+    }
+  },
+  "checkers": {
+    "jev": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "none",
+      "note": "TypeSafe Jev (needs TYPESAFE_API_KEY)"
+    },
+    "jev-or-free": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "free-llm",
+      "note": "Jev, or a free LLM if no Jev key"
+    },
+    "jev-or-haiku": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "claude-haiku",
+      "note": "Jev, or Claude Haiku if no Jev key"
+    },
+    "glm-flash": {
+      "type": "llm",
+      "profile": "glm-flash"
+    },
+    "free-llm": {
+      "type": "llm",
+      "profile": "free-deepseek"
+    },
+    "claude-haiku": {
+      "type": "llm",
+      "profile": "cc-haiku-low"
+    },
+    "none": {
+      "type": "none"
+    }
+  },
   "presets": {
-    "uniform-low": {
-      "description": "Every node: same model, low reasoning",
-      "levels": [{ "model": "opencode/flint-40b-free", "variant": "low" }]
+    "glm-opus": {
+      "description": "GLM orchestrates, Opus (low) leaves with tools, Jev checks",
+      "orchestrator": "glm",
+      "leaf": "opus-low",
+      "checker": "jev"
     },
-    "uniform-high": {
-      "description": "Every node: same model, high reasoning",
-      "levels": [{ "model": "opencode/flint-40b-free", "variant": "high" }]
+    "glm-opus-slim": {
+      "description": "GLM orchestrates, slim Opus (low) leaves, Jev checks",
+      "orchestrator": "glm",
+      "leaf": "opus-low-slim",
+      "checker": "jev"
     },
-    "high-to-low": {
-      "description": "Strong planner at the root, cheaper workers below",
-      "levels": [
-        { "model": "opencode/flint-40b-free", "variant": "max" },
-        { "model": "opencode/flint-40b-free", "variant": "medium" },
-        { "model": "opencode/flint-40b-free", "variant": "low" }
-      ]
+    "glm-sonnet": {
+      "description": "GLM orchestrates, Sonnet (low) leaves",
+      "orchestrator": "glm",
+      "leaf": "sonnet-low",
+      "checker": "jev"
     },
-    "low-to-high": {
-      "description": "Cheap router at the root, strong workers below",
-      "levels": [
-        { "model": "opencode/flint-40b-free", "variant": "low" },
-        { "model": "opencode/flint-40b-free", "variant": "medium" },
-        { "model": "opencode/flint-40b-free", "variant": "max" }
-      ]
+    "glm-gpt": {
+      "description": "GLM orchestrates, GPT-5.5 (no reasoning) leaves",
+      "orchestrator": "glm",
+      "leaf": "gpt-5.5-none",
+      "checker": "jev"
     },
-    "mixed-models": {
-      "description": "Different model families per depth",
-      "levels": [
-        { "model": "opencode/seaglass-alpha-free", "variant": "high" },
-        { "model": "opencode/deepseek-v4.1-flash-free", "variant": "low" },
-        { "model": "opencode/big-pickle" }
-      ]
+    "glm-claude-code": {
+      "description": "GLM orchestrates, Claude Code Opus (low) leaves",
+      "orchestrator": "glm",
+      "leaf": "cc-opus-low",
+      "checker": "jev"
+    },
+    "glm-ultracode": {
+      "description": "GLM orchestrates, Claude Code Ultracode leaves (experimental)",
+      "orchestrator": "glm",
+      "leaf": "cc-opus-ultracode",
+      "checker": "jev"
+    },
+    "glm-mixed-depth": {
+      "description": "Depth 1 uses Kimi orchestrators and Sonnet leaves; every other depth uses GLM and Opus",
+      "orchestrator": "glm",
+      "leaf": "opus-low",
+      "checker": "jev",
+      "byDepth": {
+        "1": {
+          "orchestrator": "kimi",
+          "leaf": "sonnet-low"
+        }
+      }
+    },
+    "claude-all": {
+      "description": "Everything on your Claude login: Sonnet (low) orchestrates, Opus (low) leaves, Jev checks (Haiku if no Jev key)",
+      "orchestrator": "cc-sonnet-low",
+      "leaf": "cc-opus-low",
+      "checker": "jev-or-haiku"
+    },
+    "claude-ultracode": {
+      "description": "Sonnet orchestrates, Opus Ultracode leaves (experimental, xhigh effort)",
+      "orchestrator": "cc-sonnet-low",
+      "leaf": "cc-opus-ultracode",
+      "checker": "jev-or-haiku"
+    },
+    "claude-cheap": {
+      "description": "Haiku orchestrates, Haiku leaves: cheapest test of the Claude path",
+      "orchestrator": "cc-haiku-low",
+      "leaf": "cc-haiku-low",
+      "checker": "jev-or-haiku"
+    },
+    "mock": {
+      "description": "No models at all: tests the harness plumbing",
+      "orchestrator": "mock-orchestrator",
+      "leaf": "mock-leaf",
+      "checker": "none"
+    },
+    "free": {
+      "description": "All free models, for testing the plumbing",
+      "orchestrator": "free-flint",
+      "leaf": "free-flint-slim",
+      "checker": "jev-or-free"
     }
   }
 }

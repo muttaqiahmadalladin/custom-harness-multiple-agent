@@ -1,27 +1,32 @@
 #!/usr/bin/env node
-// Tree harness CLI.
+// Tree harness CLI (V2).
 //
-//   node harness.mjs run "task text" [options]
-//   node harness.mjs run --task-file tasks/example.md [options]
-//   node harness.mjs sweep --task-file tasks/example.md --presets high-to-low,low-to-high [--repeat 2] [options]
+//   node harness.mjs run "task" [options]
+//   node harness.mjs run --task-file tasks/x.md [options]
+//   node harness.mjs sweep --task-file tasks/x.md --presets glm-opus,glm-gpt [--repeat 2]
 //   node harness.mjs show [runDir|latest]
-//   node harness.mjs presets
+//   node harness.mjs presets | profiles
 //
-// Options (override harness.config.json):
-//   --preset NAME          per-depth model/reasoning preset
-//   --levels SPEC          custom levels instead of a preset: "model:variant,model:variant,..." (index = depth; last repeats)
-//   --max-depth N          0 = a single agent, no delegation
-//   --max-children N       max subagents per node
-//   --max-nodes N          max agents in the whole run (root included)
-//   --policy auto|always   auto: node decides whether to delegate; always: must delegate until max depth
-//   --timeout SEC          per-agent timeout (own working time; waiting on subagents does not count)
-//   --run-timeout SEC      wall-clock limit for the whole run
-//   --name TEXT            tag added to the run folder name
+// Options (override harness.config.json and the preset):
+//   --preset NAME            orchestrator + leaf + checker bundle
+//   --orchestrator PROFILE   profile for orchestrators (see `profiles`)
+//   --leaf PROFILE           profile for leaves
+//   --checker NAME           jev | jev-or-free | glm-flash | free-llm | none
+//   --max-depth N            0 = one agent does everything (baseline)
+//   --max-delegations N      delegate calls per orchestrator, retries included
+//   --max-nodes N            agents in the whole run
+//   --max-attempts N         attempts per subtask (1 = no push-back retries)
+//   --policy auto|always     always = orchestrators must use sub-orchestrators until max depth
+//   --timeout SEC            per agent, own working time
+//   --run-timeout SEC        whole run
+//   --no-check-orchestrators only check leaves
+//   --name TEXT              tag for the run folder
 
+import "./lib/env.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { parseArgs } from "node:util"
-import { HARNESS_ROOT, resolveConfig, parseLevels, readNodes, loadBaseConfig } from "./lib/tree.mjs"
+import { HARNESS_ROOT, resolveConfig, readNodes, loadBaseConfig } from "./lib/tree.mjs"
 import { RUNS, createRun, executeRun, renderTree, short, secs, fmtTok, oneLine, stamp } from "./lib/run.mjs"
 
 const { values: opt, positionals } = parseArgs({
@@ -29,13 +34,17 @@ const { values: opt, positionals } = parseArgs({
   options: {
     preset: { type: "string" },
     presets: { type: "string" },
-    levels: { type: "string" },
+    orchestrator: { type: "string" },
+    leaf: { type: "string" },
+    checker: { type: "string" },
     "max-depth": { type: "string" },
-    "max-children": { type: "string" },
+    "max-delegations": { type: "string" },
     "max-nodes": { type: "string" },
+    "max-attempts": { type: "string" },
     policy: { type: "string" },
     timeout: { type: "string" },
     "run-timeout": { type: "string" },
+    "no-check-orchestrators": { type: "boolean" },
     "task-file": { type: "string" },
     repeat: { type: "string" },
     name: { type: "string" },
@@ -45,17 +54,25 @@ const { values: opt, positionals } = parseArgs({
 
 const [cmd, ...rest] = positionals
 const num = (v) => (v === undefined ? undefined : Number(v))
+const log = (...a) => console.log(...a)
+const die = (m) => (console.error(m), process.exit(1))
 
 function overrides(extra = {}) {
   return {
     preset: opt.preset,
-    levels: opt.levels ? parseLevels(opt.levels) : undefined,
-    maxDepth: num(opt["max-depth"]),
-    maxChildren: num(opt["max-children"]),
-    maxNodes: num(opt["max-nodes"]),
+    orchestrator: opt.orchestrator,
+    leaf: opt.leaf,
+    checker: opt.checker,
     policy: opt.policy,
-    nodeTimeoutSec: num(opt.timeout),
-    runTimeoutSec: num(opt["run-timeout"]),
+    checkOrchestrators: opt["no-check-orchestrators"] ? false : undefined,
+    limits: {
+      maxDepth: num(opt["max-depth"]),
+      maxDelegations: num(opt["max-delegations"]),
+      maxNodes: num(opt["max-nodes"]),
+      maxAttempts: num(opt["max-attempts"]),
+      nodeTimeoutSec: num(opt.timeout),
+      runTimeoutSec: num(opt["run-timeout"]),
+    },
     ...extra,
   }
 }
@@ -63,46 +80,34 @@ function overrides(extra = {}) {
 function readTask() {
   if (opt["task-file"]) return fs.readFileSync(opt["task-file"], "utf8")
   const t = rest.join(" ").trim()
-  if (!t) die("Give a task: run \"task text\" or --task-file FILE")
+  if (!t) die('Give a task: run "task text" or --task-file FILE')
   return t
 }
 
-function die(msg) {
-  console.error(msg)
-  process.exit(1)
-}
-
-// ---------- run ----------
-
 async function runOnce(task, cfg, { quiet = false } = {}) {
-  const runDir = createRun(task, cfg, { custom: !!opt.levels, name: opt.name })
-
+  const runDir = createRun(task, cfg, { name: opt.name })
+  const L = cfg.limits
   log(`run   ${path.relative(HARNESS_ROOT, runDir)}`)
-  log(`tree  maxDepth=${cfg.maxDepth} maxChildren=${cfg.maxChildren} maxNodes=${cfg.maxNodes} policy=${cfg.policy}`)
-  cfg.levels.forEach((l, i) => log(`  depth ${i}${i === cfg.levels.length - 1 ? "+" : " "}  ${l.model}${l.variant ? ` (${l.variant})` : ""}`))
-  log("")
+  log(`roles orchestrator=${cfg.orchestrator}  leaf=${cfg.leaf}  checker=${cfg.checker}${Object.keys(cfg.byDepth).length ? `  byDepth=${JSON.stringify(cfg.byDepth)}` : ""}`)
+  log(`tree  depth≤${L.maxDepth} delegations≤${L.maxDelegations} agents≤${L.maxNodes} attempts≤${L.maxAttempts} policy=${cfg.policy}\n`)
 
-  // live progress: poll node files written by every process in the tree
   const seen = new Map()
   const tick = () => {
     for (const n of readNodes(runDir)) {
-      if (seen.get(n.id) === n.status) continue
-      seen.set(n.id, n.status)
+      const key = n.verdict ?? n.status
+      if (seen.get(n.id) === key) continue
+      seen.set(n.id, key)
       if (quiet) continue
       const pad = "  ".repeat(n.depth)
-      const what = n.label ?? oneLine(n.task, 70)
-      if (n.status === "running") log(`${pad}▶ ${n.id} [${short(n)}] ${what}`)
-      else log(`${pad}${n.status === "done" ? "✓" : "✗"} ${n.id} ${n.status} ${secs(n.durationMs)} ${fmtTok(n.tokens)}${n.error ? `  ${oneLine(n.error, 80)}` : ""}`)
+      const role = n.role === "orchestrator" ? "◆" : "●"
+      if (n.status === "running") log(`${pad}▶ ${n.id} ${role} [${short(n)}]${n.attempt > 1 ? ` retry of ${n.retryOf}` : ""} ${n.label ?? oneLine(n.briefFields?.goal ?? n.brief, 70)}`)
+      else if (n.status === "checking") log(`${pad}? ${n.id} checking…`)
+      else log(`${pad}${{ success: "✓", not_success: "◐", error: "✗" }[n.verdict] ?? "·"} ${n.id} ${n.verdict}${n.selfStatus && n.selfStatus !== "success" ? ` (self: ${n.selfStatus})` : ""}${n.check ? ` [${n.check.by}: ${n.check.verdict}]` : ""} ${secs(n.durationMs)} ${fmtTok(n.tokens)}${n.error ? `  ${oneLine(n.error, 90)}` : ""}`)
     }
   }
   const poll = setInterval(tick, 1000)
-
-  // the tree runs in its own process group, so Ctrl-C has to be forwarded
   const ac = new AbortController()
-  const onInt = () => {
-    log("\nstopping the tree…")
-    ac.abort()
-  }
+  const onInt = () => (log("\nstopping the tree…"), ac.abort())
   process.once("SIGINT", onInt)
   const { root, summary } = await executeRun(runDir, { abort: ac.signal })
   process.off("SIGINT", onInt)
@@ -111,26 +116,17 @@ async function runOnce(task, cfg, { quiet = false } = {}) {
   return { runDir, root, summary }
 }
 
-const log = (...a) => console.log(...a)
-
-function resolveRunDir(arg) {
-  if (arg && arg !== "latest") return path.resolve(arg)
-  const all = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((d) => fs.existsSync(path.join(RUNS, d, "config.json"))).sort() : []
-  if (!all.length) die("No runs yet.")
-  return path.join(RUNS, all.at(-1))
-}
-
-// ---------- commands ----------
-
 if (cmd === "run") {
   const cfg = resolveConfig(overrides())
   const { runDir, root, summary } = await runOnce(readTask(), cfg)
   log("\n──────── tree ────────")
   log(fs.readFileSync(path.join(runDir, "tree.txt"), "utf8"))
   log("──────── output ────────")
-  log(root.output ?? `(no output: ${root.status}${root.error ? ` ${root.error}` : ""})`)
+  log(root.output ?? `(no output: ${root.error ?? root.status})`)
   log("\n──────── summary ────────")
-  log(`${summary.nodes} agents, deepest level ${summary.deepest}, ${summary.failed} not done, ${summary.wallSec}s, ${fmtTok(summary.tokens)}, $${summary.cost.toFixed(4)}`)
+  const v = summary.verdicts
+  log(`root: ${summary.verdict}. ${summary.nodes} agents (${summary.leaves} leaves), ${v.success} success / ${v.not_success} not success / ${v.error} error, ${summary.pushBacks} push-backs, ${summary.retries} retries`)
+  log(`${summary.wallSec}s, ${fmtTok(summary.tokens)}, cost $${summary.cost.total.toFixed(4)} (orchestrators $${summary.cost.orchestrator.toFixed(4)}, leaves $${summary.cost.leaf.toFixed(4)}, checker $${summary.cost.checker.toFixed(4)})`)
   log(`saved to ${path.relative(HARNESS_ROOT, runDir)}`)
 } else if (cmd === "sweep") {
   const task = readTask()
@@ -140,7 +136,7 @@ if (cmd === "run") {
   for (const preset of presets) {
     for (let r = 1; r <= repeat; r++) {
       log(`\n===== ${preset}  (${r}/${repeat}) =====`)
-      const cfg = resolveConfig(overrides({ preset, levels: undefined }))
+      const cfg = resolveConfig(overrides({ preset, orchestrator: undefined, leaf: undefined }))
       const { runDir, summary } = await runOnce(task, cfg, { quiet: opt.quiet })
       rows.push({ preset, rep: r, run: path.relative(HARNESS_ROOT, runDir), ...summary })
     }
@@ -148,33 +144,24 @@ if (cmd === "run") {
   const out = path.join(RUNS, `sweep-${stamp()}.json`)
   fs.writeFileSync(out, JSON.stringify(rows, null, 2))
   log("\n──────── sweep ────────")
-  console.table(
-    rows.map((r) => ({
-      preset: r.preset,
-      rep: r.rep,
-      status: r.status,
-      agents: r.nodes,
-      deepest: r.deepest,
-      failed: r.failed,
-      sec: r.wallSec,
-      outTok: r.tokens.output,
-      thinkTok: r.tokens.reasoning,
-      cost: Number(r.cost.toFixed(4)),
-    })),
-  )
-  log(`outputs are in each run's output.md; table saved to ${path.relative(HARNESS_ROOT, out)}`)
+  console.table(rows.map((r) => ({ preset: r.preset, rep: r.rep, root: r.verdict, agents: r.nodes, ok: r.verdicts.success, notOk: r.verdicts.not_success, err: r.verdicts.error, pushBacks: r.pushBacks, sec: r.wallSec, cost: Number(r.cost.total.toFixed(4)) })))
+  log(`table saved to ${path.relative(HARNESS_ROOT, out)}`)
 } else if (cmd === "show") {
-  const runDir = resolveRunDir(rest[0])
+  const all = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((d) => fs.existsSync(path.join(RUNS, d, "config.json"))).sort() : []
+  const runDir = rest[0] && rest[0] !== "latest" ? path.resolve(rest[0]) : all.length ? path.join(RUNS, all.at(-1)) : die("No runs yet.")
   log(path.relative(HARNESS_ROOT, runDir) + "\n")
   log(renderTree(readNodes(runDir)))
   const s = path.join(runDir, "summary.json")
-  if (fs.existsSync(s)) log(JSON.stringify(JSON.parse(fs.readFileSync(s, "utf8")), null, 2))
+  if (fs.existsSync(s)) log(fs.readFileSync(s, "utf8"))
 } else if (cmd === "presets") {
   const base = loadBaseConfig()
   for (const [name, p] of Object.entries(base.presets)) {
-    log(`${name}${name === base.preset ? "  (default)" : ""}  ${p.description ?? ""}`)
-    p.levels.forEach((l, i) => log(`  depth ${i}${i === p.levels.length - 1 ? "+" : " "}  ${l.model}${l.variant ? ` (${l.variant})` : ""}`))
+    log(`${name}${name === base.preset ? "  (default)" : ""}\n  ${p.description ?? ""}\n  orchestrator=${p.orchestrator} leaf=${p.leaf} checker=${p.checker}${p.byDepth ? ` byDepth=${JSON.stringify(p.byDepth)}` : ""}`)
   }
+} else if (cmd === "profiles") {
+  const base = loadBaseConfig()
+  for (const [name, p] of Object.entries(base.profiles)) log(`${name.padEnd(20)} ${p.backend.padEnd(14)} ${p.model}${p.variant ? ` (${p.variant})` : ""}${p.effort ? ` effort=${p.effort}` : ""}${p.note ? `  ${p.note}` : ""}`)
+  log("\ncheckers: " + Object.keys(base.checkers).join(", "))
 } else {
-  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 20).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
+  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 26).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
 }

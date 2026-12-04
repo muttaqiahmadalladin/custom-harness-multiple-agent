@@ -1,67 +1,82 @@
 # Tree harness
 
-An agent/sub-agent harness built on [OpenCode](https://opencode.ai). Every node in the tree is its own `opencode run` process. A node either does its task itself or splits it, hands the pieces to children with the `spawn` tool, and combines what they return.
+A multi-agent tree harness on [OpenCode](https://opencode.ai) and Claude Code.
 
-- **Parents know their children's tasks; children never see their parent's task.** The only thing passed down is the task string the parent writes. The only thing passed up is the child's final answer.
-- **Every limit is a global setting:** `maxDepth`, `maxChildren` per node, `maxNodes` for the whole run, a per-agent timeout and a whole-run time limit. The `spawn` tool enforces these limits itself, not just the prompt. Nodes at `maxDepth` run as the `tree-leaf` agent, which doesn't have the tool at all.
-- **Each depth can use a different model and reasoning level.** `levels[d]` is the `{model, variant}` used at depth `d`, and the last entry repeats for deeper levels. This is how you run high→low, low→high, uniform or mixed-model trees.
-- **Two delegation policies:** `auto` (each node decides whether splitting helps) and `always` (each node must split until it reaches `maxDepth`).
+**Orchestrators** split a task, hand pieces to sandboxed subagents, review what comes back, push weak results back down, and merge. **Leaves** do the actual work, each in its own empty folder, seeing nothing but the brief their parent wrote. Every result comes back as **success**, **not success**, or **error**, judged by the agent itself plus an independent checker ([TypeSafe Jev](https://docs.typesafe.ai) or a cheap LLM).
+
+The design is in [docs/V2.md](docs/V2.md). V1 (free-form `spawn`, models per depth) is tagged `v1`.
+
+## Setup
+
+```bash
+npm install -g opencode-ai @anthropic-ai/claude-code   # the two agent runtimes
+opencode auth login                                     # OpenCode Zen / other providers (GLM, Opus, GPT… via OpenCode)
+claude auth login                                       # Claude Code profiles (cc-*) use your Claude login
+cp .env.example .env                                    # then set TYPESAFE_API_KEY for the Jev checker
+```
+
+Node 22+ is needed. There are no npm dependencies of its own.
 
 ## Web UI
 
 ```bash
-node server.mjs          # then open http://localhost:4317
+node server.mjs      # http://localhost:4317
 ```
 
-- **New run:** type the prompt, pick a preset or set a model and reasoning level for each depth, set the tree limits and the delegation policy, then press ⌘/Ctrl+Enter.
-- **Live tree:** each agent appears as a card when it starts. A card shows its id, status, model:reasoning (colored by depth), time and output tokens. Edges animate while a child is running. Drag the background to pan.
-- **Click an agent** to see the exact task its parent gave it, its output, its subagents, and an activity timeline: messages, tool calls, and every `spawn` with the task sent and the answer that came back.
-- **Stop** ends the whole tree. **Edit & rerun** copies the prompt and settings back into the composer. **Final output** shows the root's answer.
-
-The UI and the CLI share the same `runs/` folder, so CLI runs show up in the UI too.
+- **Compose:** pick a preset, or choose the orchestrator, leaf and checker profiles yourself. You can override models for specific depths and add custom profiles for any model. Set the limits (depth, delegations, agents, attempts, timeouts) and the sub-orchestrator policy. The readiness chips show whether Jev and Claude Code are usable.
+- **Watch:** the live tree shows ◆ orchestrators and ● leaves, each with its verdict, push-back tags (`blocked` / `too big`), retries (↻), checker result and confidence, and delegate count. Click an agent to see the exact brief it got, its self-report, the checker's call, its output, its sandbox, and every `delegate` call with the brief sent and the result returned.
+- **Stop** kills the whole tree. **Edit & rerun** copies the settings back into the composer.
 
 ## CLI
 
 ```bash
-node harness.mjs presets                                   # list presets
-node harness.mjs run "your task"                           # defaults from harness.config.json
-node harness.mjs run --task-file tasks/energy-briefing.md --preset low-to-high --max-depth 2
-node harness.mjs run "task" --levels "opencode/flint-40b-free:max,opencode/big-pickle" --policy always
-node harness.mjs sweep --task-file tasks/energy-briefing.md --presets high-to-low,low-to-high,uniform-high --repeat 2
+node harness.mjs presets                    # glm-opus, glm-gpt, claude-all, claude-ultracode, mock, …
+node harness.mjs profiles                   # every model profile and checker
+node harness.mjs run "task" --preset glm-opus
+node harness.mjs run --task-file tasks/energy-briefing.md --orchestrator glm --leaf opus-low-slim --checker jev --max-depth 2
+node harness.mjs run "task" --preset mock   # no models: exercises the plumbing
+node harness.mjs sweep --task-file tasks/energy-briefing.md --presets glm-opus,glm-gpt,claude-all --repeat 3
 node harness.mjs show latest
 ```
 
-`--max-depth 0` gives a single agent with no delegation, which works as a baseline.
+## Presets
 
-## What a run saves
+| preset | orchestrators | leaves | checker |
+|---|---|---|---|
+| `glm-opus` (default) | GLM 5.3 low | Opus 5.5 low, with tools | Jev |
+| `glm-opus-slim` | GLM 5.3 low | Opus 5.5 low, no tools | Jev |
+| `glm-sonnet` / `glm-gpt` | GLM 5.3 low | Sonnet 5.5 low / GPT-5.5 no reasoning | Jev |
+| `glm-claude-code` | GLM 5.3 low | Claude Code Opus, low effort | Jev |
+| `glm-ultracode` | GLM 5.3 low | Claude Code Opus, **Ultracode** | Jev |
+| `glm-mixed-depth` | GLM, Kimi at depth 1 | Opus, Sonnet at depth 1 | Jev |
+| `claude-all` | Claude Code Sonnet low | Claude Code Opus low | Jev, else Haiku |
+| `claude-ultracode` | Claude Code Sonnet low | Claude Code Opus Ultracode | Jev, else Haiku |
+| `claude-cheap` | Claude Code Haiku | Claude Code Haiku | Jev, else Haiku |
+| `mock` | mock | mock | none |
+| `free` | free OpenCode models | free OpenCode models | Jev, else free LLM |
+
+`glm-*` and `opus-*` OpenCode profiles need OpenCode Zen balance. `cc-*` profiles use your Claude subscription.
+
+## Run records
 
 Each run is saved to `runs/<time>-<preset>-d<depth>-<policy>/`:
 
 | file | contents |
 |---|---|
-| `config.json` | the resolved settings used for this run |
-| `task.md`, `output.md` | the root task and the final answer |
-| `tree.txt` | the tree: each node's model:variant, time, tokens and task |
-| `summary.json` | totals, plus agents / tokens / time per depth |
-| `nodes/<id>/node.json` | one node: its task, output, model, variant, tokens, cost, tool calls, status |
-| `nodes/<id>/events.jsonl` | OpenCode's raw event stream for that node |
-| `workspace/` | a working folder shared by all nodes in the run |
-
-Node ids show where a node sits in the tree: `0` is the root, `0.2` is its second child, `0.2.1` is that child's first child.
+| `config.json` | resolved settings, including the exact profiles used |
+| `task.md`, `output.md` | your prompt and the root's merged answer |
+| `tree.txt` | the tree with verdicts, self-reports and checker results |
+| `summary.json` | verdict counts, push-backs, retries, tokens, and cost by role (orchestrator / leaf / checker) and by depth |
+| `nodes/<id>/node.json` | one agent: brief, structured brief fields, role, profile, verdict, self-report, check, output, tokens, cost |
+| `nodes/<id>/events.jsonl` | the raw event stream (OpenCode JSON or Claude Code stream-json) |
+| `nodes/<id>/files/` | anything the agent wrote in its sandbox |
 
 ## Files
 
-- `harness.config.json`: default limits, policy and presets. Add your own presets here.
-- `server.mjs`, `ui/index.html`: the web UI (no dependencies).
-- `lib/run.mjs`: creates and runs a run, writes summaries, lists runs.
-- `lib/tree.mjs`: runs a node, builds its prompt, enforces the limits, records the node.
-- `.opencode/tool/spawn.ts`: the `spawn` tool that nodes call.
-- `.opencode/agent/tree-node.md`, `tree-leaf.md`: the system prompts and permissions for nodes. Bash and OpenCode's built-in `task` subagents are turned off.
-
-## Notes
-
-- **Timeouts:** `nodeTimeoutSec` counts only an agent's own working time. Time spent waiting on subagents doesn't count, so a parent isn't killed for having slow children. `runTimeoutSec` is a wall-clock limit for the whole tree.
-- **Context leaks through the task text:** children never get the parent's task, but parents often paste context into the briefs they write (for example "You are helping plan a trip to Lisbon…"). That's the parent's choice, and you can see it in each agent's "Task it was given".
-
-- The default presets use OpenCode's free models, because the OpenCode balance on this account is empty. To use paid models, put `anthropic/...`, `openai/...` or `azure/...` models in the presets once those providers are signed in (`opencode auth login -p anthropic`).
-- `node harness.mjs show` lists a node's `spawn` count as the number of times it called the tool. That count includes calls refused by a limit.
+- `harness.config.json`: profiles, checkers, presets, default limits
+- `lib/tree.mjs`: roles, briefs, prompts, status parsing, verdicts, `delegate`, limits
+- `lib/backends.mjs`: the OpenCode / OpenCode slim / Claude Code / mock runners, with fail-fast on API errors
+- `lib/checker.mjs`: the Jev and LLM checkers
+- `lib/mcp-delegate.mjs`: the `delegate` tool as an MCP server, for Claude Code orchestrators
+- `lib/run.mjs`: run lifecycle and summaries; `server.mjs` + `ui/index.html`: the web UI; `harness.mjs`: the CLI
+- `opencode-config/`: the OpenCode agents (`tree-orchestrator`, `tree-leaf`, `tree-leaf-slim`) and the `delegate` tool
