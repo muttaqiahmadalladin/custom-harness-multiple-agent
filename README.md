@@ -47,6 +47,7 @@ node harness.mjs runtimes                   # which runtimes are ready
 node harness.mjs endpoints                  # probe model servers and list their models
 node harness.mjs run "task" --preset local-small
 node harness.mjs run "task" --orchestrator glm --leaf native@ollama:qwen3:4b#none   # inline profile spec
+node harness.mjs run "task" --orchestrator deepseek-pro --orchestrator-at 1=glm-flash --leaf opus-low --max-depth 2   # per-depth models
 node harness.mjs run "task" --preset glm-opus
 node harness.mjs run --task-file tasks/energy-briefing.md --orchestrator glm --leaf opus-low-slim --checker jev --max-depth 2
 node harness.mjs run "task" --preset mock   # no models: exercises the plumbing
@@ -63,6 +64,7 @@ node harness.mjs show latest
 | `glm-sonnet` / `glm-gpt` | GLM 5.3 low | Sonnet 5.5 low / GPT-5.5 no reasoning | Jev |
 | `glm-claude-code` | GLM 5.3 low | Claude Code Opus, low effort | Jev |
 | `glm-ultracode` | GLM 5.3 low | Claude Code Opus, **Ultracode** | Jev |
+| `deepseek-glmflash-opus` | DeepSeek V4 Pro at depth 0, GLM 5.3 Flash at depth 1 | Opus 5.5 low | Jev |
 | `glm-mixed-depth` | GLM, Kimi at depth 1 | Opus, Sonnet at depth 1 | Jev |
 | `claude-all` | Claude Code Sonnet low | Claude Code Opus low | Jev, else Haiku |
 | `claude-ultracode` | Claude Code Sonnet low | Claude Code Opus Ultracode | Jev, else Haiku |

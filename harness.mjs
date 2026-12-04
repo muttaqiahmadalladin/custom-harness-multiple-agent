@@ -13,6 +13,8 @@
 //   --orchestrator PROFILE   profile for orchestrators (see `profiles`), or an inline spec:
 //   --leaf PROFILE             runtime[@endpoint]:model[#reasoning][+notools]
 //                              e.g. native@ollama:qwen3:1.7b#none   claude-code@ollama:glm-4.7-flash
+//   --orchestrator-at D=PROFILE   orchestrators at depth D use PROFILE (repeatable)
+//   --leaf-at D=PROFILE           leaves at depth D use PROFILE (repeatable)
 //   --checker NAME           jev | jev-or-local | local-llm | glm-flash | none | …
 //   --max-depth N            0 = one agent does everything (baseline)
 //   --max-delegations N      delegate calls per orchestrator, retries included
@@ -40,6 +42,8 @@ const { values: opt, positionals } = parseArgs({
     presets: { type: "string" },
     orchestrator: { type: "string" },
     leaf: { type: "string" },
+    "orchestrator-at": { type: "string", multiple: true },
+    "leaf-at": { type: "string", multiple: true },
     checker: { type: "string" },
     "max-depth": { type: "string" },
     "max-delegations": { type: "string" },
@@ -61,8 +65,21 @@ const num = (v) => (v === undefined ? undefined : Number(v))
 const log = (...a) => console.log(...a)
 const die = (m) => (console.error(m), process.exit(1))
 
+// --orchestrator-at 1=glm-flash --leaf-at 2=opus-low  →  { "1": { orchestrator: "glm-flash" }, "2": { leaf: "opus-low" } }
+function byDepthFlags() {
+  const out = {}
+  for (const [flag, role] of [["orchestrator-at", "orchestrator"], ["leaf-at", "leaf"]])
+    for (const v of opt[flag] ?? []) {
+      const m = /^(\d+)=(.+)$/.exec(v)
+      if (!m) die(`--${flag} wants DEPTH=PROFILE, e.g. --${flag} 1=glm-flash (got "${v}")`)
+      ;(out[m[1]] ??= {})[role] = m[2]
+    }
+  return Object.keys(out).length ? out : undefined
+}
+
 function overrides(extra = {}) {
   return {
+    byDepth: byDepthFlags(),
     preset: opt.preset,
     orchestrator: opt.orchestrator,
     leaf: opt.leaf,
@@ -176,5 +193,5 @@ if (cmd === "run") {
     else for (const m of e.models) log(`    ${m.id}${m.params ? `  ${m.params}` : ""}${m.quant ? ` ${m.quant}` : ""}${m.size ? `  ${(m.size / 1e9).toFixed(1)} GB` : ""}${m.tools === false ? "  (no tool calling → text tools)" : ""}${m.thinking ? "  thinking" : ""}${m.contextLength ? `  ctx ${m.contextLength}` : ""}`)
   }
 } else {
-  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 29).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
+  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 31).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
 }

@@ -433,6 +433,20 @@
       "leaf": "fake-leaf",
       "checker": "fake-llm",
       "note": "native runtime against test/fake-llm.mjs"
+    },
+    "deepseek-glmflash-opus": {
+      "orchestrator": "deepseek-pro",
+      "leaf": "opus-low",
+      "byDepth": {
+        "1": {
+          "orchestrator": "glm-flash"
+        }
+      },
+      "checker": "jev",
+      "limits": {
+        "maxDepth": 2
+      },
+      "description": "Depth 0 DeepSeek V4 Pro orchestrates, depth 1 GLM 5.3 Flash orchestrates, Opus 5.5 low leaves"
     }
   }
 }
