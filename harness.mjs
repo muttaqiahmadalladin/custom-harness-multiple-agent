@@ -1,17 +1,19 @@
 #!/usr/bin/env node
-// Tree harness CLI (V2).
+// Tree harness CLI (V3).
 //
 //   node harness.mjs run "task" [options]
 //   node harness.mjs run --task-file tasks/x.md [options]
 //   node harness.mjs sweep --task-file tasks/x.md --presets glm-opus,glm-gpt [--repeat 2]
 //   node harness.mjs show [runDir|latest]
-//   node harness.mjs presets | profiles
+//   node harness.mjs presets | profiles | runtimes
+//   node harness.mjs endpoints               probe local/remote model servers and list their models
 //
 // Options (override harness.config.json and the preset):
 //   --preset NAME            orchestrator + leaf + checker bundle
-//   --orchestrator PROFILE   profile for orchestrators (see `profiles`)
-//   --leaf PROFILE           profile for leaves
-//   --checker NAME           jev | jev-or-free | glm-flash | free-llm | none
+//   --orchestrator PROFILE   profile for orchestrators (see `profiles`), or an inline spec:
+//   --leaf PROFILE             runtime[@endpoint]:model[#reasoning][+notools]
+//                              e.g. native@ollama:qwen3:1.7b#none   claude-code@ollama:glm-4.7-flash
+//   --checker NAME           jev | jev-or-local | local-llm | glm-flash | none | …
 //   --max-depth N            0 = one agent does everything (baseline)
 //   --max-delegations N      delegate calls per orchestrator, retries included
 //   --max-nodes N            agents in the whole run
@@ -26,7 +28,9 @@ import "./lib/env.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { parseArgs } from "node:util"
-import { HARNESS_ROOT, resolveConfig, readNodes, loadBaseConfig } from "./lib/tree.mjs"
+import { HARNESS_ROOT, resolveConfig, readNodes, loadBaseConfig, specOf } from "./lib/tree.mjs"
+import { discoverAll } from "./lib/endpoints.mjs"
+import { describeRuntimes, readiness } from "./lib/runtimes/index.mjs"
 import { RUNS, createRun, executeRun, renderTree, short, secs, fmtTok, oneLine, stamp } from "./lib/run.mjs"
 
 const { values: opt, positionals } = parseArgs({
@@ -160,8 +164,17 @@ if (cmd === "run") {
   }
 } else if (cmd === "profiles") {
   const base = loadBaseConfig()
-  for (const [name, p] of Object.entries(base.profiles)) log(`${name.padEnd(20)} ${p.backend.padEnd(14)} ${p.model}${p.variant ? ` (${p.variant})` : ""}${p.effort ? ` effort=${p.effort}` : ""}${p.note ? `  ${p.note}` : ""}`)
+  for (const [name, p] of Object.entries(base.profiles)) log(`${name.padEnd(24)} ${specOf(p).padEnd(48)} ${p.note ?? ""}`)
   log("\ncheckers: " + Object.keys(base.checkers).join(", "))
+} else if (cmd === "runtimes") {
+  const ready = await readiness()
+  for (const [name, r] of Object.entries(describeRuntimes())) log(`${(ready[name]?.ok ? "✓ " : "✗ ") + name.padEnd(12)} ${r.describe}\n${" ".repeat(15)}endpoint: ${r.needsEndpoint ? "required" : "optional"} (${r.protocols.join(", ") || "none"}) · reasoning: ${r.reasoning.join(" ")} · ${ready[name]?.detail ?? ""}`)
+} else if (cmd === "endpoints") {
+  for (const e of await discoverAll(loadBaseConfig().endpoints)) {
+    log(`${e.ok ? "✓" : "✗"} ${e.name.padEnd(11)} ${e.kind.padEnd(9)} ${e.baseURL}  ${e.ok ? `${e.models.length} model(s), ${e.ms} ms` : e.error}`)
+    if (e.ok && !e.local && e.models.length > 12) log(`    (${e.models.length} models; showing none for hosted endpoints. Use any id from the provider's catalog.)`)
+    else for (const m of e.models) log(`    ${m.id}${m.params ? `  ${m.params}` : ""}${m.quant ? ` ${m.quant}` : ""}${m.size ? `  ${(m.size / 1e9).toFixed(1)} GB` : ""}${m.tools === false ? "  (no tool calling → text tools)" : ""}${m.thinking ? "  thinking" : ""}${m.contextLength ? `  ctx ${m.contextLength}` : ""}`)
+  }
 } else {
-  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 26).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
+  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 29).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
 }

@@ -72,7 +72,15 @@
   .pnote { font-size: 11.5px; color: var(--faint); grid-column: 2; margin-top: -5px; }
   .sub-h { font-size: 12px; color: var(--muted); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; }
   .od-row { display: grid; grid-template-columns: 64px minmax(0,1fr) minmax(0,1fr) 24px; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 12.5px; color: var(--muted); }
-  .cp-row { display: grid; grid-template-columns: minmax(0,.9fr) 120px minmax(0,1.3fr) 90px 24px; gap: 8px; align-items: center; margin-bottom: 7px; }
+  .cp-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) 24px; gap: 6px; align-items: center; margin-bottom: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; }
+  .cp-row .span2 { grid-column: span 2; }
+  .ep { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .ep-h { display: flex; align-items: center; gap: 6px; } .ep-h b { font-weight: 600; } .ep-h .u { color: var(--faint); font: 11px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .ep-err { color: var(--faint); font-size: 11.5px; margin-top: 3px; }
+  .ep-m { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 12px; } .ep-m .n { font: 11.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ep-m .d { color: var(--faint); font-size: 11px; white-space: nowrap; } .ep-m .sp { flex: 1; }
+  .mini { border: 1px solid var(--line-2); background: transparent; color: var(--muted); border-radius: 6px; font-size: 11px; padding: 1px 7px; cursor: pointer; white-space: nowrap; } .mini:hover { color: var(--text); border-color: var(--accent); }
+  .ep-new { display: grid; grid-template-columns: minmax(0,.8fr) 92px minmax(0,1.5fr) minmax(0,.8fr) auto 24px; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .live-box { font: 12px var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow: auto; }
   .link-btn { background: transparent; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--muted); padding: 5px 10px; font-size: 12.5px; }
   .link-btn:hover { color: var(--text); border-color: var(--muted); }
   .icon-btn { background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--faint); padding: 3px; line-height: 0; }
@@ -192,7 +200,7 @@
   <aside class="side">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="4.5" r="2.5" stroke="#a78bfa"/><circle cx="5.5" cy="13" r="2.3" stroke="#a78bfa"/><circle cx="18.5" cy="13" r="2.3" stroke="#34d399"/><circle cx="3.5" cy="20.5" r="1.8" stroke="#34d399"/><circle cx="8.5" cy="20.5" r="1.8" stroke="#34d399"/><path d="M10.6 6.6 6.8 11M13.4 6.6l3.8 4.4M4.8 15.2l-.8 3.5M6.3 15.2l1.5 3.5" stroke="#5d6573"/></svg>
-      Tree Harness <small>v2</small>
+      Tree Harness <small>v3</small>
     </div>
     <button class="new-btn" id="newBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New run</button>
     <h4>Runs</h4>
@@ -231,6 +239,7 @@
               <datalist id="modelList"></datalist>
             </div>
           </div>
+          <div>
           <div class="card">
             <h3>Tree limits</h3>
             <label class="field"><span>Max depth<small>0 = one agent does it all</small></span><input type="number" id="maxDepth" min="0" max="8"></label>
@@ -242,6 +251,13 @@
             <div style="font-size:13px;margin-top:12px">Sub-orchestrators</div>
             <div class="seg" id="policy"><button data-v="auto">When needed</button><button data-v="always">Always</button></div>
             <div class="note" id="policyNote"></div>
+          </div>
+          <div class="card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center">Model servers <span><button class="link-btn" id="epRefresh">Refresh</button> · <button class="link-btn" id="addEp">+ Server</button></span></h3>
+            <div class="note" style="margin:-4px 0 10px">Local and self-hosted endpoints (Ollama, LM Studio, llama.cpp, vLLM, any OpenAI- or Anthropic-compatible URL). ◆ / ● makes a model the orchestrator / leaf.</div>
+            <div id="customEps"></div>
+            <div id="endpoints"><div class="empty" style="padding:10px"><span class="spinner"></span></div></div>
+          </div>
           </div>
         </div>
       </div>
@@ -317,18 +333,70 @@ function md(src) {
 }
 
 // ---------- state ----------
-const S = { meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
-const allProfiles = () => ({ ...S.meta.defaults.profiles, ...Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)])) })
-function profileFromCustom(c) { const p = { backend: c.backend, model: c.model, note: "custom" }; if (c.level) { if (c.backend === "claude-code") p.effort = c.level; else p.variant = c.level } return p }
-const BACKEND_LABEL = { opencode: "OpenCode (tools)", "opencode-slim": "OpenCode slim", "claude-code": "Claude Code", mock: "Mock (no model)" }
+const S = { eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
+// V2 profiles used backend/variant/effort; V3 uses runtime/reasoning/tools/endpoint
+function uiProfile(p) { if (!p) return p; if (p.runtime) return p; return { ...p, runtime: p.backend === "opencode-slim" ? "opencode" : p.backend, tools: p.backend === "opencode-slim" ? "none" : p.tools, reasoning: p.reasoning ?? p.variant ?? p.effort } }
+const allProfiles = () => Object.fromEntries(Object.entries({ ...S.meta.defaults.profiles, ...Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)])) }).map(([k, p]) => [k, { ...uiProfile(p), name: k }]))
+function profileFromCustom(c) { const p = { runtime: c.runtime, model: c.model, note: "custom" }; if (c.endpoint) p.endpoint = c.endpoint; if (c.reasoning) p.reasoning = c.reasoning; if (c.tools === "none") p.tools = "none"; return p }
+function migrateCustom(c) { if (c.runtime) return c; return { name: c.name, runtime: c.backend === "opencode-slim" ? "opencode" : c.backend || "opencode", endpoint: "", model: c.model || "", reasoning: c.level || "", tools: c.backend === "opencode-slim" ? "none" : "" } }
+const BACKEND_LABEL = { native: "Native loop", opencode: "OpenCode", "claude-code": "Claude Code", mock: "Mock (no model)" }
+const KIND_PROTOCOLS = { ollama: ["ollama", "openai", "anthropic"], openai: ["openai"], anthropic: ["anthropic"] }
+const customEpsObj = () => Object.fromEntries(S.customEps.filter((e) => e.name && e.baseURL).map((e) => [e.name, { kind: e.kind, baseURL: e.baseURL, ...(e.apiKey ? { apiKey: e.apiKey } : {}), note: "custom" }]))
+const allEps = () => [...S.eps, ...S.customEps.filter((e) => e.name && e.baseURL).map((e) => ({ name: e.name, kind: e.kind, baseURL: e.baseURL, custom: true, protocols: KIND_PROTOCOLS[e.kind] || [], ...(S.probes[e.name] || { ok: null, models: [] }) }))]
+const epByName = (n) => allEps().find((e) => e.name === n)
+const fmtGB = (b) => (b / 1e9).toFixed(b >= 1e10 ? 0 : 1) + " GB"
 
 // ---------- composer ----------
 async function loadMeta() {
   S.meta = await api("/meta")
   if (!S.preset) applyPreset(S.meta.defaults.preset, true)
   renderComposer()
+  loadEndpoints()
   if (!S.meta.models.length) setTimeout(loadMeta, 3000)
 }
+async function loadEndpoints(refresh) {
+  try { S.eps = await api("/endpoints" + (refresh ? "?refresh=1" : "")) } catch (e) { toast(e.message) }
+  await Promise.all(S.customEps.filter((e) => e.name && e.baseURL).map(probeEp))
+  renderComposer()
+}
+async function probeEp(e) {
+  try { S.probes[e.name] = await api("/endpoints/probe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: e.name, kind: e.kind, baseURL: e.baseURL, apiKey: e.apiKey || undefined }) }) }
+  catch (err) { S.probes[e.name] = { ok: false, error: err.message, models: [] } }
+}
+function useModel(ep, m, role) {
+  const name = `${ep.name}-${m.id}`.replace(/[^\w.:-]+/g, "-")
+  if (!S.meta.defaults.profiles[name] && !S.custom.find((c) => c.name === name)) S.custom.push({ name, runtime: "native", endpoint: ep.name, model: m.id, reasoning: m.thinking ? "none" : "", tools: "" })
+  saveCustom()
+  if (role === "orchestrator") S.orch = name; else S.leaf = name
+  custom()
+}
+function renderEndpoints() {
+  const eps = allEps()
+  $("#endpoints").innerHTML = eps.map((e) => {
+    const st = e.ok == null ? "" : e.ok ? "success" : "error"
+    const models = e.ok && e.models?.length ? e.models.slice(0, 12).map((m, i) => `<div class="ep-m"><span class="n" title="${esc(m.id)}">${esc(m.id)}</span><span class="d">${[m.params, m.quant, m.size ? fmtGB(m.size) : "", m.tools === false ? "no tool calls" : "", m.thinking ? "thinking" : ""].filter(Boolean).map(esc).join(" · ")}</span><span class="sp"></span><button class="mini" data-ep="${esc(e.name)}" data-m="${i}" data-role="orchestrator" title="Use as orchestrator (native runtime)">◆</button><button class="mini" data-ep="${esc(e.name)}" data-m="${i}" data-role="leaf" title="Use as leaf (native runtime)">●</button></div>`).join("") + (e.models.length > 12 ? `<div class="ep-err">… and ${e.models.length - 12} more</div>` : "") : ""
+    const info = e.ok ? (e.modelCount ? `${e.modelCount} models in the catalog: type any id into a custom profile` : e.models?.length ? "" : "no models") : e.ok === false ? e.error : "checking…"
+    return `<div class="ep"><div class="ep-h"><span class="dot ${st}"></span><b>${esc(e.name)}</b><span style="color:var(--faint);font-size:11px">${esc(e.kind)}${e.custom ? " · custom" : ""}</span><span class="u" title="${esc(e.baseURL)}">${esc(e.baseURL)}</span></div>${info ? `<div class="ep-err">${esc(info)}</div>` : ""}${models}</div>`
+  }).join("") || `<div class="empty" style="padding:10px">No endpoints configured</div>`
+  $$("#endpoints .mini").forEach((b) => (b.onclick = () => { const ep = epByName(b.dataset.ep); useModel(ep, ep.models[+b.dataset.m], b.dataset.role) }))
+  $("#customEps").innerHTML = S.customEps.map((e, i) => `<div class="ep-new" data-i="${i}">
+      <input type="text" class="ce-n" placeholder="name" value="${esc(e.name)}">
+      <select class="ce-k">${["ollama", "openai", "anthropic"].map((k) => `<option ${k === e.kind ? "selected" : ""}>${k}</option>`).join("")}</select>
+      <input type="text" class="ce-u" placeholder="${e.kind === "ollama" ? "http://host:11434" : "http://host:port/v1"}" value="${esc(e.baseURL)}">
+      <input type="password" class="ce-a" placeholder="API key (optional)" value="${esc(e.apiKey || "")}">
+      <button class="mini ce-t">Test</button>
+      <button class="icon-btn ce-x" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("")
+  $$("#customEps .ep-new").forEach((row) => {
+    const e = S.customEps[+row.dataset.i]
+    const upd = (k) => (ev) => { e[k] = ev.target.value.trim(); saveEps() }
+    $(".ce-n", row).onchange = upd("name"); $(".ce-k", row).onchange = (ev) => { e.kind = ev.target.value; saveEps(); renderComposer() }; $(".ce-u", row).onchange = upd("baseURL"); $(".ce-a", row).onchange = upd("apiKey")
+    $(".ce-t", row).onclick = async () => { if (!e.name || !e.baseURL) return toast("Give the server a name and a URL"); await probeEp(e); renderComposer() }
+    $(".ce-x", row).onclick = () => { S.customEps.splice(+row.dataset.i, 1); saveEps(); renderComposer() }
+  })
+}
+function saveEps() { localStorage.setItem("th.endpoints", JSON.stringify(S.customEps)) }
+$("#addEp").onclick = () => { S.customEps.push({ name: `server-${S.customEps.length + 1}`, kind: "openai", baseURL: "", apiKey: "" }); saveEps(); renderComposer() }
+$("#epRefresh").onclick = () => loadEndpoints(true)
 function applyLimits(L) { for (const [id, k] of [["maxDepth", "maxDepth"], ["maxDelegations", "maxDelegations"], ["maxNodes", "maxNodes"], ["maxAttempts", "maxAttempts"], ["timeout", "nodeTimeoutSec"], ["runTimeout", "runTimeoutSec"]]) $("#" + id).value = L[k] }
 function applyPreset(name, withLimits) {
   const d = S.meta.defaults, p = d.presets[name]
@@ -338,19 +406,25 @@ function applyPreset(name, withLimits) {
 }
 function profileOptions(sel, { blank } = {}) {
   const profs = allProfiles(), groups = {}
-  for (const [k, p] of Object.entries(profs)) (groups[p.backend] ??= []).push([k, p])
-  return (blank ? `<option value="">(default)</option>` : "") + Object.entries(groups).map(([b, list]) => `<optgroup label="${esc(BACKEND_LABEL[b] || b)}">${list.map(([k, p]) => `<option value="${esc(k)}" ${k === sel ? "selected" : ""}>${esc(k)} · ${esc(p.model.split("/").pop())}${p.variant ? " " + esc(p.variant) : ""}${p.effort ? " " + esc(p.effort) : ""}</option>`).join("")}</optgroup>`).join("")
+  for (const [k, p] of Object.entries(profs)) (groups[(BACKEND_LABEL[p.runtime] || p.runtime) + (p.endpoint ? ` @ ${p.endpoint}` : "")] ??= []).push([k, p])
+  return (blank ? `<option value="">(default)</option>` : "") + Object.entries(groups).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([k, p]) => `<option value="${esc(k)}" ${k === sel ? "selected" : ""}>${esc(k)} · ${esc(String(p.model || "").split("/").pop())}${p.reasoning ? " " + esc(p.reasoning) : ""}${p.tools === "none" ? " · no tools" : ""}</option>`).join("")}</optgroup>`).join("")
 }
 function profileNote(name, role) {
   const p = allProfiles()[name]; if (!p) return ""
-  const m = S.meta.models.find((x) => x.id === p.model)
-  const price = m?.cost && !m.free ? ` · $${m.cost.input}/$${m.cost.output} per 1M in/out` : m?.free ? " · free" : ""
-  return esc((p.note ? p.note : BACKEND_LABEL[p.backend]) + price)
+  const ep = p.endpoint ? epByName(p.endpoint) : null
+  const m = !p.endpoint && p.runtime === "opencode" ? S.meta.models.find((x) => x.id === p.model) : null
+  const price = p.price ? ` · $${p.price.input}/$${p.price.output} per 1M` : m?.cost && !m.free ? ` · $${m.cost.input}/$${m.cost.output} per 1M in/out` : m?.free || ep?.local ? " · free" : ""
+  const where = ep ? ` · ${ep.local ? "local" : "remote"} ${ep.kind} endpoint ${ep.ok ? "✓" : ep.ok === false ? "✗ unreachable" : ""}` : ""
+  return esc((p.note ? p.note : BACKEND_LABEL[p.runtime] || p.runtime) + where + price)
 }
 function renderReady() {
   const r = S.meta.readiness
   const item = (ok, label, detail) => `<span title="${esc(detail || "")}"><span class="dot ${ok ? "success" : ok === null ? "" : "error"}"></span>${esc(label)}</span>`
-  $("#ready").innerHTML = item(r.jev, r.jev ? "Jev key set" : "No Jev key (.env TYPESAFE_API_KEY)") + item(r.claude, r.claude ? "Claude Code signed in" : r.claude === null ? "Checking Claude Code…" : "Claude Code not signed in", r.claudeDetail) + item(null, "OpenCode Zen: needs balance for paid models")
+  const rt = r.runtimes || {}
+  const eps = allEps().filter((e) => e.local || e.custom)
+  $("#ready").innerHTML = ["native", "opencode", "claude-code"].map((k) => item(rt[k] ? rt[k].ok : null, (BACKEND_LABEL[k] || k) + (rt[k] ? (rt[k].ok ? "" : ": not ready") : ""), rt[k]?.detail)).join("")
+    + item(r.jev, r.jev ? "Jev key set" : "No Jev key", r.jev ? "" : "Set TYPESAFE_API_KEY in .env")
+    + eps.filter((e) => e.ok).map((e) => item(true, `${e.name}: ${e.models.length} model${e.models.length === 1 ? "" : "s"}`, e.baseURL)).join("")
 }
 function renderComposer() {
   renderReady()
@@ -366,10 +440,29 @@ function renderComposer() {
 
   const p = allProfiles(), warns = []
   const orchP = p[S.orch], leafP = p[S.leaf]
-  if (orchP?.backend === "opencode-slim") warns.push("Slim profiles have no tools, so they can't delegate. Pick an OpenCode (tools), Claude Code or mock profile for orchestrators.")
-  if ([orchP, leafP].some((x) => x?.backend === "claude-code") && !S.meta.readiness.claude) warns.push("Claude Code isn't signed in: run `claude auth login` in a terminal.")
+  const used = [[orchP, "orchestrator"], [leafP, "leaf"], ...S.overrides.flatMap((o) => [[p[o.orchestrator], "orchestrator"], [p[o.leaf], "leaf"]])].filter(([x]) => x)
+  const rtReady = S.meta.readiness.runtimes || {}, mem = S.meta.system?.totalMem
+  const seen = new Set()
+  for (const [x, role] of used) {
+    const key = x.name + role; if (seen.has(key)) continue; seen.add(key)
+    const nm = x.name || "profile"
+    if (role === "orchestrator" && x.tools === "none" && x.runtime !== "mock") warns.push(`${nm} has no tools, so it can't delegate. Pick a profile with tools for orchestrators.`)
+    if (!x.endpoint && rtReady[x.runtime] && !rtReady[x.runtime].ok) warns.push(`${BACKEND_LABEL[x.runtime]}: ${rtReady[x.runtime].detail}`)
+    if (x.runtime === "native" && !x.endpoint) warns.push(`${nm}: the native runtime needs an endpoint.`)
+    const ep = x.endpoint ? epByName(x.endpoint) : null
+    if (x.endpoint && !ep) warns.push(`${nm} uses endpoint "${x.endpoint}", which isn't configured.`)
+    if (ep && ep.ok === false) warns.push(`${nm}: endpoint ${ep.name} isn't reachable (${ep.error}).`)
+    if (ep && ep.ok && ep.models?.length && ep.local) {
+      const m = ep.models.find((y) => y.id === x.model || y.id === x.model + ":latest")
+      if (!m) warns.push(`${x.model} isn't on ${ep.name}.${ep.kind === "ollama" ? ` Run: ollama pull ${x.model}` : ""}`)
+      else {
+        if (mem && m.size > mem * 0.6) warns.push(`${m.id} is ${fmtGB(m.size)} and this machine has ${fmtGB(mem)} of RAM: expect it to be very slow or fail to load.`)
+        if (m.tools === false && x.runtime === "native") warns.push(`${m.id} has no function calling: the native runtime will use text tool calls, which small models follow less reliably.`)
+      }
+    }
+  }
   if (d.checkers[S.checker]?.type === "jev" && !S.meta.readiness.jev) warns.push(d.checkers[S.checker].fallback && d.checkers[S.checker].fallback !== "none" ? `No Jev key: the checker will fall back to ${d.checkers[S.checker].fallback}.` : "No Jev key: results will be marked unchecked. Add TYPESAFE_API_KEY to .env, or pick another checker.")
-  if (leafP?.effort === "ultracode") warns.push("Ultracode leaves run their own workflow subagents inside their sandbox, at xhigh effort. Expect much higher cost per leaf.")
+  if (leafP?.reasoning === "ultracode") warns.push("Ultracode leaves run their own workflow subagents inside their sandbox, at xhigh effort. Expect much higher cost per leaf.")
   $("#warnBox").innerHTML = warns.map(esc).join("<br>"); $("#warnBox").style.display = warns.length ? "block" : "none"
 
   $("#overrides").innerHTML = S.overrides.map((o, i) => `<div class="od-row" data-i="${i}">
@@ -387,26 +480,38 @@ function renderComposer() {
   })
 
   $("#modelList").innerHTML = S.meta.models.map((m) => `<option value="${esc(m.id)}">`).join("") + ["opus", "sonnet", "haiku", "claude-opus-5-5", "claude-sonnet-5-5"].map((m) => `<option value="${m}">`).join("")
-  $("#customProfiles").innerHTML = S.custom.map((c, i) => `<div class="cp-row" data-i="${i}">
-      <input type="text" class="cp-n" placeholder="name" value="${esc(c.name)}">
-      <select class="cp-b">${["opencode", "opencode-slim", "claude-code"].map((b) => `<option value="${b}" ${b === c.backend ? "selected" : ""}>${BACKEND_LABEL[b]}</option>`).join("")}</select>
-      <input type="text" class="cp-m" list="modelList" placeholder="${c.backend === "claude-code" ? "opus / sonnet / haiku" : "provider/model"}" value="${esc(c.model)}">
-      <input type="text" class="cp-v" placeholder="${c.backend === "claude-code" ? "effort" : "variant"}" value="${esc(c.level)}" list="lvl-${i}"><datalist id="lvl-${i}">${levelsFor(c).map((v) => `<option value="${v}">`).join("")}</datalist>
-      <button class="icon-btn cp-x" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("")
+  const rts = S.meta.runtimes || {}
+  $("#customProfiles").innerHTML = S.custom.map((c, i) => {
+    const rt = rts[c.runtime] || { protocols: [], reasoning: [] }
+    const eps = allEps().filter((e) => (e.protocols || []).some((x) => rt.protocols.includes(x)))
+    return `<div class="cp-row" data-i="${i}">
+      <input type="text" class="cp-n span2" placeholder="name" value="${esc(c.name)}">
+      <select class="cp-r">${["native", "opencode", "claude-code"].map((b) => `<option value="${b}" ${b === c.runtime ? "selected" : ""}>${BACKEND_LABEL[b]}</option>`).join("")}</select>
+      <select class="cp-e">${rt.needsEndpoint ? "" : `<option value="">${c.runtime === "claude-code" ? "Claude login" : "own providers"}</option>`}${eps.map((e) => `<option value="${esc(e.name)}" ${e.name === c.endpoint ? "selected" : ""}>@ ${esc(e.name)}${e.ok === false ? " ✗" : ""}</option>`).join("")}</select>
+      <button class="icon-btn cp-x" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <input type="text" class="cp-m span2" list="ml-${i}" placeholder="${c.endpoint ? "model id" : c.runtime === "claude-code" ? "opus / sonnet / haiku" : "provider/model"}" value="${esc(c.model)}"><datalist id="ml-${i}">${modelsFor(c).map((m) => `<option value="${esc(m)}">`).join("")}</datalist>
+      <input type="text" class="cp-v" placeholder="reasoning" value="${esc(c.reasoning)}" list="lvl-${i}"><datalist id="lvl-${i}">${levelsFor(c).map((v) => `<option value="${v}">`).join("")}</datalist>
+      <select class="cp-t"><option value="">tools</option><option value="none" ${c.tools === "none" ? "selected" : ""}>no tools</option></select></div>`
+  }).join("")
   $$("#customProfiles .cp-row").forEach((row) => {
     const c = S.custom[+row.dataset.i]
     const upd = (k) => (e) => { c[k] = e.target.value.trim(); saveCustom(); renderComposer() }
-    $(".cp-n", row).onchange = upd("name"); $(".cp-b", row).onchange = upd("backend"); $(".cp-m", row).onchange = upd("model"); $(".cp-v", row).onchange = upd("level")
+    $(".cp-n", row).onchange = upd("name"); $(".cp-m", row).onchange = upd("model"); $(".cp-v", row).onchange = upd("reasoning"); $(".cp-t", row).onchange = upd("tools")
+    $(".cp-r", row).onchange = (e) => { c.runtime = e.target.value; const rt = rts[c.runtime]; const ep = epByName(c.endpoint); if (c.endpoint && !(ep?.protocols || []).some((x) => rt.protocols.includes(x))) c.endpoint = ""; if (rt.needsEndpoint && !c.endpoint) c.endpoint = allEps().find((x) => x.ok && (x.protocols || []).some((y) => rt.protocols.includes(y)))?.name || ""; saveCustom(); renderComposer() }
+    $(".cp-e", row).value = c.endpoint || ""
+    $(".cp-e", row).onchange = upd("endpoint")
     $(".cp-x", row).onclick = () => { S.custom.splice(+row.dataset.i, 1); saveCustom(); renderComposer() }
   })
 
+  renderEndpoints()
   $$("#policy button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.policy))
   const D = +$("#maxDepth").value
   $("#policyNote").textContent = D === 0 ? "Depth 0: the root is a single leaf (no orchestration). Useful as a baseline."
     : S.policy === "auto" ? `Orchestrators choose leaf or sub-orchestrator for each subtask. Depth ${D} agents are always leaves.`
     : `Every subtask above depth ${D} goes to a sub-orchestrator; leaves only at depth ${D}.`
 }
-function levelsFor(c) { if (c.backend === "claude-code") return ["low", "medium", "high", "xhigh", "max", "ultracode"]; return S.meta.models.find((m) => m.id === c.model)?.variants || [] }
+function levelsFor(c) { const rt = S.meta.runtimes?.[c.runtime]; if (c.runtime === "opencode" && !c.endpoint) return S.meta.models.find((m) => m.id === c.model)?.variants || rt?.reasoning || []; return (rt?.reasoning || []).filter((x) => x !== "default") }
+function modelsFor(c) { if (c.endpoint) return (epByName(c.endpoint)?.models || []).map((m) => m.id); if (c.runtime === "claude-code") return ["opus", "sonnet", "haiku", "claude-opus-5-5", "claude-sonnet-5-5"]; return S.meta.models.map((m) => m.id) }
 function saveCustom() { localStorage.setItem("th.custom", JSON.stringify(S.custom)) }
 function custom() { S.preset = "custom"; renderComposer() }
 $("#selOrch").onchange = (e) => { S.orch = e.target.value; custom() }
@@ -414,10 +519,11 @@ $("#selLeaf").onchange = (e) => { S.leaf = e.target.value; custom() }
 $("#selCheck").onchange = (e) => { S.checker = e.target.value; renderComposer() }
 $("#checkOrch").onchange = (e) => { S.checkOrch = e.target.checked }
 $("#addOverride").onclick = () => { S.overrides.push({ depth: Math.min(1, +$("#maxDepth").value), orchestrator: "", leaf: "" }); custom() }
-$("#addProfile").onclick = () => { S.custom.push({ name: `custom-${S.custom.length + 1}`, backend: "opencode", model: "", level: "" }); saveCustom(); renderComposer() }
+$("#addProfile").onclick = () => { const ep = allEps().find((e) => e.ok && e.local); S.custom.push({ name: `custom-${S.custom.length + 1}`, runtime: ep ? "native" : "opencode", endpoint: ep?.name || "", model: "", reasoning: "", tools: "" }); saveCustom(); renderComposer() }
 $$("#policy button").forEach((b) => (b.onclick = () => { S.policy = b.dataset.v; renderComposer() }))
 $("#maxDepth").oninput = renderComposer
-try { S.custom = JSON.parse(localStorage.getItem("th.custom") || "[]") } catch {}
+try { S.custom = JSON.parse(localStorage.getItem("th.custom") || "[]").map(migrateCustom) } catch {}
+try { S.customEps = JSON.parse(localStorage.getItem("th.endpoints") || "[]") } catch {}
 
 async function startRun() {
   const task = $("#prompt").value.trim()
@@ -429,7 +535,7 @@ async function startRun() {
     const profiles = Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)]))
     const isPreset = S.preset !== "custom"
     const body = {
-      task, policy: S.policy, checker: S.checker, checkOrchestrators: S.checkOrch, profiles,
+      task, policy: S.policy, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(),
       preset: isPreset ? S.preset : S.meta.defaults.preset,
       ...(isPreset ? {} : { orchestrator: S.orch, leaf: S.leaf, byDepth }),
       limits: { maxDepth: +$("#maxDepth").value, maxDelegations: +$("#maxDelegations").value, maxNodes: +$("#maxNodes").value, maxAttempts: +$("#maxAttempts").value, nodeTimeoutSec: +$("#timeout").value, runTimeoutSec: +$("#runTimeout").value },
@@ -581,8 +687,9 @@ function renderDrawer() {
       ${n.retryOf ? ` Attempt ${n.attempt}, retrying <a data-go="${esc(n.retryOf)}">${esc(n.retryOf)}</a>.` : ""}${retries.length ? ` Retried as ${retries.map((x) => `<a data-go="${esc(x.id)}">${esc(x.id)}</a>`).join(", ")}.` : ""}</div>
     <div class="meta-grid">
       <div>Profile<b title="${esc(n.profile)}">${esc(n.profile)}</b></div>
+      <div>Runtime<b title="${esc(n.endpointURL || "")}">${esc(n.runtime || n.backend || "")}${n.endpoint ? " @ " + esc(n.endpoint) : ""}</b></div>
       <div>Model<b title="${esc(n.model)}">${esc((n.model || "").split("/").pop())}</b></div>
-      <div>Reasoning<b>${esc(n.variant || "default")}</b></div>
+      <div>Reasoning<b>${esc(n.reasoning || n.variant || "default")}${n.toolMode === "text" ? " · text tools" : ""}</b></div>
       <div>Time<b>${n.status === "running" ? `<span data-since="${n.startedAt}">${fmtS(Date.now() - Date.parse(n.startedAt))}</span>` : fmtS(n.durationMs)}</b></div>
       <div>Tokens in / out<b>${fmtN(n.tokens.input)} / ${fmtN(n.tokens.output)}</b></div>
       <div>Cost<b>${fmt$(n.cost)}</b></div>
@@ -596,7 +703,7 @@ function renderDrawer() {
     </div></div>` : ""}
     <div class="sec"><h5>Brief it was given</h5><div class="box md">${md(n.brief)}</div></div>
     ${kids.length ? `<div class="sec"><h5>Subagents (${kids.length})</h5><div class="box">${kids.map((k) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span class="dot ${liveState(k)}" style="margin:0"></span><a data-go="${esc(k.id)}">${esc(k.id)}</a><span style="font-size:11px;color:var(--faint)">${k.role === "orchestrator" ? "◆" : "●"}${k.attempt > 1 ? " ↻" + k.attempt : ""}</span><span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k.label || k.briefFields?.goal || k.brief.slice(0, 90))}</span></div>`).join("")}</div></div>` : ""}
-    <div class="sec"><h5>Output ${n.status === "running" ? `<span class="spinner"></span>` : ""}</h5><div class="box md">${n.output ? md(n.output) : `<span style="color:var(--faint)">${n.status === "running" ? "Still working…" : "No output."}</span>`}</div></div>
+    <div class="sec"><h5>Output ${n.status === "running" ? `<span class="spinner"></span>` : ""}</h5><div class="box md">${n.output ? md(n.output) : n.live ? `<div class="live-box">${esc(n.live)}</div>` : `<span style="color:var(--faint)">${n.status === "running" ? "Still working…" : "No output."}</span>`}</div></div>
     ${n.sandbox ? `<div class="sec"><h5>Sandbox</h5><div class="box" style="font:11.5px var(--mono);color:var(--muted);word-break:break-all">${esc(n.sandbox)}</div></div>` : ""}
     <div class="sec"><h5>Activity</h5><div class="tl" id="tl"><div class="empty"><span class="spinner"></span></div></div></div>`
   $$("[data-go]", body).forEach((a) => (a.onclick = () => selectNode(a.dataset.go)))
@@ -630,7 +737,7 @@ function renderEvents(open) {
         <div class="ev-h"><span class="k">${isDel ? `⑂ delegate${inp.kind === "orchestrator" ? " ◆" : ""}${inp.retry_of ? " ↻" : ""}` : esc(e.tool)}</span>${child ? `<a data-go="${esc(child)}">${esc(child)}</a>` : ""}${verdict ? `<span class="vtxt ${verdict}">${VLABEL[verdict] || verdict}</span>` : ""}<span class="sum">${esc(sum.slice(0, 90))}</span><span class="time">${esc(e.status === "completed" ? "" : e.status || "")} ${rel(e.t)}</span></div>
         <div class="ev-b">${isDel ? `<div style="color:var(--muted);font-size:11.5px">Brief sent:</div><pre>${esc(["goal", "inputs", "constraints", "output_format", "done_criteria", "max_words", "kind", "retry_of"].filter((f) => inp[f] != null).map((f) => `${f}: ${inp[f]}`).join("\n"))}</pre>` : `<pre>${esc(JSON.stringify(inp, null, 2))}</pre>`}${e.output != null ? `<div style="color:var(--muted);font-size:11.5px;margin-top:8px">${isDel ? "What came back:" : "Result:"}</div><pre>${esc(e.output)}</pre>` : ""}</div></div>`
     }
-    if (e.kind === "step") return `<div class="ev step"><div class="ev-h">step ${e.reason === "tool-calls" ? "→ tool calls" : esc(e.reason || "finished")} · ${fmtN(e.tokens?.input)} in · ${fmtN(e.tokens?.output)} out${e.tokens?.reasoning ? ` · ${fmtN(e.tokens.reasoning)} think` : ""}${e.cost ? ` · ${fmt$(e.cost)}` : ""}<span class="time">${rel(e.t)}</span></div></div>`
+    if (e.kind === "step") return `<div class="ev step"><div class="ev-h">step ${/tool/.test(e.reason || "") ? "→ tool calls" : esc(e.reason || "finished")} · ${fmtN(e.tokens?.input)} in · ${fmtN(e.tokens?.output)} out${e.tokens?.reasoning ? ` · ${fmtN(e.tokens.reasoning)} think` : ""}${e.cost ? ` · ${fmt$(e.cost)}` : ""}<span class="time">${rel(e.t)}</span></div></div>`
     if (e.kind === "error") return `<div class="ev"><div class="ev-b" style="display:block;padding-top:10px"><div class="err-box">${esc(e.text)}</div></div></div>`
     return ""
   }).join("")
@@ -650,8 +757,10 @@ $("#rerunBtn").onclick = () => {
     S.overrides = Object.entries(c.byDepth || {}).map(([d, v]) => ({ depth: +d, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
     S.preset = c.preset !== "custom" && S.meta.defaults.presets[c.preset] ? c.preset : "custom"
     const known = S.meta.defaults.profiles
-    for (const [name, p] of Object.entries(c.profiles || {})) if (!known[name] && !S.custom.find((x) => x.name === name)) S.custom.push({ name, backend: p.backend, model: p.model, level: p.variant || p.effort || "" })
-    saveCustom()
+    for (const [name, p0] of Object.entries(c.profiles || {})) { const p = uiProfile(p0); if (!known[name] && !S.custom.find((x) => x.name === name)) S.custom.push({ name, runtime: p.runtime, endpoint: p.endpoint || "", model: p.model, reasoning: p.reasoning || "", tools: p.tools || "" }) }
+    const knownEps = S.meta.defaults.endpoints || {}
+    for (const [name, e] of Object.entries(c.endpoints || {})) if (!knownEps[name] && !S.customEps.find((x) => x.name === name)) S.customEps.push({ name, kind: e.kind, baseURL: e.baseURL, apiKey: e.apiKey || "" })
+    saveCustom(); saveEps()
   }
   showComposer(); renderComposer()
 }

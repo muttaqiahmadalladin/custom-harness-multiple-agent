@@ -10,126 +10,267 @@
     "nodeTimeoutSec": 600,
     "runTimeoutSec": 2400
   },
+  "endpoints": {
+    "ollama": {
+      "kind": "ollama",
+      "baseURL": "http://localhost:11434",
+      "note": "Ollama (ollama serve)"
+    },
+    "lmstudio": {
+      "kind": "openai",
+      "baseURL": "http://localhost:1234/v1",
+      "apiKey": "lm-studio",
+      "note": "LM Studio server"
+    },
+    "llamacpp": {
+      "kind": "openai",
+      "baseURL": "http://localhost:8080/v1",
+      "note": "llama.cpp llama-server"
+    },
+    "vllm": {
+      "kind": "openai",
+      "baseURL": "http://localhost:8000/v1",
+      "apiKeyEnv": "VLLM_API_KEY",
+      "note": "vLLM"
+    },
+    "openrouter": {
+      "kind": "openai",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "note": "OpenRouter (hosted)"
+    },
+    "anthropic": {
+      "kind": "anthropic",
+      "baseURL": "https://api.anthropic.com",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "note": "Anthropic API key (for claude-code)"
+    },
+    "fake": {
+      "kind": "openai",
+      "baseURL": "http://127.0.0.1:4399/v1",
+      "note": "dev fixture: node test/fake-llm.mjs"
+    },
+    "fake-ollama": {
+      "kind": "ollama",
+      "baseURL": "http://127.0.0.1:4399",
+      "note": "dev fixture, Ollama API: node test/fake-llm.mjs"
+    }
+  },
   "profiles": {
     "glm": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/glm-5.3",
-      "variant": "low",
+      "reasoning": "low",
       "note": "GLM 5.3, low reasoning"
     },
     "glm-high": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/glm-5.3",
-      "variant": "high"
+      "reasoning": "high"
     },
     "glm-flash": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/glm-5.3-flash",
-      "variant": "low"
+      "reasoning": "low"
     },
     "kimi": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/kimi-k3.1-pro",
-      "variant": "low"
+      "reasoning": "low"
     },
     "qwen-max": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/qwen3.8-max",
-      "variant": "low"
+      "reasoning": "low"
     },
     "deepseek-pro": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/deepseek-v4-pro",
-      "variant": "high"
+      "reasoning": "high"
     },
     "opus-low": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/claude-opus-5-5",
-      "variant": "low",
+      "reasoning": "low",
       "note": "Opus 5.5 via OpenCode, file + web tools"
     },
     "opus-low-slim": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/claude-opus-5-5",
-      "variant": "low",
+      "reasoning": "low",
+      "tools": "none",
       "note": "Opus 5.5, no tools, minimal prompt"
     },
     "sonnet-low": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/claude-sonnet-5-5",
-      "variant": "low"
+      "reasoning": "low"
     },
     "sonnet-low-slim": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/claude-sonnet-5-5",
-      "variant": "low"
+      "reasoning": "low",
+      "tools": "none"
     },
     "gpt-5.5-none": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/gpt-5.5",
-      "variant": "none"
+      "reasoning": "none"
     },
     "gpt-5.4-none": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/gpt-5.4",
-      "variant": "none"
+      "reasoning": "none",
+      "tools": "none"
     },
     "cc-opus-low": {
-      "backend": "claude-code",
+      "runtime": "claude-code",
       "model": "opus",
-      "effort": "low",
+      "reasoning": "low",
       "note": "Claude Code (your Claude login), Opus, low effort (can orchestrate)"
     },
     "cc-opus-ultracode": {
-      "backend": "claude-code",
+      "runtime": "claude-code",
       "model": "opus",
-      "effort": "ultracode",
+      "reasoning": "ultracode",
       "note": "Claude Code Ultracode: runs its own workflow subagents (implies xhigh effort)"
     },
     "cc-sonnet-low": {
-      "backend": "claude-code",
+      "runtime": "claude-code",
       "model": "sonnet",
-      "effort": "low",
+      "reasoning": "low",
       "note": "Claude Code Sonnet, low effort (can orchestrate)"
     },
     "cc-haiku-low": {
-      "backend": "claude-code",
+      "runtime": "claude-code",
       "model": "haiku",
-      "effort": "low",
+      "reasoning": "low",
       "note": "Claude Code Haiku, low effort"
     },
     "free-flint": {
-      "backend": "opencode",
+      "runtime": "opencode",
       "model": "opencode/flint-40b-free",
-      "variant": "low",
+      "reasoning": "low",
       "note": "free"
     },
     "free-flint-slim": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/flint-40b-free",
-      "variant": "low",
+      "reasoning": "low",
+      "tools": "none",
       "note": "free"
     },
     "free-deepseek": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "variant": "low",
+      "reasoning": "low",
+      "tools": "none",
       "note": "free"
     },
     "free-pickle": {
-      "backend": "opencode-slim",
+      "runtime": "opencode",
       "model": "opencode/big-pickle",
+      "tools": "none",
       "note": "free"
     },
+    "local-glm-flash": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "GLM 4.7 Flash on Ollama (19 GB: needs a lot of RAM)"
+    },
+    "local-glm-flash-think": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "reasoning": "high",
+      "contextLength": 16384,
+      "note": "GLM 4.7 Flash on Ollama, thinking on"
+    },
+    "local-qwen3-small": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "qwen3:1.7b",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "Qwen3 1.7B on Ollama (ollama pull qwen3:1.7b)"
+    },
+    "local-qwen3": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "qwen3:8b",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "Qwen3 8B on Ollama (ollama pull qwen3:8b)"
+    },
+    "local-llama3.2": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "llama3.2:3b",
+      "contextLength": 16384,
+      "note": "Llama 3.2 3B on Ollama"
+    },
+    "lmstudio-loaded": {
+      "runtime": "native",
+      "endpoint": "lmstudio",
+      "model": "local-model",
+      "note": "whatever model LM Studio has loaded"
+    },
+    "llamacpp-loaded": {
+      "runtime": "native",
+      "endpoint": "llamacpp",
+      "model": "local",
+      "note": "llama-server's loaded model"
+    },
+    "oc-local-glm-flash": {
+      "runtime": "opencode",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "contextLength": 16384,
+      "note": "OpenCode driving GLM 4.7 Flash on Ollama"
+    },
+    "cc-local-glm-flash": {
+      "runtime": "claude-code",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "note": "Claude Code driving GLM 4.7 Flash on Ollama (Anthropic API)"
+    },
+    "fake-orchestrator": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-orchestrator",
+      "note": "dev fixture: node test/fake-llm.mjs"
+    },
+    "fake-leaf": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-leaf",
+      "note": "dev fixture"
+    },
+    "fake-leaf-text": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-notools",
+      "note": "dev fixture: model without function calling"
+    },
     "mock-orchestrator": {
-      "backend": "mock",
+      "runtime": "mock",
       "model": "mock",
       "note": "no model: splits into 3 parts, retries push-backs"
     },
     "mock-leaf": {
-      "backend": "mock",
+      "runtime": "mock",
       "model": "mock",
       "note": "no model: canned answers, some push back on attempt 1"
+    },
+    "fake-ollama-leaf": {
+      "runtime": "native",
+      "endpoint": "fake-ollama",
+      "model": "fake-leaf",
+      "reasoning": "none",
+      "note": "dev fixture via the Ollama wire"
     }
   },
   "checkers": {
@@ -165,6 +306,19 @@
     },
     "none": {
       "type": "none"
+    },
+    "local-llm": {
+      "type": "llm",
+      "profile": "local-glm-flash",
+      "note": "local model as judge"
+    },
+    "jev-or-local": {
+      "type": "jev",
+      "fallback": "local-llm"
+    },
+    "fake-llm": {
+      "type": "llm",
+      "profile": "fake-leaf"
     }
   },
   "presets": {
@@ -245,6 +399,40 @@
       "orchestrator": "free-flint",
       "leaf": "free-flint-slim",
       "checker": "jev-or-free"
+    },
+    "local": {
+      "orchestrator": "local-glm-flash",
+      "leaf": "local-glm-flash",
+      "checker": "jev-or-local",
+      "note": "everything on Ollama"
+    },
+    "local-small": {
+      "orchestrator": "local-qwen3",
+      "leaf": "local-qwen3-small",
+      "checker": "jev-or-local",
+      "limits": {
+        "maxDepth": 1,
+        "maxDelegations": 3
+      },
+      "note": "small Ollama models"
+    },
+    "glm-local-leaves": {
+      "orchestrator": "glm",
+      "leaf": "local-glm-flash",
+      "checker": "jev-or-local",
+      "note": "cloud GLM orchestrates, local leaves"
+    },
+    "local-orchestrator-opus": {
+      "orchestrator": "local-glm-flash",
+      "leaf": "opus-low-slim",
+      "checker": "jev",
+      "note": "local orchestrator, Opus leaves"
+    },
+    "fake": {
+      "orchestrator": "fake-orchestrator",
+      "leaf": "fake-leaf",
+      "checker": "fake-llm",
+      "note": "native runtime against test/fake-llm.mjs"
     }
   }
 }
