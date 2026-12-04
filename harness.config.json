@@ -1,0 +1,44 @@
+{
+  "maxDepth": 2,
+  "maxChildren": 4,
+  "maxNodes": 20,
+  "policy": "auto",
+  "nodeTimeoutSec": 600,
+  "runTimeoutSec": 1800,
+  "preset": "high-to-low",
+
+  "presets": {
+    "uniform-low": {
+      "description": "Every node: same model, low reasoning",
+      "levels": [{ "model": "opencode/flint-40b-free", "variant": "low" }]
+    },
+    "uniform-high": {
+      "description": "Every node: same model, high reasoning",
+      "levels": [{ "model": "opencode/flint-40b-free", "variant": "high" }]
+    },
+    "high-to-low": {
+      "description": "Strong planner at the root, cheaper workers below",
+      "levels": [
+        { "model": "opencode/flint-40b-free", "variant": "max" },
+        { "model": "opencode/flint-40b-free", "variant": "medium" },
+        { "model": "opencode/flint-40b-free", "variant": "low" }
+      ]
+    },
+    "low-to-high": {
+      "description": "Cheap router at the root, strong workers below",
+      "levels": [
+        { "model": "opencode/flint-40b-free", "variant": "low" },
+        { "model": "opencode/flint-40b-free", "variant": "medium" },
+        { "model": "opencode/flint-40b-free", "variant": "max" }
+      ]
+    },
+    "mixed-models": {
+      "description": "Different model families per depth",
+      "levels": [
+        { "model": "opencode/seaglass-alpha-free", "variant": "high" },
+        { "model": "opencode/deepseek-v4.1-flash-free", "variant": "low" },
+        { "model": "opencode/big-pickle" }
+      ]
+    }
+  }
+}
