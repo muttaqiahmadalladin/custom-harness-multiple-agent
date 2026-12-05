@@ -55,6 +55,21 @@
   .prompt-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; color: var(--faint); font-size: 12px; }
   .run-btn { background: var(--accent); color: #0b1020; border: 0; border-radius: 9px; padding: 9px 18px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
   .run-btn:disabled { opacity: .5; cursor: default; }
+  .plan { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px 16px; }
+  .plan h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+  .plan h3 span { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--faint); }
+  .pl-row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; position: relative; }
+  .pl-d { font-size: 11.5px; color: var(--faint); text-align: right; }
+  .pl-boxes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pl-box { border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 10px; min-width: 170px; max-width: 320px; font-size: 12px; background: var(--bg); }
+  .pl-box.orchestrator { border-color: rgba(167,139,250,.45); } .pl-box.leaf { border-color: rgba(52,211,153,.4); }
+  .pl-box .h { display: flex; gap: 6px; align-items: center; } .pl-box .h b { font-weight: 600; }
+  .pl-box .m { color: var(--faint); font: 11px var(--mono); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-box .alt { margin-top: 5px; color: var(--muted); font-size: 11.5px; } .pl-box .alt code { font: 11px var(--mono); color: var(--text); background: rgba(255,255,255,.05); padding: 0 4px; border-radius: 4px; margin-right: 3px; }
+  .pl-link { grid-column: 2; text-align: center; color: var(--faint); font-size: 11px; line-height: 1; padding: 4px 0; }
+  .menu-row { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 10px; align-items: start; margin-bottom: 8px; font-size: 13px; }
+  .menu-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .menu-chips select { width: auto; max-width: 220px; font-size: 12px; padding: 3px 6px; }
+  .mchip { border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12px; display: inline-flex; gap: 4px; align-items: center; } .mchip button { border: 0; background: transparent; color: var(--faint); cursor: pointer; font-size: 13px; } .mchip button:hover { color: var(--err); }
   .settings { margin-top: 20px; display: grid; grid-template-columns: 1fr 300px; gap: 18px; }
   @media (max-width: 1100px) { .settings { grid-template-columns: 1fr; } }
   .card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px; }
@@ -219,6 +234,7 @@
             <button class="run-btn" id="runBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Run tree</button></div>
         </div>
 
+        <div class="plan" id="plan"></div>
         <div class="settings">
           <div>
             <div class="card">
@@ -229,6 +245,9 @@
               <div class="role-row"><label><span class="role-ico" style="color:var(--leaf)">●</span>Leaves</label><select id="selLeaf"></select><div class="pnote" id="noteLeaf"></div></div>
               <div class="role-row"><label><span class="role-ico" style="color:var(--check)">✓</span>Checker</label><select id="selCheck"></select><div class="pnote" id="noteCheck"></div></div>
               <label class="toggle"><input type="checkbox" id="checkOrch"> Also check orchestrators' merged answers</label>
+              <div class="sub-h"><span>Models orchestrators can choose <span style="color:var(--faint)">(per subtask, besides the default)</span></span></div>
+              <div class="menu-row"><label><span class="role-ico" style="color:var(--leaf)">●</span>For leaves</label><div class="menu-chips" id="menuLeaf"></div></div>
+              <div class="menu-row"><label><span class="role-ico" style="color:var(--orch)">◆</span>For sub-orch.</label><div class="menu-chips" id="menuOrch"></div></div>
               <div class="warn-box" id="warnBox"></div>
 
               <div class="sub-h"><span>Per-depth overrides <span style="color:var(--faint)">(optional)</span></span><button class="link-btn" id="addOverride">+ Override a depth</button></div>
@@ -333,13 +352,14 @@ function md(src) {
 }
 
 // ---------- state ----------
-const S = { eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
+const S = { menu: { leaf: [], orchestrator: [] }, eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
 // V2 profiles used backend/variant/effort; V3 uses runtime/reasoning/tools/endpoint
 function uiProfile(p) { if (!p) return p; if (p.runtime) return p; return { ...p, runtime: p.backend === "opencode-slim" ? "opencode" : p.backend, tools: p.backend === "opencode-slim" ? "none" : p.tools, reasoning: p.reasoning ?? p.variant ?? p.effort } }
 const allProfiles = () => Object.fromEntries(Object.entries({ ...S.meta.defaults.profiles, ...Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)])) }).map(([k, p]) => [k, { ...uiProfile(p), name: k }]))
 function profileFromCustom(c) { const p = { runtime: c.runtime, model: c.model, note: "custom" }; if (c.endpoint) p.endpoint = c.endpoint; if (c.reasoning) p.reasoning = c.reasoning; if (c.tools === "none") p.tools = "none"; return p }
 function migrateCustom(c) { if (c.runtime) return c; return { name: c.name, runtime: c.backend === "opencode-slim" ? "opencode" : c.backend || "opencode", endpoint: "", model: c.model || "", reasoning: c.level || "", tools: c.backend === "opencode-slim" ? "none" : "" } }
-const BACKEND_LABEL = { native: "Native loop", opencode: "OpenCode", "claude-code": "Claude Code", mock: "Mock (no model)" }
+const BACKEND_LABEL = { native: "Native loop", opencode: "OpenCode", "claude-code": "Claude Code", codex: "Codex (ChatGPT)", mock: "Mock (no model)" }
+const RUNTIME_CHOICES = ["native", "opencode", "claude-code", "codex"]
 const KIND_PROTOCOLS = { ollama: ["ollama", "openai", "anthropic"], openai: ["openai"], anthropic: ["anthropic"] }
 const customEpsObj = () => Object.fromEntries(S.customEps.filter((e) => e.name && e.baseURL).map((e) => [e.name, { kind: e.kind, baseURL: e.baseURL, ...(e.apiKey ? { apiKey: e.apiKey } : {}), note: "custom" }]))
 const allEps = () => [...S.eps, ...S.customEps.filter((e) => e.name && e.baseURL).map((e) => ({ name: e.name, kind: e.kind, baseURL: e.baseURL, custom: true, protocols: KIND_PROTOCOLS[e.kind] || [], ...(S.probes[e.name] || { ok: null, models: [] }) }))]
@@ -402,6 +422,7 @@ function applyPreset(name, withLimits) {
   const d = S.meta.defaults, p = d.presets[name]
   S.preset = name; S.orch = p.orchestrator; S.leaf = p.leaf; S.checker = p.checker
   S.overrides = Object.entries(p.byDepth || {}).map(([depth, v]) => ({ depth: +depth, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
+  S.menu = { leaf: [...(p.menu?.leaf || [])], orchestrator: [...(p.menu?.orchestrator || [])] }
   if (withLimits) { applyLimits({ ...d.limits, ...(p.limits || {}) }); S.policy = p.policy || d.policy; S.checkOrch = p.checkOrchestrators ?? d.checkOrchestrators }
 }
 function profileOptions(sel, { blank } = {}) {
@@ -422,7 +443,7 @@ function renderReady() {
   const item = (ok, label, detail) => `<span title="${esc(detail || "")}"><span class="dot ${ok ? "success" : ok === null ? "" : "error"}"></span>${esc(label)}</span>`
   const rt = r.runtimes || {}
   const eps = allEps().filter((e) => e.local || e.custom)
-  $("#ready").innerHTML = ["native", "opencode", "claude-code"].map((k) => item(rt[k] ? rt[k].ok : null, (BACKEND_LABEL[k] || k) + (rt[k] ? (rt[k].ok ? "" : ": not ready") : ""), rt[k]?.detail)).join("")
+  $("#ready").innerHTML = RUNTIME_CHOICES.map((k) => item(rt[k] ? rt[k].ok : null, (BACKEND_LABEL[k] || k) + (rt[k] ? (rt[k].ok ? "" : ": not ready") : ""), rt[k]?.detail)).join("")
     + item(r.jev, r.jev ? "Jev key set" : "No Jev key", r.jev ? "" : "Set TYPESAFE_API_KEY in .env")
     + eps.filter((e) => e.ok).map((e) => item(true, `${e.name}: ${e.models.length} model${e.models.length === 1 ? "" : "s"}`, e.baseURL)).join("")
 }
@@ -486,7 +507,7 @@ function renderComposer() {
     const eps = allEps().filter((e) => (e.protocols || []).some((x) => rt.protocols.includes(x)))
     return `<div class="cp-row" data-i="${i}">
       <input type="text" class="cp-n span2" placeholder="name" value="${esc(c.name)}">
-      <select class="cp-r">${["native", "opencode", "claude-code"].map((b) => `<option value="${b}" ${b === c.runtime ? "selected" : ""}>${BACKEND_LABEL[b]}</option>`).join("")}</select>
+      <select class="cp-r">${RUNTIME_CHOICES.map((b) => `<option value="${b}" ${b === c.runtime ? "selected" : ""}>${BACKEND_LABEL[b]}</option>`).join("")}</select>
       <select class="cp-e">${rt.needsEndpoint ? "" : `<option value="">${c.runtime === "claude-code" ? "Claude login" : "own providers"}</option>`}${eps.map((e) => `<option value="${esc(e.name)}" ${e.name === c.endpoint ? "selected" : ""}>@ ${esc(e.name)}${e.ok === false ? " ✗" : ""}</option>`).join("")}</select>
       <button class="icon-btn cp-x" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <input type="text" class="cp-m span2" list="ml-${i}" placeholder="${c.endpoint ? "model id" : c.runtime === "claude-code" ? "opus / sonnet / haiku" : "provider/model"}" value="${esc(c.model)}"><datalist id="ml-${i}">${modelsFor(c).map((m) => `<option value="${esc(m)}">`).join("")}</datalist>
@@ -503,12 +524,51 @@ function renderComposer() {
     $(".cp-x", row).onclick = () => { S.custom.splice(+row.dataset.i, 1); saveCustom(); renderComposer() }
   })
 
+  renderMenu(); renderPlan()
   renderEndpoints()
   $$("#policy button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.policy))
   const D = +$("#maxDepth").value
   $("#policyNote").textContent = D === 0 ? "Depth 0: the root is a single leaf (no orchestration). Useful as a baseline."
     : S.policy === "auto" ? `Orchestrators choose leaf or sub-orchestrator for each subtask. Depth ${D} agents are always leaves.`
     : `Every subtask above depth ${D} goes to a sub-orchestrator; leaves only at depth ${D}.`
+}
+function renderMenu() {
+  for (const [role, el] of [["leaf", "#menuLeaf"], ["orchestrator", "#menuOrch"]]) {
+    const list = S.menu[role]
+    $(el).innerHTML = list.map((n, i) => `<span class="mchip">${esc(n)}<button data-i="${i}" title="Remove">×</button></span>`).join("") +
+      `<select><option value="">+ add a model…</option>${profileOptions("").replace(/<option value="" [^>]*>[^<]*<\/option>/, "")}</select>`
+    $$(`${el} .mchip button`).forEach((b) => (b.onclick = () => { list.splice(+b.dataset.i, 1); custom() }))
+    const sel = $(`${el} select`); sel.value = ""
+    sel.onchange = () => { if (sel.value && !list.includes(sel.value)) list.push(sel.value); custom() }
+  }
+}
+// what a child at depth d in role runs on, mirroring lib/config.mjs childOptions()
+function planFor(role, d) {
+  const o = S.overrides.find((x) => x.depth === d && x[role])
+  const def = o ? o[role] : role === "orchestrator" ? S.orch : S.leaf
+  return { def, alts: d === 0 ? [] : S.menu[role].filter((x) => x !== def) }
+}
+function renderPlan() {
+  const D = +$("#maxDepth").value || 0, P = allProfiles()
+  const box = (role, d) => {
+    const { def, alts } = planFor(role, d), p = P[def] || {}
+    const where = [BACKEND_LABEL[p.runtime] || p.runtime, p.endpoint ? "@ " + p.endpoint : ""].filter(Boolean).join(" ")
+    return `<div class="pl-box ${role}"><div class="h"><span style="color:var(--${role === "orchestrator" ? "orch" : "leaf"})">${role === "orchestrator" ? "◆" : "●"}</span><b>${esc(def || "—")}</b><span style="color:var(--faint);font-size:11px;margin-left:auto">${role}</span></div>
+      <div class="m" title="${esc(p.model || "")}">${esc(String(p.model || "").split("/").pop())}${p.reasoning ? " · " + esc(p.reasoning) : ""} · ${esc(where)}</div>
+      ${alts.length ? `<div class="alt">parent may pick: ${alts.map((a) => `<code>${esc(a)}</code>`).join("")}</div>` : ""}</div>`
+  }
+  const rows = []
+  for (let d = 0; d <= D; d++) {
+    const boxes = []
+    if (d === 0) boxes.push(box(D === 0 ? "leaf" : "orchestrator", 0))
+    else {
+      if (d < D) boxes.push(box("orchestrator", d))
+      if (d === D || S.policy === "auto") boxes.push(box("leaf", d))
+    }
+    if (d > 0) rows.push(`<div class="pl-row"><span></span><div class="pl-link">│ delegates to (≤ ${esc($("#maxDelegations").value)} each)<br>▼</div></div>`)
+    rows.push(`<div class="pl-row"><div class="pl-d">depth ${d}${d === 0 ? "<br>root" : ""}</div><div class="pl-boxes">${boxes.join("")}</div></div>`)
+  }
+  $("#plan").innerHTML = `<h3>Tree plan <span>what runs at each depth · orchestrators see this list and pick per subtask</span></h3>${rows.join("")}`
 }
 function levelsFor(c) { const rt = S.meta.runtimes?.[c.runtime]; if (c.runtime === "opencode" && !c.endpoint) return S.meta.models.find((m) => m.id === c.model)?.variants || rt?.reasoning || []; return (rt?.reasoning || []).filter((x) => x !== "default") }
 function modelsFor(c) { if (c.endpoint) return (epByName(c.endpoint)?.models || []).map((m) => m.id); if (c.runtime === "claude-code") return ["opus", "sonnet", "haiku", "claude-opus-5-5", "claude-sonnet-5-5"]; return S.meta.models.map((m) => m.id) }
@@ -522,6 +582,7 @@ $("#addOverride").onclick = () => { S.overrides.push({ depth: Math.min(1, +$("#m
 $("#addProfile").onclick = () => { const ep = allEps().find((e) => e.ok && e.local); S.custom.push({ name: `custom-${S.custom.length + 1}`, runtime: ep ? "native" : "opencode", endpoint: ep?.name || "", model: "", reasoning: "", tools: "" }); saveCustom(); renderComposer() }
 $$("#policy button").forEach((b) => (b.onclick = () => { S.policy = b.dataset.v; renderComposer() }))
 $("#maxDepth").oninput = renderComposer
+$("#maxDelegations").oninput = renderPlan
 try { S.custom = JSON.parse(localStorage.getItem("th.custom") || "[]").map(migrateCustom) } catch {}
 try { S.customEps = JSON.parse(localStorage.getItem("th.endpoints") || "[]") } catch {}
 
@@ -534,8 +595,9 @@ async function startRun() {
     for (const o of S.overrides) { if (!o.orchestrator && !o.leaf) continue; byDepth[o.depth] = { ...(o.orchestrator ? { orchestrator: o.orchestrator } : {}), ...(o.leaf ? { leaf: o.leaf } : {}) } }
     const profiles = Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)]))
     const isPreset = S.preset !== "custom"
+    const menu = { leaf: S.menu.leaf, orchestrator: S.menu.orchestrator }
     const body = {
-      task, policy: S.policy, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(),
+      task, policy: S.policy, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(), menu,
       preset: isPreset ? S.preset : S.meta.defaults.preset,
       ...(isPreset ? {} : { orchestrator: S.orch, leaf: S.leaf, byDepth }),
       limits: { maxDepth: +$("#maxDepth").value, maxDelegations: +$("#maxDelegations").value, maxNodes: +$("#maxNodes").value, maxAttempts: +$("#maxAttempts").value, nodeTimeoutSec: +$("#timeout").value, runTimeoutSec: +$("#runTimeout").value },
@@ -620,7 +682,7 @@ function renderRun() {
     ["Cost", `${fmt$(cost.orchestrator + cost.leaf + cost.check)} <span style="color:var(--faint);font-weight:400">(◆ ${fmt$(cost.orchestrator)} · ● ${fmt$(cost.leaf)} · ✓ ${fmt$(cost.check)})</span>`],
   ].map(([k, val]) => `<span>${k} <b>${val}</b></span>`).join("")
   $("#rLegend").innerHTML = c.version >= 2
-    ? `<span><span style="color:var(--orch)">◆</span> orchestrator: ${esc(c.orchestrator)}</span><span><span style="color:var(--leaf)">●</span> leaf: ${esc(c.leaf)}</span><span>✓ checker: ${esc(c.checker)}</span>${Object.entries(c.byDepth || {}).map(([d, o]) => `<span>depth ${d}: ${esc([o.orchestrator, o.leaf].filter(Boolean).join(" / "))}</span>`).join("")}<span>policy: ${esc(c.policy)}</span>`
+    ? `<span><span style="color:var(--orch)">◆</span> orchestrator: ${esc(c.orchestrator)}</span><span><span style="color:var(--leaf)">●</span> leaf: ${esc(c.leaf)}</span><span>✓ checker: ${esc(c.checker)}</span>${Object.entries(c.byDepth || {}).map(([d, o]) => `<span>depth ${d}: ${esc([o.orchestrator, o.leaf].filter(Boolean).join(" / "))}</span>`).join("")}${c.menu?.leaf?.length ? `<span>● menu: ${esc(c.menu.leaf.join(", "))}</span>` : ""}${c.menu?.orchestrator?.length ? `<span>◆ menu: ${esc(c.menu.orchestrator.join(", "))}</span>` : ""}<span>policy: ${esc(c.policy)}</span>`
     : `<span>V1 run · preset ${esc(c.preset)}</span>`
   $("#outputMd").innerHTML = r.output ? md(r.output) : root?.output ? md(root.output) : `<div class="empty">${r.active ? "The root hasn't finished yet." : "No final output."}</div>`
   renderTree()
@@ -654,6 +716,7 @@ function renderTree() {
     if (n.attempt > 1) tags.push(`<span class="tag info" title="retry of ${esc(n.retryOf)}">↻${n.attempt}</span>`)
     if (n.selfStatus === "blocked" || n.selfStatus === "too_big") tags.push(`<span class="tag warn" title="${esc(n.reason || "")}">${n.selfStatus === "blocked" ? "blocked" : "too big"}</span>`)
     if (n.check) tags.push(`<span class="tag ${n.check.verdict === "success" ? "ok" : n.check.verdict === "not_success" ? "warn" : ""}" title="${esc(n.check.by)}${n.check.error ? ": " + esc(n.check.error) : ""}">✓${n.check.verdict === "success" ? "" : n.check.verdict === "not_success" ? "✗" : "?"}${n.check.confidence != null ? " " + n.check.confidence.toFixed(2) : ""}</span>`)
+    if (n.profileChosen) tags.push(`<span class="tag info" title="model chosen by its parent">picked</span>`)
     if (n.toolCalls?.delegate) tags.push(`<span class="tag" title="delegate calls">⑂${n.toolCalls.delegate}</span>`)
     return `<div class="node ${n.role} ${n.status === "running" ? "running" : ""} ${n.verdict && s === n.verdict ? "v-" + n.verdict : ""} ${S.sel === n.id ? "sel" : ""}" data-id="${esc(n.id)}" style="left:${off + n.x}px;top:${n.y}px">
       <div class="row1"><span class="id">${esc(n.id)}</span><span class="role">${n.role === "orchestrator" ? "◆ orch" : "● leaf"}</span>
@@ -686,7 +749,7 @@ function renderDrawer() {
     <div class="parent-link">${n.parent ? `Delegated by <a data-go="${esc(n.parent)}">${esc(n.parent)}</a> as a ${esc(n.role)}${n.kindRequested && n.kindRequested !== n.role ? ` (asked for ${esc(n.kindRequested)})` : ""}. It saw only the brief below.` : "Root: it received your prompt as its brief."}
       ${n.retryOf ? ` Attempt ${n.attempt}, retrying <a data-go="${esc(n.retryOf)}">${esc(n.retryOf)}</a>.` : ""}${retries.length ? ` Retried as ${retries.map((x) => `<a data-go="${esc(x.id)}">${esc(x.id)}</a>`).join(", ")}.` : ""}</div>
     <div class="meta-grid">
-      <div>Profile<b title="${esc(n.profile)}">${esc(n.profile)}</b></div>
+      <div>Profile<b title="${esc(n.profile)}">${esc(n.profile)}${n.profileChosen ? ` <span style="color:var(--check);font-weight:400">(picked by parent)</span>` : ""}</b></div>
       <div>Runtime<b title="${esc(n.endpointURL || "")}">${esc(n.runtime || n.backend || "")}${n.endpoint ? " @ " + esc(n.endpoint) : ""}</b></div>
       <div>Model<b title="${esc(n.model)}">${esc((n.model || "").split("/").pop())}</b></div>
       <div>Reasoning<b>${esc(n.reasoning || n.variant || "default")}${n.toolMode === "text" ? " · text tools" : ""}</b></div>
@@ -755,6 +818,7 @@ $("#rerunBtn").onclick = () => {
     applyLimits(c.limits); S.policy = c.policy; S.checker = c.checker; S.checkOrch = c.checkOrchestrators
     S.orch = c.orchestrator; S.leaf = c.leaf
     S.overrides = Object.entries(c.byDepth || {}).map(([d, v]) => ({ depth: +d, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
+    S.menu = { leaf: [...(c.menu?.leaf || [])], orchestrator: [...(c.menu?.orchestrator || [])] }
     S.preset = c.preset !== "custom" && S.meta.defaults.presets[c.preset] ? c.preset : "custom"
     const known = S.meta.defaults.profiles
     for (const [name, p0] of Object.entries(c.profiles || {})) { const p = uiProfile(p0); if (!known[name] && !S.custom.find((x) => x.name === name)) S.custom.push({ name, runtime: p.runtime, endpoint: p.endpoint || "", model: p.model, reasoning: p.reasoning || "", tools: p.tools || "" }) }

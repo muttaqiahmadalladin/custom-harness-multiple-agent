@@ -1,6 +1,6 @@
 # Tree harness
 
-A multi-agent tree harness. Agents run on [OpenCode](https://opencode.ai), Claude Code, or the harness's own HTTP loop, against hosted or **local models** (Ollama, LM Studio, llama.cpp, vLLM, any OpenAI- or Anthropic-compatible server).
+A multi-agent tree harness. Agents run on [OpenCode](https://opencode.ai), Claude Code, Codex (your ChatGPT login), or the harness's own HTTP loop, against hosted or **local models** (Ollama, LM Studio, llama.cpp, vLLM, any OpenAI- or Anthropic-compatible server).
 
 **Orchestrators** split a task, hand pieces to sandboxed subagents, review what comes back, push weak results back down, and merge. **Leaves** do the actual work, each in its own empty folder, seeing nothing but the brief their parent wrote. Every result comes back as **success**, **not success**, or **error**, judged by the agent itself plus an independent checker ([TypeSafe Jev](https://docs.typesafe.ai) or a cheap LLM).
 
@@ -14,6 +14,7 @@ The tree design (roles, briefs, push-back, verdicts) is in [docs/V2.md](docs/V2.
 npm install -g opencode-ai @anthropic-ai/claude-code   # the two agent runtimes
 opencode auth login                                     # OpenCode Zen / other providers (GLM, Opus, GPT… via OpenCode)
 claude auth login                                       # Claude Code profiles (cc-*) use your Claude login
+npm install -g @openai/codex && codex login             # Codex profiles (codex-*) use your ChatGPT login
 cp .env.example .env                                    # then set TYPESAFE_API_KEY for the Jev checker
 ```
 
@@ -34,6 +35,8 @@ node server.mjs      # http://localhost:4317
 ```
 
 - **Compose:** pick a preset, or choose the orchestrator, leaf and checker profiles yourself. You can override models for specific depths and add custom profiles (runtime + endpoint + model + reasoning + tools). Set the limits (depth, delegations, agents, attempts, timeouts) and the sub-orchestrator policy. The readiness chips show which runtimes, endpoints and Jev are usable, and warnings flag models that aren't pulled, servers that are down, or models too big for this machine's RAM.
+- **Tree plan:** a diagram of what runs at each depth (orchestrator and leaf models, per-depth overrides) and which extra models parents may pick, updated as you change settings.
+- **Models orchestrators can choose:** add profiles to the leaf or sub-orchestrator menu. Every orchestrator is told the default model for its children and the menu, and picks per subtask with delegate's `profile`. Picked agents get a `picked` tag in the run tree.
 - **Model servers:** every endpoint with its status and models. Click ◆ or ● on a model to make it the orchestrator or leaf. "+ Server" adds any URL (kept in your browser) and tests it.
 - **Watch:** the live tree shows ◆ orchestrators and ● leaves, each with its verdict, push-back tags (`blocked` / `too big`), retries (↻), checker result and confidence, and delegate count. Click an agent to see the exact brief it got, its self-report, the checker's call, its output, its sandbox, and every `delegate` call with the brief sent and the result returned.
 - **Stop** kills the whole tree. **Edit & rerun** copies the settings back into the composer.
@@ -48,6 +51,8 @@ node harness.mjs endpoints                  # probe model servers and list their
 node harness.mjs run "task" --preset local-small
 node harness.mjs run "task" --orchestrator glm --leaf native@ollama:qwen3:4b#none   # inline profile spec
 node harness.mjs run "task" --orchestrator deepseek-pro --orchestrator-at 1=glm-flash --leaf opus-low --max-depth 2   # per-depth models
+node harness.mjs run "task" --preset glm --leaf opus-low-slim --leaf-menu sonnet-low-slim,codex-sol-low,local-qwen3   # orchestrators pick per leaf
+node harness.mjs run "task" --preset codex-chooser   # all on ChatGPT: Luna orchestrates, picks Luna/Sol/Astra per leaf
 node harness.mjs run "task" --preset glm-opus
 node harness.mjs run --task-file tasks/energy-briefing.md --orchestrator glm --leaf opus-low-slim --checker jev --max-depth 2
 node harness.mjs run "task" --preset mock   # no models: exercises the plumbing
@@ -75,9 +80,13 @@ node harness.mjs show latest
 | `local-small` | Qwen3 8B on Ollama | Qwen3 1.7B on Ollama | Jev, else local |
 | `glm-local-leaves` | GLM 5.3 (OpenCode) | GLM 4.7 Flash on Ollama | Jev, else local |
 | `local-orchestrator-opus` | GLM 4.7 Flash on Ollama | Opus 5.5, no tools | Jev |
-| `fake` | test fixture | test fixture | fixture LLM |
+| `codex-all` | Codex GPT-6 Luna (ChatGPT) | Codex GPT-6.1 Sol | Jev, else local |
+| `codex-chooser` | Codex GPT-6 Luna | picks Luna / GPT-6.1 Sol / GPT-6.2 Astra per leaf | Jev, else local |
+| `glm-codex` | GLM 5.3 | Codex GPT-6.1 Sol | Jev |
+| `glm-chooser` | GLM 5.3 | picks Opus / Sonnet / Codex Sol / GPT-5.5 / local Qwen3 per leaf | Jev |
+| `fake`, `fake-chooser` | test fixture | test fixture | fixture LLM |
 
-`glm-*` and `opus-*` OpenCode profiles need OpenCode Zen balance. `cc-*` profiles use your Claude subscription. Local profiles are free but need the model pulled (`ollama pull …`).
+`glm-*` and `opus-*` OpenCode profiles need OpenCode Zen balance. `cc-*` profiles use your Claude subscription. `codex-*` profiles use your ChatGPT subscription; `api-gpt-*` profiles use an `OPENAI_API_KEY`. Local profiles are free but need the model pulled (`ollama pull …`).
 
 ## Tests
 
@@ -107,7 +116,7 @@ Each run is saved to `runs/<time>-<preset>-d<depth>-<policy>/`:
 - `lib/prompts.mjs`: everything said to a model: system prompts, brief template, role rules, status protocol
 - `lib/tree.mjs`: running nodes, `delegate`, limits, verdicts
 - `lib/endpoints.mjs`: endpoint protocols, auth, discovery, OpenCode provider injection
-- `lib/runtimes/`: `native` (HTTP loop with `wire/openai` and `wire/ollama`), `opencode`, `claude-code`, `mock`, and the registry
+- `lib/runtimes/`: `native` (HTTP loop with `wire/openai` and `wire/ollama`), `opencode`, `claude-code`, `codex`, `mock`, and the registry
 - `lib/tools.mjs`: the `delegate` schema and the sandboxed file tools; `lib/events.mjs`: the normalized event log
 - `lib/checker.mjs`: the Jev and LLM checkers
 - `lib/mcp-delegate.mjs`: the `delegate` tool as an MCP server, for Claude Code orchestrators

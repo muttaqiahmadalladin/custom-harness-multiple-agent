@@ -16,6 +16,7 @@ export default tool({
     done_criteria: s.string().optional().describe("How to tell the result is good. The checker judges against this."),
     max_words: s.number().int().positive().optional().describe("Upper bound on the answer's length."),
     kind: s.enum(["leaf", "orchestrator"]).optional().describe('"leaf" does the work; "orchestrator" splits it further. Default leaf.'),
+    profile: s.string().optional().describe("Model profile for this subagent, from the 'Subagent models' list in your instructions. Omit to use the default for that kind."),
     retry_of: s.string().optional().describe("Id of an earlier subagent whose subtask this re-attempts, e.g. 0.2"),
     label: s.string().optional().describe("Short name for the run log."),
   },

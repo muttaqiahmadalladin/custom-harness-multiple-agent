@@ -31,12 +31,14 @@ function decide(model, messages, hasTools) {
   }
 
   if (model === "fake-orchestrator") {
+    // model choice: if the prompt offers other profiles, use the first one for the second subtask
+    const offered = /You may instead pick[^\n]*\n\s+- `([^`]+)`/.exec(user)?.[1]
     if (!toolMsgs.length)
       return {
         content: "Splitting into two parts.",
         toolCalls: [
           { name: "delegate", args: { goal: "List two facts about tides.", inputs: "Audience: kids.", output_format: "Two bullets.", done_criteria: "Two correct facts.", max_words: 60, kind: "leaf", label: "tides" } },
-          { name: "delegate", args: { goal: "PUSHBACK: describe the moon's phases.", output_format: "One paragraph.", done_criteria: "Names the phases.", max_words: 80, kind: "leaf", label: "phases" } },
+          { name: "delegate", args: { goal: "PUSHBACK: describe the moon's phases.", output_format: "One paragraph.", done_criteria: "Names the phases.", max_words: 80, kind: "leaf", label: "phases", ...(offered ? { profile: offered } : {}) } },
         ],
       }
     const lastBatch = messages.slice(messages.findLastIndex((m) => m.role === "assistant") + 1).map((m) => String(m.content)).join("\n")

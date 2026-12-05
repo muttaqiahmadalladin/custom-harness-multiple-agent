@@ -54,6 +54,12 @@
       "kind": "ollama",
       "baseURL": "http://127.0.0.1:4399",
       "note": "dev fixture, Ollama API: node test/fake-llm.mjs"
+    },
+    "openai": {
+      "kind": "openai",
+      "baseURL": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "note": "OpenAI API (pay per token)"
     }
   },
   "profiles": {
@@ -255,6 +261,57 @@
       "model": "fake-notools",
       "note": "dev fixture: model without function calling"
     },
+    "fake-ollama-leaf": {
+      "runtime": "native",
+      "endpoint": "fake-ollama",
+      "model": "fake-leaf",
+      "reasoning": "none",
+      "note": "dev fixture via the Ollama wire"
+    },
+    "codex-luna-low": {
+      "runtime": "codex",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6 Luna (small, fast), low reasoning"
+    },
+    "codex-sol-low": {
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6.1 Sol, low reasoning"
+    },
+    "codex-sol-medium": {
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "ChatGPT login: GPT-6.1 Sol, medium reasoning"
+    },
+    "codex-astra-low": {
+      "runtime": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6.2 Astra, low reasoning"
+    },
+    "codex-sol-ultra": {
+      "runtime": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "ultra",
+      "note": "ChatGPT login: GPT-6.2 Sol on ultra reasoning (slow, heavy)"
+    },
+    "api-gpt-6-luna": {
+      "runtime": "native",
+      "endpoint": "openai",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "note": "OpenAI API key: GPT-6 Luna through the native loop"
+    },
+    "api-gpt-6.1-sol": {
+      "runtime": "native",
+      "endpoint": "openai",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low",
+      "note": "OpenAI API key: GPT-6.1 Sol through the native loop"
+    },
     "mock-orchestrator": {
       "runtime": "mock",
       "model": "mock",
@@ -264,13 +321,6 @@
       "runtime": "mock",
       "model": "mock",
       "note": "no model: canned answers, some push back on attempt 1"
-    },
-    "fake-ollama-leaf": {
-      "runtime": "native",
-      "endpoint": "fake-ollama",
-      "model": "fake-leaf",
-      "reasoning": "none",
-      "note": "dev fixture via the Ollama wire"
     }
   },
   "checkers": {
@@ -447,6 +497,62 @@
         "maxDepth": 2
       },
       "description": "Depth 0 DeepSeek V4 Pro orchestrates, depth 1 GLM 5.3 Flash orchestrates, Opus 5.5 low leaves"
+    },
+    "codex-all": {
+      "orchestrator": "codex-luna-low",
+      "leaf": "codex-sol-low",
+      "checker": "jev-or-local",
+      "description": "Everything on your ChatGPT login: GPT-6 Luna orchestrates, GPT-6.1 Sol leaves"
+    },
+    "glm-codex": {
+      "orchestrator": "glm",
+      "leaf": "codex-sol-low",
+      "checker": "jev",
+      "description": "GLM orchestrates, ChatGPT (Codex) GPT-6.1 Sol leaves"
+    },
+    "codex-chooser": {
+      "orchestrator": "codex-luna-low",
+      "leaf": "codex-luna-low",
+      "menu": {
+        "leaf": [
+          "codex-sol-low",
+          "codex-astra-low"
+        ]
+      },
+      "checker": "jev-or-local",
+      "limits": {
+        "maxDepth": 1,
+        "maxDelegations": 3
+      },
+      "description": "ChatGPT login only. GPT-6 Luna orchestrates and picks each leaf's model: Luna (default), GPT-6.1 Sol or GPT-6.2 Astra"
+    },
+    "glm-chooser": {
+      "orchestrator": "glm",
+      "leaf": "opus-low-slim",
+      "menu": {
+        "leaf": [
+          "sonnet-low-slim",
+          "codex-sol-low",
+          "gpt-5.5-none",
+          "local-qwen3"
+        ]
+      },
+      "checker": "jev",
+      "description": "GLM orchestrates and picks a model per leaf: Opus, Sonnet, ChatGPT (Codex), GPT-5.5 or a local Qwen3"
+    },
+    "fake-chooser": {
+      "orchestrator": "fake-orchestrator",
+      "leaf": "fake-leaf",
+      "menu": {
+        "leaf": [
+          "fake-ollama-leaf"
+        ]
+      },
+      "checker": "fake-llm",
+      "limits": {
+        "maxDepth": 1
+      },
+      "description": "test fixture: the fake orchestrator picks a menu model for one leaf"
     }
   }
 }

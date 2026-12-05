@@ -15,6 +15,8 @@
 //                              e.g. native@ollama:qwen3:1.7b#none   claude-code@ollama:glm-4.7-flash
 //   --orchestrator-at D=PROFILE   orchestrators at depth D use PROFILE (repeatable)
 //   --leaf-at D=PROFILE           leaves at depth D use PROFILE (repeatable)
+//   --leaf-menu A,B,C             profiles orchestrators may choose for each leaf (delegate "profile")
+//   --orchestrator-menu A,B       profiles they may choose for each sub-orchestrator
 //   --checker NAME           jev | jev-or-local | local-llm | glm-flash | none | …
 //   --max-depth N            0 = one agent does everything (baseline)
 //   --max-delegations N      delegate calls per orchestrator, retries included
@@ -44,6 +46,8 @@ const { values: opt, positionals } = parseArgs({
     leaf: { type: "string" },
     "orchestrator-at": { type: "string", multiple: true },
     "leaf-at": { type: "string", multiple: true },
+    "leaf-menu": { type: "string" },
+    "orchestrator-menu": { type: "string" },
     checker: { type: "string" },
     "max-depth": { type: "string" },
     "max-delegations": { type: "string" },
@@ -80,6 +84,7 @@ function byDepthFlags() {
 function overrides(extra = {}) {
   return {
     byDepth: byDepthFlags(),
+    menu: opt["leaf-menu"] || opt["orchestrator-menu"] ? { leaf: opt["leaf-menu"], orchestrator: opt["orchestrator-menu"] } : undefined,
     preset: opt.preset,
     orchestrator: opt.orchestrator,
     leaf: opt.leaf,
@@ -109,7 +114,7 @@ async function runOnce(task, cfg, { quiet = false } = {}) {
   const runDir = createRun(task, cfg, { name: opt.name })
   const L = cfg.limits
   log(`run   ${path.relative(HARNESS_ROOT, runDir)}`)
-  log(`roles orchestrator=${cfg.orchestrator}  leaf=${cfg.leaf}  checker=${cfg.checker}${Object.keys(cfg.byDepth).length ? `  byDepth=${JSON.stringify(cfg.byDepth)}` : ""}`)
+  log(`roles orchestrator=${cfg.orchestrator}  leaf=${cfg.leaf}  checker=${cfg.checker}${Object.keys(cfg.byDepth).length ? `  byDepth=${JSON.stringify(cfg.byDepth)}` : ""}${Object.keys(cfg.menu ?? {}).length ? `  menu=${JSON.stringify(cfg.menu)}` : ""}`)
   log(`tree  depth≤${L.maxDepth} delegations≤${L.maxDelegations} agents≤${L.maxNodes} attempts≤${L.maxAttempts} policy=${cfg.policy}\n`)
 
   const seen = new Map()
@@ -193,5 +198,5 @@ if (cmd === "run") {
     else for (const m of e.models) log(`    ${m.id}${m.params ? `  ${m.params}` : ""}${m.quant ? ` ${m.quant}` : ""}${m.size ? `  ${(m.size / 1e9).toFixed(1)} GB` : ""}${m.tools === false ? "  (no tool calling → text tools)" : ""}${m.thinking ? "  thinking" : ""}${m.contextLength ? `  ctx ${m.contextLength}` : ""}`)
   }
 } else {
-  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 31).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
+  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 33).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
 }

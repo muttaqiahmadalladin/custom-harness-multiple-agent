@@ -21,6 +21,7 @@ const cases = [
   { name: "native · OpenAI wire · text tool fallback", o: { preset: "fake", leaf: "fake-leaf-text", limits: { maxDepth: 1 } } },
   { name: "native · Ollama wire", o: { preset: "fake", orchestrator: "native@fake-ollama:fake-orchestrator", leaf: "fake-ollama-leaf", limits: { maxDepth: 1 } } },
   { name: "native · depth 2, policy always", o: { preset: "fake", policy: "always", limits: { maxDepth: 2 } }, nodes: 9, pushBacks: 2 },
+  { name: "model choice: orchestrator picks a menu profile", o: { preset: "fake-chooser" }, picked: { "0.2": "fake-ollama-leaf" } },
   { name: "mock runtime", o: { preset: "mock", limits: { maxDepth: 1 } }, nodes: 5, pushBacks: 1 },
   { name: "unreachable endpoint → error verdict", o: { preset: "fake", orchestrator: "native@lmstudio:nothing", limits: { maxDepth: 1 } }, expect: "error", nodes: 1, pushBacks: 0 },
 ]
@@ -42,6 +43,10 @@ for (const c of cases) {
     if (summary.verdict !== want) problems.push(`root ${summary.verdict} (want ${want}): ${nodes[0]?.error ?? ""}`)
     if (nodes.length !== wantNodes) problems.push(`${nodes.length} agents (want ${wantNodes})`)
     if (pb !== wantPB) problems.push(`${pb} push-backs (want ${wantPB})`)
+    for (const [id, prof] of Object.entries(c.picked ?? {})) {
+      const n = nodes.find((x) => x.id === id)
+      if (n?.profile !== prof || !n.profileChosen) problems.push(`${id} ran ${n?.profile} (want ${prof}, picked by parent)`)
+    }
     msg = problems.length ? `✗ ${problems.join("; ")}` : "✓"
     if (problems.length) failed++
   } catch (e) {
