@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Web UI for the tree harness (V3).  node server.mjs [--port 4317]
+// Web UI for the tree harness (V3).  node server.mjs [--port 4317] [--lan | --host ADDR]
 // No dependencies: node:http + one static page in ui/.
 
 import "./lib/env.mjs"
 import http from "node:http"
 import fs from "node:fs"
 import os from "node:os"
+import crypto from "node:crypto"
 import path from "node:path"
 import { spawn } from "node:child_process"
 import { HARNESS_ROOT, loadBaseConfig, resolveConfig } from "./lib/config.mjs"
@@ -14,7 +15,21 @@ import { discover, discoverAll } from "./lib/endpoints.mjs"
 import { describeRuntimes, readiness as runtimeReadiness } from "./lib/runtimes/index.mjs"
 import { RUNS, createRun, executeRun, listRuns, readRun } from "./lib/run.mjs"
 
-const PORT = Number(process.argv[process.argv.indexOf("--port") + 1]) || Number(process.env.PORT) || 4317
+const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : undefined)
+const PORT = Number(arg("--port")) || Number(process.env.PORT) || 4317
+// --lan (or --host 0.0.0.0) lets other devices on your network open the UI.
+// Anyone who can open it can start runs that spend your credits, so off
+// localhost every request needs the access token (HARNESS_TOKEN, or a random one
+// printed at start). Opening the printed link once sets a cookie.
+const HOST = arg("--host") ?? (process.argv.includes("--lan") ? "0.0.0.0" : "127.0.0.1")
+const LOCAL_ONLY = ["127.0.0.1", "localhost", "::1"].includes(HOST)
+const TOKEN = LOCAL_ONLY ? null : process.env.HARNESS_TOKEN || newToken()
+function newToken() {
+  // keep it in .env (gitignored) so the link stays the same across restarts
+  const t = crypto.randomBytes(12).toString("base64url")
+  fs.appendFileSync(path.join(HARNESS_ROOT, ".env"), `${fs.existsSync(path.join(HARNESS_ROOT, ".env")) ? "\n" : ""}HARNESS_TOKEN=${t}\n`, { mode: 0o600 })
+  return t
+}
 const UI = path.join(HARNESS_ROOT, "ui")
 const active = new Map() // runId -> AbortController
 
@@ -79,6 +94,20 @@ async function body(req) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x")
+  if (TOKEN) {
+    const cookie = /(?:^|;\s*)th_token=([^;]+)/.exec(req.headers.cookie ?? "")?.[1]
+    const given = url.searchParams.get("token")
+    const remote = req.socket.remoteAddress ?? ""
+    const isLoopback = /^(::1|127\.|::ffff:127\.)/.test(remote)
+    if (given && safeEq(given, TOKEN)) {
+      res.writeHead(302, { "set-cookie": `th_token=${TOKEN}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000`, location: "/" })
+      return res.end()
+    }
+    if (!isLoopback && !(cookie && safeEq(cookie, TOKEN))) {
+      res.writeHead(401, { "content-type": "text/plain; charset=utf-8" })
+      return res.end("Tree harness: open the link with ?token=… that the server printed when it started.")
+    }
+  }
   const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent)
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
@@ -172,4 +201,17 @@ function shutdown() {
 process.on("SIGINT", shutdown)
 process.on("SIGTERM", shutdown)
 
-server.listen(PORT, "127.0.0.1", () => console.log(`tree harness UI: http://localhost:${PORT}`))
+function safeEq(a, b) {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b))
+  return x.length === y.length && crypto.timingSafeEqual(x, y)
+}
+
+server.listen(PORT, HOST, () => {
+  console.log(`tree harness UI: http://localhost:${PORT}`)
+  if (!LOCAL_ONLY) {
+    const ips = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => i.address)
+    const host = os.hostname().replace(/\.local$/, "") + ".local"
+    console.log(`other devices on your network (token required):`)
+    for (const h of [host, ...ips]) console.log(`  http://${h}:${PORT}/?token=${TOKEN}`)
+  }
+})

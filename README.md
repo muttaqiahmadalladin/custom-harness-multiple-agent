@@ -32,7 +32,10 @@ Node 22+ is needed. There are no npm dependencies of its own. OpenCode and Claud
 
 ```bash
 node server.mjs      # http://localhost:4317
+node server.mjs --lan   # also reachable from other devices on your network / Tailscale
 ```
+
+With `--lan` the server prints links like `http://<your-mac>.local:4317/?token=…`. Every request from another device needs that token (stored as `HARNESS_TOKEN` in `.env`, created on first start). Opening the link once sets a cookie for 30 days. Anyone with the link can start runs that spend your credits, so keep it private.
 
 - **Compose:** pick a preset, or choose the orchestrator, leaf and checker profiles yourself. You can override models for specific depths and add custom profiles (runtime + endpoint + model + reasoning + tools). Set the limits (depth, delegations, agents, attempts, timeouts) and the sub-orchestrator policy. The readiness chips show which runtimes, endpoints and Jev are usable, and warnings flag models that aren't pulled, servers that are down, or models too big for this machine's RAM.
 - **Context passed down:** brief only, + goals above (default), or + parent brief; whether agents are told where they sit in the tree; whether orchestrators see their grandchildren. Each agent's drawer shows the full prompt it received.
