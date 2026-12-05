@@ -2,3 +2,5 @@ runs/
 node_modules/
 .DS_Store
 .env
+runs/
+bench/tmp-task.md

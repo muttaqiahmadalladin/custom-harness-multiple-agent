@@ -1,0 +1,30 @@
+{
+  "grader": {
+    "base": "http://localhost:11434",
+    "model": "qwen3:8b"
+  },
+  "kappa_selfreport_vs_grader": null,
+  "coverage": {
+    "leaves": 6,
+    "gradedLeaves": 0,
+    "orchs": 0,
+    "gradedOrchs": 0
+  },
+  "cells": {
+    "1,3": {
+      "runs": 1,
+      "leaves": 6,
+      "orchs": 0,
+      "leaf_rates": {
+        "FR": 0,
+        "PE": 0,
+        "FC": 0
+      },
+      "orch_rates": {
+        "SD": 0,
+        "HD": 0,
+        "ND": 0
+      }
+    }
+  }
+}

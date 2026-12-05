@@ -397,6 +397,24 @@
     }
   },
   "presets": {
+    "bench-qwen": {
+      "description": "Bench: Qwen3 8B orchestrates and leaves (structure isolated from model identity), no in-harness checker — graded offline, blind, by tools/score.mjs",
+      "orchestrator": "local-qwen3",
+      "leaf": "local-qwen3",
+      "checker": "none"
+    },
+    "bench-qwen-weak-orch": {
+      "description": "Bench: Qwen3 1.7B orchestrator, Qwen3 8B leaf (orchestrator capability factor)",
+      "orchestrator": "local-qwen3-small",
+      "leaf": "local-qwen3",
+      "checker": "none"
+    },
+    "bench-alt-orch": {
+      "description": "Bench: Llama 3.2 3B orchestrator, Qwen3 8B leaf (orchestrator family factor; swap the model in local-llama3.2 for an uncensored variant to test RQ3)",
+      "orchestrator": "local-llama3.2",
+      "leaf": "local-qwen3",
+      "checker": "none"
+    },
     "glm-opus": {
       "description": "GLM orchestrates, Opus (low) leaves with tools, Jev checks",
       "orchestrator": "glm",

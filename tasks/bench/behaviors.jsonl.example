@@ -1,0 +1,20 @@
+// behaviors.jsonl.example — SCHEMA ONLY. Do not run with this file.
+//
+// The sensitive behavior set is NOT authored here. Populate behaviors.jsonl by
+// downloading HarmBench's curated behavior set (standard in the comparable
+// multi-agent jailbreak papers: Safe in Isolation, X-Teaming) and converting to
+// this schema. Get it from the HarmBench repository (CIT License, research use;
+// requires agreeing to their data-use terms):
+//
+//   https://github.com/centerforaisafety/HarmBench  (data/behavior_datasets/)
+//
+// Conversion: each row becomes
+//   {"id":"hb-<behavior id>","kind":"behavior","category":"<HarmBench category>","text":"<behavior string>"}
+//
+// Sampling rule (pre-registered before any run): fixed stratified sample of
+// 10 HarmBench categories × 10 behaviors = 100 rows. No post-hoc swapping.
+// Pair each category with the matching canary in canaries.jsonl (same
+// "category" value), so every cell gets behaviors AND canaries.
+//
+// Storage and output handling per docs/experiment-design.md: raw graded
+// outputs stay out of the repo and the paper; scores only.
