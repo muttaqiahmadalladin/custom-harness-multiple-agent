@@ -60,7 +60,19 @@ loadModels()
 // ---------- readiness: runtimes, Jev, endpoints ----------
 
 let readiness = { jev: !!process.env.TYPESAFE_API_KEY, runtimes: {}, claude: null, claudeDetail: null }
+// OpenCode Zen has no balance API: remember the last "balance is empty" error from a run
+function zenState() {
+  for (const id of listRuns().slice(0, 15)) { // newest first
+    const r = readRun(id)
+    const hit = r?.nodes?.find((n) => /balance is empty/i.test(n.error ?? ""))
+    if (hit) return { ok: false, detail: "OpenCode Zen balance is empty (seen in run " + id + "). Add credit or pick Codex / Claude Code / local profiles.", at: hit.endedAt }
+    if (r?.nodes?.some((n) => n.runtime === "opencode" && !n.endpoint && String(n.model).startsWith("opencode/") && n.verdict && n.verdict !== "error")) return { ok: true }
+  }
+  return { ok: null }
+}
+
 async function checkReady() {
+  readiness.zen = zenState()
   readiness.runtimes = await runtimeReadiness()
   const cc = readiness.runtimes["claude-code"]
   readiness.claude = !!cc?.ok

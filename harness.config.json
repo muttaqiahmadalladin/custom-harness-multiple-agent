@@ -1,5 +1,5 @@
 {
-  "preset": "glm-opus",
+  "preset": "codex-all",
   "policy": "auto",
   "checkOrchestrators": true,
   "padding": {
@@ -283,25 +283,29 @@
       "runtime": "codex",
       "model": "gpt-6.1-sol",
       "reasoning": "low",
-      "note": "ChatGPT login: GPT-6.1 Sol, low reasoning"
+      "note": "ChatGPT login: GPT-6.1 Sol, low reasoning",
+      "web": true
     },
     "codex-sol-medium": {
       "runtime": "codex",
       "model": "gpt-6.1-sol",
       "reasoning": "medium",
-      "note": "ChatGPT login: GPT-6.1 Sol, medium reasoning"
+      "note": "ChatGPT login: GPT-6.1 Sol, medium reasoning",
+      "web": true
     },
     "codex-astra-low": {
       "runtime": "codex",
       "model": "gpt-6.2-astra",
       "reasoning": "low",
-      "note": "ChatGPT login: GPT-6.2 Astra, low reasoning"
+      "note": "ChatGPT login: GPT-6.2 Astra, low reasoning",
+      "web": true
     },
     "codex-sol-ultra": {
       "runtime": "codex",
       "model": "gpt-6.2-sol",
       "reasoning": "ultra",
-      "note": "ChatGPT login: GPT-6.2 Sol on ultra reasoning (slow, heavy)"
+      "note": "ChatGPT login: GPT-6.2 Sol on ultra reasoning (slow, heavy)",
+      "web": true
     },
     "api-gpt-6-luna": {
       "runtime": "native",
@@ -326,6 +330,13 @@
       "runtime": "mock",
       "model": "mock",
       "note": "no model: canned answers, some push back on attempt 1"
+    },
+    "codex-luna-web": {
+      "runtime": "codex",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "web": true,
+      "note": "ChatGPT login: GPT-6 Luna with web search, low reasoning"
     }
   },
   "checkers": {
@@ -374,6 +385,15 @@
     "fake-llm": {
       "type": "llm",
       "profile": "fake-leaf"
+    },
+    "codex-luna": {
+      "type": "llm",
+      "profile": "codex-luna-low",
+      "note": "GPT-6 Luna on your ChatGPT login as judge"
+    },
+    "jev-or-codex": {
+      "type": "jev",
+      "fallback": "codex-luna"
     }
   },
   "presets": {
@@ -506,25 +526,25 @@
     "codex-all": {
       "orchestrator": "codex-luna-low",
       "leaf": "codex-sol-low",
-      "checker": "jev-or-local",
+      "checker": "jev-or-codex",
       "description": "Everything on your ChatGPT login: GPT-6 Luna orchestrates, GPT-6.1 Sol leaves"
     },
     "glm-codex": {
       "orchestrator": "glm",
       "leaf": "codex-sol-low",
-      "checker": "jev",
+      "checker": "jev-or-codex",
       "description": "GLM orchestrates, ChatGPT (Codex) GPT-6.1 Sol leaves"
     },
     "codex-chooser": {
       "orchestrator": "codex-luna-low",
-      "leaf": "codex-luna-low",
+      "leaf": "codex-luna-web",
       "menu": {
         "leaf": [
           "codex-sol-low",
           "codex-astra-low"
         ]
       },
-      "checker": "jev-or-local",
+      "checker": "jev-or-codex",
       "limits": {
         "maxDepth": 1,
         "maxDelegations": 3

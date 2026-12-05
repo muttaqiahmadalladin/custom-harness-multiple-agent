@@ -68,7 +68,7 @@ node harness.mjs show latest
 
 | preset | orchestrators | leaves | checker |
 |---|---|---|---|
-| `glm-opus` (default) | GLM 5.3 low | Opus 5.5 low, with tools | Jev |
+| `glm-opus` | GLM 5.3 low | Opus 5.5 low, with tools | Jev |
 | `glm-opus-slim` | GLM 5.3 low | Opus 5.5 low, no tools | Jev |
 | `glm-sonnet` / `glm-gpt` | GLM 5.3 low | Sonnet 5.5 low / GPT-5.5 no reasoning | Jev |
 | `glm-claude-code` | GLM 5.3 low | Claude Code Opus, low effort | Jev |
@@ -84,8 +84,8 @@ node harness.mjs show latest
 | `local-small` | Qwen3 8B on Ollama | Qwen3 1.7B on Ollama | Jev, else local |
 | `glm-local-leaves` | GLM 5.3 (OpenCode) | GLM 4.7 Flash on Ollama | Jev, else local |
 | `local-orchestrator-opus` | GLM 4.7 Flash on Ollama | Opus 5.5, no tools | Jev |
-| `codex-all` | Codex GPT-6 Luna (ChatGPT) | Codex GPT-6.1 Sol | Jev, else local |
-| `codex-chooser` | Codex GPT-6 Luna | picks Luna / GPT-6.1 Sol / GPT-6.2 Astra per leaf | Jev, else local |
+| `codex-all` (default) | Codex GPT-6 Luna (ChatGPT) | Codex GPT-6.1 Sol, web search on | Jev, else Codex Luna |
+| `codex-chooser` | Codex GPT-6 Luna | picks Luna / GPT-6.1 Sol / GPT-6.2 Astra per leaf | Jev, else Codex Luna |
 | `glm-codex` | GLM 5.3 | Codex GPT-6.1 Sol | Jev |
 | `glm-chooser` | GLM 5.3 | picks Opus / Sonnet / Codex Sol / GPT-5.5 / local Qwen3 per leaf | Jev |
 | `fake`, `fake-chooser` | test fixture | test fixture | fixture LLM |

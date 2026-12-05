@@ -474,6 +474,7 @@ function renderComposer() {
     const nm = x.name || "profile"
     if (role === "orchestrator" && x.tools === "none" && x.runtime !== "mock") warns.push(`${nm} has no tools, so it can't delegate. Pick a profile with tools for orchestrators.`)
     if (!x.endpoint && rtReady[x.runtime] && !rtReady[x.runtime].ok) warns.push(`${BACKEND_LABEL[x.runtime]}: ${rtReady[x.runtime].detail}`)
+    if (x.runtime === "opencode" && !x.endpoint && String(x.model).startsWith("opencode/") && S.meta.readiness.zen?.ok === false && !S.meta.models.find((m) => m.id === x.model)?.free) warns.push(`${nm}: ${S.meta.readiness.zen.detail}`)
     if (x.runtime === "native" && !x.endpoint) warns.push(`${nm}: the native runtime needs an endpoint.`)
     const ep = x.endpoint ? epByName(x.endpoint) : null
     if (x.endpoint && !ep) warns.push(`${nm} uses endpoint "${x.endpoint}", which isn't configured.`)
