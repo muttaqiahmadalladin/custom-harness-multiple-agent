@@ -55,6 +55,7 @@ node harness.mjs endpoints                  # probe model servers and list their
 node harness.mjs run "task" --preset local-small
 node harness.mjs run "task" --orchestrator glm --leaf native@ollama:qwen3:4b#none   # inline profile spec
 node harness.mjs run "task" --orchestrator deepseek-pro --orchestrator-at 1=glm-flash --leaf opus-low --max-depth 2   # per-depth models
+node harness.mjs run "task" --shape 3,2   # fixed shape: root makes exactly 3 orchestrators, each exactly 2 leaves (docs/V3.md)
 node harness.mjs run "task" --preset glm --leaf opus-low-slim --leaf-menu sonnet-low-slim,codex-sol-low,local-qwen3   # orchestrators pick per leaf
 node harness.mjs run "task" --preset codex-chooser   # all on ChatGPT: Luna orchestrates, picks Luna/Sol/Astra per leaf
 node harness.mjs run "task" --preset glm-opus

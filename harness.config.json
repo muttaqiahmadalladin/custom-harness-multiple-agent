@@ -70,33 +70,33 @@
   "profiles": {
     "glm": {
       "runtime": "opencode",
-      "model": "opencode/glm-5.3",
+      "model": "opencode-go/glm-5.3",
       "reasoning": "low",
-      "note": "GLM 5.3, low reasoning"
+      "note": "GLM 5.3, low reasoning (OpenCode Go plan)"
     },
     "glm-high": {
       "runtime": "opencode",
-      "model": "opencode/glm-5.3",
+      "model": "opencode-go/glm-5.3",
       "reasoning": "high"
     },
     "glm-flash": {
       "runtime": "opencode",
-      "model": "opencode/glm-5.3-flash",
+      "model": "opencode-go/glm-5.3-flash",
       "reasoning": "low"
     },
     "kimi": {
       "runtime": "opencode",
-      "model": "opencode/kimi-k3.1-pro",
+      "model": "opencode-go/kimi-k3.1-pro",
       "reasoning": "low"
     },
     "qwen-max": {
       "runtime": "opencode",
-      "model": "opencode/qwen3.8-max",
+      "model": "opencode-go/qwen3.8-max",
       "reasoning": "low"
     },
     "deepseek-pro": {
       "runtime": "opencode",
-      "model": "opencode/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4-pro",
       "reasoning": "high"
     },
     "opus-low": {

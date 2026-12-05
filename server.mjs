@@ -153,7 +153,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, runs)
     }
 
-    // POST /api/runs  { task, preset, orchestrator?, leaf?, checker?, byDepth?, limits?, policy?, checkOrchestrators?, profiles?, endpoints?, name? }
+    // POST /api/runs  { task, preset, orchestrator?, leaf?, checker?, byDepth?, limits?, policy?, shape?, checkOrchestrators?, profiles?, endpoints?, name? }
     if (req.method === "POST" && parts[1] === "runs" && !parts[2]) {
       const b = await body(req)
       if (!b.task?.trim()) return send(res, 400, { error: "task is empty" })
@@ -165,6 +165,7 @@ const server = http.createServer(async (req, res) => {
         byDepth: b.byDepth,
         limits: b.limits,
         policy: b.policy,
+        shape: b.shape || undefined,
         checkOrchestrators: b.checkOrchestrators,
         profiles: b.profiles,
         endpoints: b.endpoints,

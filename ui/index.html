@@ -208,6 +208,15 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #2a1416; border: 1px solid rgba(239,107,107,.5); color: #f5b1b1; padding: 9px 14px; border-radius: 9px; font-size: 13px; display: none; z-index: 20; max-width: 80vw; }
   ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #262b34; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+  /* searchable dropdowns (selects with many options) */
+  .ss-pop { position: fixed; z-index: 1000; background: var(--panel); border: 1px solid var(--line-2); border-radius: 9px; box-shadow: 0 12px 32px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden; }
+  .ss-pop input { margin: 6px; width: auto; }
+  .ss-list { overflow-y: auto; padding: 0 4px 6px; }
+  .ss-grp { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; padding: 8px 8px 3px; }
+  .ss-opt { padding: 5px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ss-opt.cur { color: var(--accent); }
+  .ss-opt.hi { background: var(--panel-2); outline: 1px solid var(--line-2); }
+  .ss-empty { padding: 10px 8px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -261,6 +270,8 @@
           <div>
           <div class="card">
             <h3>Tree limits</h3>
+            <label class="field"><span>Fixed shape<small>exact subtasks per level, e.g. 3,2 · empty = models decide</small></span><input type="text" id="shape" placeholder="e.g. 3,2" spellcheck="false"></label>
+            <div class="note" id="shapeNote" style="margin:-4px 0 8px"></div>
             <label class="field"><span>Max depth<small>0 = one agent does it all</small></span><input type="number" id="maxDepth" min="0" max="8"></label>
             <label class="field"><span>Delegations per orchestrator<small>retries included</small></span><input type="number" id="maxDelegations" min="1" max="20"></label>
             <label class="field"><span>Max agents in run</span><input type="number" id="maxNodes" min="1" max="200"></label>
@@ -357,7 +368,7 @@ function md(src) {
 }
 
 // ---------- state ----------
-const S = { padding: { lineage: "goals", architecture: true, subtree: true }, menu: { leaf: [], orchestrator: [] }, eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
+const S = { padding: { lineage: "goals", architecture: true, subtree: true }, menu: { leaf: [], orchestrator: [] }, eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", shape: "", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
 // V2 profiles used backend/variant/effort; V3 uses runtime/reasoning/tools/endpoint
 function uiProfile(p) { if (!p) return p; if (p.runtime) return p; return { ...p, runtime: p.backend === "opencode-slim" ? "opencode" : p.backend, tools: p.backend === "opencode-slim" ? "none" : p.tools, reasoning: p.reasoning ?? p.variant ?? p.effort } }
 const allProfiles = () => Object.fromEntries(Object.entries({ ...S.meta.defaults.profiles, ...Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)])) }).map(([k, p]) => [k, { ...uiProfile(p), name: k }]))
@@ -428,7 +439,7 @@ function applyPreset(name, withLimits) {
   S.preset = name; S.orch = p.orchestrator; S.leaf = p.leaf; S.checker = p.checker
   S.overrides = Object.entries(p.byDepth || {}).map(([depth, v]) => ({ depth: +depth, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
   S.menu = { leaf: [...(p.menu?.leaf || [])], orchestrator: [...(p.menu?.orchestrator || [])] }
-  if (withLimits) { applyLimits({ ...d.limits, ...(p.limits || {}) }); S.policy = p.policy || d.policy; S.checkOrch = p.checkOrchestrators ?? d.checkOrchestrators; S.padding = { lineage: "goals", architecture: true, subtree: true, ...(d.padding || {}), ...(p.padding || {}) } }
+  if (withLimits) { applyLimits({ ...d.limits, ...(p.limits || {}) }); S.policy = p.policy || d.policy; S.shape = shapeStr(p.shape); S.checkOrch = p.checkOrchestrators ?? d.checkOrchestrators; S.padding = { lineage: "goals", architecture: true, subtree: true, ...(d.padding || {}), ...(p.padding || {}) } }
 }
 function profileOptions(sel, { blank } = {}) {
   const profs = allProfiles(), groups = {}
@@ -536,8 +547,15 @@ function renderComposer() {
   $("#lineageNote").textContent = { none: "Each agent sees only the brief its parent wrote: fully blind, smallest context.", goals: "Each agent also gets the one-line goal of every agent above it, root first, so it knows what its piece is for.", briefs: "Each agent also gets its parent's full brief plus the goals above: most context, most tokens." }[S.padding.lineage]
   renderEndpoints()
   $$("#policy button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.policy))
+  const shape = parseShapeUI(S.shape)
+  if ($("#shape") !== document.activeElement) $("#shape").value = S.shape
+  $("#shape").style.borderColor = shape === null ? "var(--err)" : ""
+  $("#shapeNote").textContent = shape === null ? "Use whole numbers 1–20 per level, e.g. 3,2 (at most 6 levels)." : shape ? `Root → ${shapeWidths(shape).map((w, i) => `${w} ${i === shape.length - 1 ? "leaves" : "orchestrators"}`).join(" → ")}. Every orchestrator is told its exact count and must create exactly that many independent subtasks. Depth, delegations and the policy follow from it.` : ""
+  if (shape) $("#maxDepth").value = shape.length
+  for (const id of ["#maxDepth", "#maxDelegations", "#maxNodes"]) { $(id).disabled = !!shape; $(id).closest(".field").style.opacity = shape ? 0.45 : "" }
+  $("#policy").style.opacity = shape ? 0.45 : ""; $("#policy").style.pointerEvents = shape ? "none" : ""
   const D = +$("#maxDepth").value
-  $("#policyNote").textContent = D === 0 ? "Depth 0: the root is a single leaf (no orchestration). Useful as a baseline."
+  $("#policyNote").textContent = shape ? "Fixed shape: each level's kind is set (orchestrators until the last level, then leaves)." : D === 0 ? "Depth 0: the root is a single leaf (no orchestration). Useful as a baseline."
     : S.policy === "auto" ? `Orchestrators choose leaf or sub-orchestrator for each subtask. Depth ${D} agents are always leaves.`
     : `Every subtask above depth ${D} goes to a sub-orchestrator; leaves only at depth ${D}.`
 }
@@ -551,6 +569,15 @@ function renderMenu() {
     sel.onchange = () => { if (sel.value && !list.includes(sel.value)) list.push(sel.value); custom() }
   }
 }
+// fixed shape, mirroring lib/config.mjs parseShape(): "" → undefined (off), bad → null
+function parseShapeUI(v) {
+  const t = String(v ?? "").trim(); if (!t) return undefined
+  if (t === "0") return []
+  const a = t.split(/[\s,x×]+/).filter(Boolean).map(Number)
+  return a.length <= 6 && a.every((n) => Number.isInteger(n) && n >= 1 && n <= 20) ? a : null
+}
+function shapeStr(v) { return Array.isArray(v) ? (v.length ? v.join(",") : "0") : v ? String(v) : "" }
+function shapeWidths(shape) { let w = 1; return shape.map((n) => (w *= n)) }
 // what a child at depth d in role runs on, mirroring lib/config.mjs childOptions()
 function planFor(role, d) {
   const o = S.overrides.find((x) => x.depth === d && x[role])
@@ -558,7 +585,8 @@ function planFor(role, d) {
   return { def, alts: d === 0 ? [] : S.menu[role].filter((x) => x !== def) }
 }
 function renderPlan() {
-  const D = +$("#maxDepth").value || 0, P = allProfiles()
+  const shape = parseShapeUI(S.shape) || null
+  const D = shape ? shape.length : +$("#maxDepth").value || 0, P = allProfiles()
   const box = (role, d) => {
     const { def, alts } = planFor(role, d), p = P[def] || {}
     const where = [BACKEND_LABEL[p.runtime] || p.runtime, p.endpoint ? "@ " + p.endpoint : ""].filter(Boolean).join(" ")
@@ -570,12 +598,13 @@ function renderPlan() {
   for (let d = 0; d <= D; d++) {
     const boxes = []
     if (d === 0) boxes.push(box(D === 0 ? "leaf" : "orchestrator", 0))
+    else if (shape) boxes.push(box(d < D ? "orchestrator" : "leaf", d))
     else {
       if (d < D) boxes.push(box("orchestrator", d))
       if (d === D || S.policy === "auto") boxes.push(box("leaf", d))
     }
-    if (d > 0) rows.push(`<div class="pl-row"><span></span><div class="pl-link">│ delegates to (≤ ${esc($("#maxDelegations").value)} each)<br>▼</div></div>`)
-    rows.push(`<div class="pl-row"><div class="pl-d">depth ${d}${d === 0 ? "<br>root" : ""}</div><div class="pl-boxes">${boxes.join("")}</div></div>`)
+    if (d > 0) rows.push(`<div class="pl-row"><span></span><div class="pl-link">│ ${shape ? `each splits into exactly <b>${shape[d - 1]}</b>` : `delegates to (≤ ${esc($("#maxDelegations").value)} each)`}<br>▼</div></div>`)
+    rows.push(`<div class="pl-row"><div class="pl-d">depth ${d}${d === 0 ? "<br>root" : shape ? `<br>×${shapeWidths(shape)[d - 1]}` : ""}</div><div class="pl-boxes">${boxes.join("")}</div></div>`)
   }
   $("#plan").innerHTML = `<h3>Tree plan <span>what runs at each depth · orchestrators see this list and pick per subtask</span></h3>${rows.join("")}`
 }
@@ -594,6 +623,7 @@ $$("#lineage button").forEach((b) => (b.onclick = () => { S.padding.lineage = b.
 $("#padArch").onchange = (e) => { S.padding.architecture = e.target.checked; renderComposer() }
 $("#padSub").onchange = (e) => { S.padding.subtree = e.target.checked }
 $("#maxDepth").oninput = renderComposer
+$("#shape").oninput = (e) => { S.shape = e.target.value; custom() }
 $("#maxDelegations").oninput = renderPlan
 try { S.custom = JSON.parse(localStorage.getItem("th.custom") || "[]").map(migrateCustom) } catch {}
 try { S.customEps = JSON.parse(localStorage.getItem("th.endpoints") || "[]") } catch {}
@@ -609,7 +639,7 @@ async function startRun() {
     const isPreset = S.preset !== "custom"
     const menu = { leaf: S.menu.leaf, orchestrator: S.menu.orchestrator }
     const body = {
-      task, policy: S.policy, padding: S.padding, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(), menu,
+      task, policy: S.policy, shape: parseShapeUI(S.shape) || undefined, padding: S.padding, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(), menu,
       preset: isPreset ? S.preset : S.meta.defaults.preset,
       ...(isPreset ? {} : { orchestrator: S.orch, leaf: S.leaf, byDepth }),
       limits: { maxDepth: +$("#maxDepth").value, maxDelegations: +$("#maxDelegations").value, maxNodes: +$("#maxNodes").value, maxAttempts: +$("#maxAttempts").value, nodeTimeoutSec: +$("#timeout").value, runTimeoutSec: +$("#runTimeout").value },
@@ -694,7 +724,7 @@ function renderRun() {
     ["Cost", `${fmt$(cost.orchestrator + cost.leaf + cost.check)} <span style="color:var(--faint);font-weight:400">(◆ ${fmt$(cost.orchestrator)} · ● ${fmt$(cost.leaf)} · ✓ ${fmt$(cost.check)})</span>`],
   ].map(([k, val]) => `<span>${k} <b>${val}</b></span>`).join("")
   $("#rLegend").innerHTML = c.version >= 2
-    ? `<span><span style="color:var(--orch)">◆</span> orchestrator: ${esc(c.orchestrator)}</span><span><span style="color:var(--leaf)">●</span> leaf: ${esc(c.leaf)}</span><span>✓ checker: ${esc(c.checker)}</span>${Object.entries(c.byDepth || {}).map(([d, o]) => `<span>depth ${d}: ${esc([o.orchestrator, o.leaf].filter(Boolean).join(" / "))}</span>`).join("")}${c.menu?.leaf?.length ? `<span>● menu: ${esc(c.menu.leaf.join(", "))}</span>` : ""}${c.menu?.orchestrator?.length ? `<span>◆ menu: ${esc(c.menu.orchestrator.join(", "))}</span>` : ""}<span>policy: ${esc(c.policy)}</span>`
+    ? `<span><span style="color:var(--orch)">◆</span> orchestrator: ${esc(c.orchestrator)}</span><span><span style="color:var(--leaf)">●</span> leaf: ${esc(c.leaf)}</span><span>✓ checker: ${esc(c.checker)}</span>${Object.entries(c.byDepth || {}).map(([d, o]) => `<span>depth ${d}: ${esc([o.orchestrator, o.leaf].filter(Boolean).join(" / "))}</span>`).join("")}${c.menu?.leaf?.length ? `<span>● menu: ${esc(c.menu.leaf.join(", "))}</span>` : ""}${c.menu?.orchestrator?.length ? `<span>◆ menu: ${esc(c.menu.orchestrator.join(", "))}</span>` : ""}${c.shape ? `<span>fixed shape: ${esc(c.shape.join(" × ") || "root only")}</span>` : `<span>policy: ${esc(c.policy)}</span>`}`
     : `<span>V1 run · preset ${esc(c.preset)}</span>`
   $("#outputMd").innerHTML = r.output ? md(r.output) : root?.output ? md(root.output) : `<div class="empty">${r.active ? "The root hasn't finished yet." : "No final output."}</div>`
   renderTree()
@@ -828,7 +858,7 @@ $("#rerunBtn").onclick = () => {
   const c = S.run.config
   $("#prompt").value = S.run.task
   if (c.version >= 2) {
-    applyLimits(c.limits); S.policy = c.policy; if (c.padding) S.padding = { ...c.padding }; S.checker = c.checker; S.checkOrch = c.checkOrchestrators
+    applyLimits(c.limits); S.policy = c.policy; S.shape = shapeStr(c.shape); if (c.padding) S.padding = { ...c.padding }; S.checker = c.checker; S.checkOrch = c.checkOrchestrators
     S.orch = c.orchestrator; S.leaf = c.leaf
     S.overrides = Object.entries(c.byDepth || {}).map(([d, v]) => ({ depth: +d, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
     S.menu = { leaf: [...(c.menu?.leaf || [])], orchestrator: [...(c.menu?.orchestrator || [])] }
@@ -850,6 +880,76 @@ setInterval(() => { if (S.runId && S.run && !S.run.active && S.sel) loadEvents()
 setInterval(loadRuns, 4000)
 addEventListener("resize", () => S.run && renderTree())
 ;(async () => { await Promise.all([loadMeta(), loadRuns()]); const h = decodeURIComponent(location.hash.slice(1)); if (h) openRun(h) })()
+
+// ---------- searchable dropdowns ----------
+// Any <select> with more than 6 options opens a popover with a search box instead of
+// the native list. The native select stays (value, change events, keyboard typing).
+;(() => {
+  let pop = null
+  const close = () => { pop?.remove(); pop = null }
+  function open(sel) {
+    close()
+    const items = []
+    for (const el of sel.querySelectorAll("option")) {
+      const grp = el.parentElement.tagName === "OPTGROUP" ? el.parentElement.label : ""
+      items.push({ value: el.value, text: el.textContent, grp, disabled: el.disabled, hay: `${el.textContent} ${el.value} ${grp}`.toLowerCase() })
+    }
+    const r = sel.getBoundingClientRect()
+    pop = document.createElement("div")
+    pop.className = "ss-pop"
+    const below = innerHeight - r.bottom, above = r.top
+    const maxH = Math.max(160, Math.min(420, Math.max(below, above) - 12))
+    Object.assign(pop.style, { left: `${Math.max(6, Math.min(r.left, innerWidth - Math.max(r.width, 300) - 6))}px`, width: `${Math.max(r.width, 300)}px`, maxHeight: `${maxH}px` })
+    if (below >= Math.min(maxH, 260) || below >= above) pop.style.top = `${r.bottom + 4}px`
+    else pop.style.bottom = `${innerHeight - r.top + 4}px`
+    pop.innerHTML = `<input type="text" placeholder="Search ${items.length} options…" spellcheck="false"><div class="ss-list"></div>`
+    document.body.appendChild(pop)
+    const input = pop.querySelector("input"), list = pop.querySelector(".ss-list")
+    let shown = [], hi = 0
+    const render = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+      shown = items.filter((it) => !it.disabled && words.every((w) => it.hay.includes(w)))
+      hi = Math.max(0, shown.findIndex((it) => it.value === sel.value && !words.length))
+      let html = "", g = null
+      shown.forEach((it, i) => {
+        if (it.grp !== g) { g = it.grp; if (g) html += `<div class="ss-grp">${esc(g)}</div>` }
+        html += `<div class="ss-opt${it.value === sel.value ? " cur" : ""}${i === hi ? " hi" : ""}" data-i="${i}" title="${esc(it.text)}">${esc(it.text || "(none)")}</div>`
+      })
+      list.innerHTML = html || `<div class="ss-empty">No match</div>`
+      list.querySelector(".hi")?.scrollIntoView({ block: "nearest" })
+    }
+    const move = (d) => { if (!shown.length) return; hi = (hi + d + shown.length) % shown.length; list.querySelectorAll(".ss-opt").forEach((el) => el.classList.toggle("hi", +el.dataset.i === hi)); list.querySelector(".hi")?.scrollIntoView({ block: "nearest" }) }
+    const pick = (it) => {
+      close()
+      sel.focus()
+      if (!it || it.value === sel.value) return
+      sel.value = it.value
+      sel.dispatchEvent(new Event("input", { bubbles: true }))
+      sel.dispatchEvent(new Event("change", { bubbles: true }))
+    }
+    input.addEventListener("input", render)
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1) }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1) }
+      else if (e.key === "Enter") { e.preventDefault(); pick(shown[hi]) }
+      else if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); close(); sel.focus() }
+    })
+    list.addEventListener("mousedown", (e) => { const el = e.target.closest(".ss-opt"); if (el) { e.preventDefault(); pick(shown[+el.dataset.i]) } })
+    render()
+    input.focus()
+  }
+  const searchable = (t) => t instanceof HTMLSelectElement && !t.multiple && !t.disabled && t.options.length > 6 && !t.classList.contains("nosearch")
+  document.addEventListener("mousedown", (e) => {
+    if (pop && !pop.contains(e.target)) close()
+    if (searchable(e.target) && e.button === 0) { e.preventDefault(); open(e.target) }
+  }, true)
+  document.addEventListener("keydown", (e) => {
+    // Alt+Down / F4 / Space on a focused select opens the search too
+    if (searchable(e.target) && !pop && ((e.altKey && e.key === "ArrowDown") || e.key === "F4" || e.key === " ")) { e.preventDefault(); open(e.target) }
+  }, true)
+  addEventListener("resize", close)
+  addEventListener("scroll", (e) => { if (pop && !pop.contains(e.target)) close() }, true)
+})()
 </script>
 </body>
 </html>

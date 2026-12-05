@@ -21,6 +21,10 @@
 //   --no-architecture             don't tell agents where they sit in the tree
 //   --no-subtree                  don't show orchestrators their grandchildren
 //   --checker NAME           jev | jev-or-local | local-llm | glm-flash | none | …
+//   --shape 3,2              fixed shape (deterministic mode): the root makes exactly 3
+//                            subtasks, each of those exactly 2, and so on; the last level
+//                            is leaves. Sets the depth; --max-depth / --policy are ignored.
+//                            0 = the root does it alone
 //   --max-depth N            0 = one agent does everything (baseline)
 //   --max-delegations N      delegate calls per orchestrator, retries included
 //   --max-nodes N            agents in the whole run
@@ -55,6 +59,7 @@ const { values: opt, positionals } = parseArgs({
     "no-architecture": { type: "boolean" },
     "no-subtree": { type: "boolean" },
     checker: { type: "string" },
+    shape: { type: "string" },
     "max-depth": { type: "string" },
     "max-delegations": { type: "string" },
     "max-nodes": { type: "string" },
@@ -97,6 +102,7 @@ function overrides(extra = {}) {
     leaf: opt.leaf,
     checker: opt.checker,
     policy: opt.policy,
+    shape: opt.shape,
     checkOrchestrators: opt["no-check-orchestrators"] ? false : undefined,
     limits: {
       maxDepth: num(opt["max-depth"]),
@@ -117,12 +123,21 @@ function readTask() {
   return t
 }
 
+// "3,2" → "root → 3 orchestrators → 6 leaves"
+function shapeLine(shape) {
+  let w = 1
+  const parts = ["root"]
+  shape.forEach((n, i) => parts.push(`${(w *= n)} ${i === shape.length - 1 ? "leaves" : "orchestrators"}`))
+  return parts.join(" → ")
+}
+
 async function runOnce(task, cfg, { quiet = false } = {}) {
   const runDir = createRun(task, cfg, { name: opt.name })
   const L = cfg.limits
   log(`run   ${path.relative(HARNESS_ROOT, runDir)}`)
   log(`roles orchestrator=${cfg.orchestrator}  leaf=${cfg.leaf}  checker=${cfg.checker}${Object.keys(cfg.byDepth).length ? `  byDepth=${JSON.stringify(cfg.byDepth)}` : ""}${Object.keys(cfg.menu ?? {}).length ? `  menu=${JSON.stringify(cfg.menu)}` : ""}`)
-  log(`tree  depth≤${L.maxDepth} delegations≤${L.maxDelegations} agents≤${L.maxNodes} attempts≤${L.maxAttempts} policy=${cfg.policy}\n`)
+  if (cfg.shape) log(`tree  fixed shape ${cfg.shape.join("×") || "root only"}: ${shapeLine(cfg.shape)}  attempts≤${L.maxAttempts}\n`)
+  else log(`tree  depth≤${L.maxDepth} delegations≤${L.maxDelegations} agents≤${L.maxNodes} attempts≤${L.maxAttempts} policy=${cfg.policy}\n`)
 
   const seen = new Map()
   const tick = () => {
