@@ -1,0 +1,51 @@
+{
+  "pinned": {
+    "model": "qwen/qwen3.5-9b",
+    "quantization": {
+      "name": "Q4_K_M",
+      "bits_per_weight": 4
+    },
+    "instance": {
+      "id": "qwen/qwen3.5-9b",
+      "engine": "llama.cpp",
+      "config": {
+        "context_length": 4096,
+        "eval_batch_size": 2048,
+        "physical_batch_size": 512,
+        "parallel": 1,
+        "flash_attention": true,
+        "lazy_mode": "auto",
+        "context_checkpoints": 32,
+        "reasoning_budget_message": "",
+        "speculative_draft_mtp": false,
+        "speculative_draft_simple": false,
+        "speculative_draft_model": "",
+        "speculative_draft_max_tokens": 3,
+        "speculative_draft_min_tokens": 0,
+        "speculative_draft_min_continue_probability": 0,
+        "offload_kv_cache_to_gpu": true
+      }
+    },
+    "settings": {
+      "model": "qwen/qwen3.5-9b",
+      "quantization": "Q4_K_M",
+      "context": 4096,
+      "parallel": 1,
+      "reasoning": "none",
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 384
+      }
+    }
+  },
+  "host": {
+    "platform": "win32",
+    "version": "10.0.26300",
+    "node": "v24.15.0",
+    "cpu": "Intel(R) Core(TM) i5-9600K CPU @ 3.70GHz",
+    "ramBytes": 34295087104,
+    "gpu": "NVIDIA GeForce RTX 3070, 8192 MiB, 610.88",
+    "lmStudio": "CLI commit: 138dcff",
+    "packageRecord": "[{\"type\":\"llm\",\"modelKey\":\"qwen/qwen3.5-9b@q4_k_m\",\"format\":\"gguf\",\"displayName\":\"Qwen3.5 9B\",\"publisher\":\"qwen\",\"path\":\"qwen/qwen3.5-9b\",\"sizeBytes\":6548927711,\"indexedModelIdentifier\":\"qwen/qwen3.5-9b@lmstudio-community/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf\",\"deviceIdentifier\":null,\"paramsString\":\"9B\",\"architecture\":\"qwen35\",\"quantization\":{\"name\":\"Q4_K_M\",\"bits\":4},\"vision\":true,\"trainedForToolUse\":true,\"maxContextLength\":262144}]"
+  }
+}

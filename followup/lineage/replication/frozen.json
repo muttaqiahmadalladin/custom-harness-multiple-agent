@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-05T21:27:55.567Z",
+  "code": {
+    "followup/lineage/PROTOCOL.md": "e4da59a255818e318e001a766a1213bd78a9fe1578cb9b07fb8a7c1ecdbb47e9",
+    "followup/lineage/core.mjs": "a5eb24a0ff8ba987f07cd909d0b06a85b8a26bc0adbfe8f342a3f3141f546a29",
+    "followup/lineage/study.mjs": "7043cf24f53d4162ae6f4da4bee1f8264659fdb8e7c90fc527361658615c9c2c",
+    "followup/lineage/analysis.mjs": "1f2dd28d7660ba9a6203ffcf516441321af846f17c3a61b2eb1c3e354269352f",
+    "followup/lineage/test.mjs": "cf9109071cb9d54e3b2f5c3ae5728f0cbc7874046db29e2dd27d654973c4265b",
+    "followup/lineage/plot.py": "76e26460304a6590e42a232b317ef128528307706cb2f33889d2879cc0b44d3d",
+    "followup/lineage/io.mjs": "ea519c82faaa94660a40a3380120a050c320fc811cad24b9bb97a917e2d1374e",
+    "lib/runtimes/wire/openai.mjs": "5a347133e06b2c2440f3105622277d755111197e0360acb457cf3a6f8eb60d70",
+    "lib/runtimes/wire/http.mjs": "48a9a6bdc28850cdeb3edef65cbd9fe99f6464561fa7f73023f1aca0bc88d017",
+    "lib/endpoints.mjs": "29d62b14183312e8eac000caa7b3923f70d18db15da899403addee9305eec090"
+  },
+  "seed": "2026-12-05-imperfect-lineage-v1",
+  "specification": {
+    "model": "qwen/qwen3.5-9b",
+    "quantization": "Q4_K_M",
+    "context": 4096,
+    "parallel": 1,
+    "reasoning": "none",
+    "parameters": {
+      "temperature": 0,
+      "max_tokens": 384
+    }
+  },
+  "cases": "2782aef6e16becc8b1c37436f4b2784022d2fa9d349ebdd42bd23956b8992371",
+  "requests": "8d63519f8a1e68ad2cd3fe28005e963a52375c5fa8f7721cb3dc02ccc4fb44b8",
+  "n": 24,
+  "physicalRequests": 114
+}
