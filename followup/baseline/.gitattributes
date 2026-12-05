@@ -1,0 +1,5 @@
+*.md text eol=lf
+*.mjs text eol=lf
+reference/table.csv text eol=lf
+reference/SHA256SUMS text eol=lf
+reference/*.gz binary
