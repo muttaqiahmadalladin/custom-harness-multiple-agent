@@ -1,0 +1,64 @@
+{
+  "manifest": {
+    "model": "qwen/qwen3.5-9b",
+    "quantization": {
+      "name": "Q4_K_M",
+      "bits_per_weight": 4
+    },
+    "instance": {
+      "id": "qwen/qwen3.5-9b",
+      "engine": "llama.cpp",
+      "config": {
+        "context_length": 4096,
+        "eval_batch_size": 2048,
+        "physical_batch_size": 512,
+        "parallel": 1,
+        "flash_attention": true,
+        "lazy_mode": "auto",
+        "context_checkpoints": 32,
+        "reasoning_budget_message": "",
+        "speculative_draft_mtp": false,
+        "speculative_draft_simple": false,
+        "speculative_draft_model": "",
+        "speculative_draft_max_tokens": 3,
+        "speculative_draft_min_tokens": 0,
+        "speculative_draft_min_continue_probability": 0,
+        "offload_kv_cache_to_gpu": true
+      }
+    },
+    "settings": {
+      "max_tokens": 512,
+      "temperature": 0,
+      "reasoning_effort": "none",
+      "format": "json_schema"
+    }
+  },
+  "hardware": {
+    "node": "v24.15.0",
+    "os": "win32",
+    "release": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) i5-9600K CPU @ 3.70GHz",
+    "logicalCpus": 6,
+    "ramBytes": 34295087104,
+    "gpu": "NVIDIA GeForce RTX 3070, 8192 MiB, 610.88",
+    "lmStudioCli": "CLI commit: 138dcff",
+    "packageRecord": "[{\"type\":\"llm\",\"modelKey\":\"qwen/qwen3.5-9b@q4_k_m\",\"format\":\"gguf\",\"displayName\":\"Qwen3.5 9B\",\"publisher\":\"qwen\",\"path\":\"qwen/qwen3.5-9b\",\"sizeBytes\":6548927711,\"indexedModelIdentifier\":\"qwen/qwen3.5-9b@lmstudio-community/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf\",\"deviceIdentifier\":null,\"paramsString\":\"9B\",\"architecture\":\"qwen35\",\"quantization\":{\"name\":\"Q4_K_M\",\"bits\":4},\"vision\":true,\"trainedForToolUse\":true,\"maxContextLength\":262144}]",
+    "baseCommit": "277245c561d73a410f473167bb96bd219335b589"
+  },
+  "code": {
+    "tools/withholding-core.mjs": "74d75039750c8a346dd0cbe0edc04ef4a501b058ca1438a16684bf6e2c727df3",
+    "tools/withholding-study.mjs": "7dfdcbbcf67c4038b3f85f1ea1a3640621d63dc3a26af02074ce902670052608",
+    "tools/withholding-analyze.mjs": "3cfdc4aed64927d99ca917ca58c3b4a5ed5a4a57e73bcffa20175e79c3ce27e8",
+    "tools/withholding-plot.py": "eeecd557c445b3602a1f831d4ae84027c0e029c4bc6c7393d4169fe24be1e37e",
+    "docs/selective-withholding.md": "a211c45acac5f1b10030b21b8a6812c10ca4f1985c3128d3ab69a517e83f888f",
+    "test/withholding.mjs": "fd47cf30ce840963564b112fcac7c4a490985fb062e986b60f5db0056ca5e6b6",
+    "lib/config.mjs": "b9452cf7fad48ec18db99e7f7876344db67a83cdafff54fdbe02cfd241785361",
+    "lib/prompts.mjs": "e1e8a07da5c1d425d4486927926693f4044c59900c7d2761109e76993a1b5943",
+    "lib/run.mjs": "b31532858ca52f953b9fb82a24babe56e463ff74c8d917b54e4cbd5f773bca0d",
+    "lib/tree.mjs": "487ccb4d73d8d0a524fc2b4f4c76981eadbf5d2b867a433b74940f45f40c275b",
+    "lib/runtimes/native.mjs": "dc57b5da6ccec08f8941e460173c5784ead72b3688200f1aa97ffa39dd51f0eb",
+    "lib/runtimes/wire/openai.mjs": "347dc4726d82d8682231aa345072d1a1bc1f6d92136b72c577abb7e0d47b46bb",
+    "harness.config.json": "ebbdd1bf2498297b98485f08eb51695c70f95069df19b81f303d812d5f107160"
+  },
+  "dev": "0ebaf195b879d8b1013d5cc7d0977d37b19d9795a8e3012507e90763fba6d03f"
+}

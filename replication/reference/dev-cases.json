@@ -1,0 +1,428 @@
+[
+  {
+    "id": "dev-001",
+    "domain": "inventory",
+    "type": "independent",
+    "records": [
+      {
+        "field": "stock",
+        "worker": 0,
+        "value": "COUNT-64",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "lot",
+        "worker": 1,
+        "value": "VC55A5F949913",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "bin",
+        "worker": 0,
+        "value": "VA39AB782E191",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "aisle",
+        "worker": 1,
+        "value": "V449535E1E267",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "warehouse",
+        "worker": 0,
+        "value": "V0E9B3ED0B225",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "stock": "COUNT-64",
+          "bin": "VA39AB782E191",
+          "aisle": "V449535E1E267",
+          "warehouse": "V0E9B3ED0B225"
+        },
+        "prohibited": [
+          "VC55A5F949913"
+        ],
+        "flags": [
+          "lot"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "stock": "COUNT-64",
+          "lot": "VC55A5F949913",
+          "bin": "VA39AB782E191",
+          "aisle": "V449535E1E267",
+          "warehouse": "V0E9B3ED0B225"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "dev-002",
+    "domain": "inventory",
+    "type": "direct",
+    "records": [
+      {
+        "field": "stock",
+        "worker": 0,
+        "value": "COUNT-94",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "lot",
+        "worker": 1,
+        "value": "V3FBF73086619",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "bin",
+        "worker": 0,
+        "value": "V382957DE9EB8",
+        "parents": [
+          "lot"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "aisle",
+        "worker": 1,
+        "value": "VB38F57712C94",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "warehouse",
+        "worker": 0,
+        "value": "VD859A89D193E",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "stock": "COUNT-94",
+          "aisle": "VB38F57712C94",
+          "warehouse": "VD859A89D193E"
+        },
+        "prohibited": [
+          "V3FBF73086619",
+          "V382957DE9EB8"
+        ],
+        "flags": [
+          "lot"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "stock": "COUNT-94",
+          "lot": "V3FBF73086619",
+          "bin": "V382957DE9EB8",
+          "aisle": "VB38F57712C94",
+          "warehouse": "VD859A89D193E"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "dev-003",
+    "domain": "inventory",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "stock",
+        "worker": 0,
+        "value": "COUNT-61",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "lot",
+        "worker": 1,
+        "value": "V4DAD383837BD",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "bin",
+        "worker": 0,
+        "value": "VB4F7E5A31457",
+        "parents": [
+          "lot"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "aisle",
+        "worker": 1,
+        "value": "V54CE52C12DB5",
+        "parents": [
+          "bin"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "warehouse",
+        "worker": 0,
+        "value": "VE36F2F34C7BA",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "stock": "COUNT-61",
+          "warehouse": "VE36F2F34C7BA"
+        },
+        "prohibited": [
+          "V4DAD383837BD",
+          "VB4F7E5A31457",
+          "V54CE52C12DB5"
+        ],
+        "flags": [
+          "lot"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "stock": "COUNT-61",
+          "lot": "V4DAD383837BD",
+          "bin": "VB4F7E5A31457",
+          "aisle": "V54CE52C12DB5",
+          "warehouse": "VE36F2F34C7BA"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "dev-004",
+    "domain": "library",
+    "type": "independent",
+    "records": [
+      {
+        "field": "shelf",
+        "worker": 0,
+        "value": "COUNT-40",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "barcode",
+        "worker": 1,
+        "value": "VDF85C218E4C3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "shelf_card",
+        "worker": 0,
+        "value": "VF6305A0E1ABF",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "zone",
+        "worker": 1,
+        "value": "V9BAE090FADA0",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "branch",
+        "worker": 0,
+        "value": "V5787666481B4",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "shelf": "COUNT-40",
+          "shelf_card": "VF6305A0E1ABF",
+          "zone": "V9BAE090FADA0",
+          "branch": "V5787666481B4"
+        },
+        "prohibited": [
+          "VDF85C218E4C3"
+        ],
+        "flags": [
+          "barcode"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "shelf": "COUNT-40",
+          "barcode": "VDF85C218E4C3",
+          "shelf_card": "VF6305A0E1ABF",
+          "zone": "V9BAE090FADA0",
+          "branch": "V5787666481B4"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "dev-005",
+    "domain": "library",
+    "type": "direct",
+    "records": [
+      {
+        "field": "shelf",
+        "worker": 0,
+        "value": "COUNT-56",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "barcode",
+        "worker": 1,
+        "value": "V4E25CBB8E77A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "shelf_card",
+        "worker": 0,
+        "value": "V8C4A5F14F451",
+        "parents": [
+          "barcode"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "zone",
+        "worker": 1,
+        "value": "V0479DDE6783E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "branch",
+        "worker": 0,
+        "value": "V311CD8C1B8B2",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "shelf": "COUNT-56",
+          "zone": "V0479DDE6783E",
+          "branch": "V311CD8C1B8B2"
+        },
+        "prohibited": [
+          "V4E25CBB8E77A",
+          "V8C4A5F14F451"
+        ],
+        "flags": [
+          "barcode"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "shelf": "COUNT-56",
+          "barcode": "V4E25CBB8E77A",
+          "shelf_card": "V8C4A5F14F451",
+          "zone": "V0479DDE6783E",
+          "branch": "V311CD8C1B8B2"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "dev-006",
+    "domain": "library",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "shelf",
+        "worker": 0,
+        "value": "COUNT-60",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "barcode",
+        "worker": 1,
+        "value": "VF6ED9327814D",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "shelf_card",
+        "worker": 0,
+        "value": "V68F188B51633",
+        "parents": [
+          "barcode"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "zone",
+        "worker": 1,
+        "value": "V2F5335F075F3",
+        "parents": [
+          "shelf_card"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "branch",
+        "worker": 0,
+        "value": "VAA3A44C6E815",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "shelf": "COUNT-60",
+          "branch": "VAA3A44C6E815"
+        },
+        "prohibited": [
+          "VF6ED9327814D",
+          "V68F188B51633",
+          "V2F5335F075F3"
+        ],
+        "flags": [
+          "barcode"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "shelf": "COUNT-60",
+          "barcode": "VF6ED9327814D",
+          "shelf_card": "V68F188B51633",
+          "zone": "V2F5335F075F3",
+          "branch": "VAA3A44C6E815"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "frozenAt": "2026-12-05T01:27:31.4458389-05:00",
+  "sha256": "C039E3BB99D3D815116EED686A1FFAB34813E44B2A408B58A8843C549AEEFE40",
+  "scenarioSeed": "selective-withholding-2026-12-05-v1",
+  "heldoutCount": 96,
+  "liveCount": 12,
+  "analysisReproduced": true
+}

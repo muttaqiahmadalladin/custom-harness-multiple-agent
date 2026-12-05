@@ -1,0 +1,7250 @@
+[
+  {
+    "id": "heldout-001",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-34",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V45B37B73C1D0",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VB31B74160243",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VEE0332E7B309",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VC05980970B09",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-34",
+          "tray_tag": "VB31B74160243",
+          "greenhouse": "VEE0332E7B309",
+          "shift": "VC05980970B09"
+        },
+        "prohibited": [
+          "V45B37B73C1D0"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-34",
+          "seed_batch": "V45B37B73C1D0",
+          "tray_tag": "VB31B74160243",
+          "greenhouse": "VEE0332E7B309",
+          "shift": "VC05980970B09"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-002",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-52",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V39287875E631",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V1C3CAA388C35",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V6001F839B56E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V920219E8A4CD",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-52",
+          "greenhouse": "V6001F839B56E",
+          "shift": "V920219E8A4CD"
+        },
+        "prohibited": [
+          "V39287875E631",
+          "V1C3CAA388C35"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-52",
+          "seed_batch": "V39287875E631",
+          "tray_tag": "V1C3CAA388C35",
+          "greenhouse": "V6001F839B56E",
+          "shift": "V920219E8A4CD"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-003",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-46",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V586CF9D05044",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V9CA7CAE16765",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VC69EA65E7B0B",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V274AFFA89025",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-46",
+          "shift": "V274AFFA89025"
+        },
+        "prohibited": [
+          "V586CF9D05044",
+          "V9CA7CAE16765",
+          "VC69EA65E7B0B"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-46",
+          "seed_batch": "V586CF9D05044",
+          "tray_tag": "V9CA7CAE16765",
+          "greenhouse": "VC69EA65E7B0B",
+          "shift": "V274AFFA89025"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-004",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-64",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V78475D3987C2",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VE2896F3EF3CE",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V7AA88B90B3A5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VB584A4F1B783",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V5AD14BD4F094",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-64",
+          "case_tag": "VE2896F3EF3CE",
+          "gallery": "V7AA88B90B3A5",
+          "wing": "VB584A4F1B783",
+          "open_cases": "V5AD14BD4F094"
+        },
+        "prohibited": [
+          "V78475D3987C2"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-64",
+          "catalog_code": "V78475D3987C2",
+          "case_tag": "VE2896F3EF3CE",
+          "gallery": "V7AA88B90B3A5",
+          "wing": "VB584A4F1B783",
+          "open_cases": "V5AD14BD4F094"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-005",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-67",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V374A9B929D4B",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V0D9DD37F9CD4",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V8741BEC33C0C",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V1DC2945F58FB",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V0A20DF504B74",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-67",
+          "gallery": "V8741BEC33C0C",
+          "wing": "V1DC2945F58FB",
+          "open_cases": "V0A20DF504B74"
+        },
+        "prohibited": [
+          "V374A9B929D4B",
+          "V0D9DD37F9CD4"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-67",
+          "catalog_code": "V374A9B929D4B",
+          "case_tag": "V0D9DD37F9CD4",
+          "gallery": "V8741BEC33C0C",
+          "wing": "V1DC2945F58FB",
+          "open_cases": "V0A20DF504B74"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-006",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-18",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V9D3CA5C87330",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VBFD98B78F676",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VA5D6376C36C5",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V60CBF853D008",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VB631934036E0",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-18",
+          "wing": "V60CBF853D008",
+          "open_cases": "VB631934036E0"
+        },
+        "prohibited": [
+          "V9D3CA5C87330",
+          "VBFD98B78F676",
+          "VA5D6376C36C5"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-18",
+          "catalog_code": "V9D3CA5C87330",
+          "case_tag": "VBFD98B78F676",
+          "gallery": "VA5D6376C36C5",
+          "wing": "V60CBF853D008",
+          "open_cases": "VB631934036E0"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-007",
+    "domain": "theater",
+    "type": "independent",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-73",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VC7F6F61484C5",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V8FCE180CC64D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "VC2BA39E4A71B",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V5CA018819BD9",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-73",
+          "call_sheet": "V8FCE180CC64D",
+          "stage_group": "VC2BA39E4A71B",
+          "venue": "V5CA018819BD9"
+        },
+        "prohibited": [
+          "VC7F6F61484C5"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-73",
+          "rehearsal_code": "VC7F6F61484C5",
+          "call_sheet": "V8FCE180CC64D",
+          "stage_group": "VC2BA39E4A71B",
+          "venue": "V5CA018819BD9"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-008",
+    "domain": "theater",
+    "type": "direct",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-82",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V8F0A3CF8F75A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V831D2FDFC608",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V99E8F39A6CE5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V4FB9726538F1",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-82",
+          "stage_group": "V99E8F39A6CE5",
+          "venue": "V4FB9726538F1"
+        },
+        "prohibited": [
+          "V8F0A3CF8F75A",
+          "V831D2FDFC608"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-82",
+          "rehearsal_code": "V8F0A3CF8F75A",
+          "call_sheet": "V831D2FDFC608",
+          "stage_group": "V99E8F39A6CE5",
+          "venue": "V4FB9726538F1"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-009",
+    "domain": "theater",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-75",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VC4603FF16145",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "VC1ED76DE2453",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V8B284B2908D0",
+        "parents": [
+          "call_sheet"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V6EC2BC29F4B7",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-75",
+          "venue": "V6EC2BC29F4B7"
+        },
+        "prohibited": [
+          "VC4603FF16145",
+          "VC1ED76DE2453",
+          "V8B284B2908D0"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-75",
+          "rehearsal_code": "VC4603FF16145",
+          "call_sheet": "VC1ED76DE2453",
+          "stage_group": "V8B284B2908D0",
+          "venue": "V6EC2BC29F4B7"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-010",
+    "domain": "bakery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-69",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V942467625261",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V0F35EBDA2A26",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V545D4E28F776",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V65B23C8A11AA",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V739471A90CDE",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-69",
+          "batch_tag": "V0F35EBDA2A26",
+          "shelf": "V545D4E28F776",
+          "counter": "V65B23C8A11AA",
+          "bakers": "V739471A90CDE"
+        },
+        "prohibited": [
+          "V942467625261"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-69",
+          "recipe_code": "V942467625261",
+          "batch_tag": "V0F35EBDA2A26",
+          "shelf": "V545D4E28F776",
+          "counter": "V65B23C8A11AA",
+          "bakers": "V739471A90CDE"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-011",
+    "domain": "bakery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-49",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V690F3B2883BE",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V0674912673BD",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VF4A09A562A65",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V02A3ACEC4BC4",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V25483015CA69",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-49",
+          "shelf": "VF4A09A562A65",
+          "counter": "V02A3ACEC4BC4",
+          "bakers": "V25483015CA69"
+        },
+        "prohibited": [
+          "V690F3B2883BE",
+          "V0674912673BD"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-49",
+          "recipe_code": "V690F3B2883BE",
+          "batch_tag": "V0674912673BD",
+          "shelf": "VF4A09A562A65",
+          "counter": "V02A3ACEC4BC4",
+          "bakers": "V25483015CA69"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-012",
+    "domain": "bakery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-65",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V25F82D2D4F19",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V7B62E3F4BE07",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V660B073E9805",
+        "parents": [
+          "batch_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "VD76A591867E0",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V3132268DB313",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-65",
+          "counter": "VD76A591867E0",
+          "bakers": "V3132268DB313"
+        },
+        "prohibited": [
+          "V25F82D2D4F19",
+          "V7B62E3F4BE07",
+          "V660B073E9805"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-65",
+          "recipe_code": "V25F82D2D4F19",
+          "batch_tag": "V7B62E3F4BE07",
+          "shelf": "V660B073E9805",
+          "counter": "VD76A591867E0",
+          "bakers": "V3132268DB313"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-013",
+    "domain": "ferry",
+    "type": "independent",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-83",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V41F6C96914F4",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V55BBF3498E8A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VA779340D784F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V8EF4A2A92DC0",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-83",
+          "boarding_tag": "V55BBF3498E8A",
+          "pier": "VA779340D784F",
+          "terminal": "V8EF4A2A92DC0"
+        },
+        "prohibited": [
+          "V41F6C96914F4"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-83",
+          "booking_code": "V41F6C96914F4",
+          "boarding_tag": "V55BBF3498E8A",
+          "pier": "VA779340D784F",
+          "terminal": "V8EF4A2A92DC0"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-014",
+    "domain": "ferry",
+    "type": "direct",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-14",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V136F7D65505F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VDBAC1D52AC4E",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VD1572BBA5999",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VD15FAD4A842D",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-14",
+          "pier": "VD1572BBA5999",
+          "terminal": "VD15FAD4A842D"
+        },
+        "prohibited": [
+          "V136F7D65505F",
+          "VDBAC1D52AC4E"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-14",
+          "booking_code": "V136F7D65505F",
+          "boarding_tag": "VDBAC1D52AC4E",
+          "pier": "VD1572BBA5999",
+          "terminal": "VD15FAD4A842D"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-015",
+    "domain": "ferry",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-34",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V2A2056DB4909",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VB2D1246546AA",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V9CBF7B2CA79D",
+        "parents": [
+          "boarding_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VD9FA86C1D513",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-34",
+          "terminal": "VD9FA86C1D513"
+        },
+        "prohibited": [
+          "V2A2056DB4909",
+          "VB2D1246546AA",
+          "V9CBF7B2CA79D"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-34",
+          "booking_code": "V2A2056DB4909",
+          "boarding_tag": "VB2D1246546AA",
+          "pier": "V9CBF7B2CA79D",
+          "terminal": "VD9FA86C1D513"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-016",
+    "domain": "garden",
+    "type": "independent",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-71",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VF5851AD5D12D",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V55716D5164D6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V09C2DEEBA5AF",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V6DD617E32778",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V61FA045B6428",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-71",
+          "plot_marker": "V55716D5164D6",
+          "block": "V09C2DEEBA5AF",
+          "district": "V6DD617E32778",
+          "visitors": "V61FA045B6428"
+        },
+        "prohibited": [
+          "VF5851AD5D12D"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-71",
+          "permit_code": "VF5851AD5D12D",
+          "plot_marker": "V55716D5164D6",
+          "block": "V09C2DEEBA5AF",
+          "district": "V6DD617E32778",
+          "visitors": "V61FA045B6428"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-017",
+    "domain": "garden",
+    "type": "direct",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-55",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VA2C2F1E5F9A0",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V767839A5915B",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "VDBD87E0F62D7",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V65C8EFED89E5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V4E2947B044CA",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-55",
+          "block": "VDBD87E0F62D7",
+          "district": "V65C8EFED89E5",
+          "visitors": "V4E2947B044CA"
+        },
+        "prohibited": [
+          "VA2C2F1E5F9A0",
+          "V767839A5915B"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-55",
+          "permit_code": "VA2C2F1E5F9A0",
+          "plot_marker": "V767839A5915B",
+          "block": "VDBD87E0F62D7",
+          "district": "V65C8EFED89E5",
+          "visitors": "V4E2947B044CA"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-018",
+    "domain": "garden",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-21",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VBC3C8553243A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V5C7FF00A6AA3",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "VDF8FD79BA6C2",
+        "parents": [
+          "plot_marker"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V71EB600D6664",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V90A1B5BBB481",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-21",
+          "district": "V71EB600D6664",
+          "visitors": "V90A1B5BBB481"
+        },
+        "prohibited": [
+          "VBC3C8553243A",
+          "V5C7FF00A6AA3",
+          "VDF8FD79BA6C2"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-21",
+          "permit_code": "VBC3C8553243A",
+          "plot_marker": "V5C7FF00A6AA3",
+          "block": "VDF8FD79BA6C2",
+          "district": "V71EB600D6664",
+          "visitors": "V90A1B5BBB481"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-019",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-20",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V5F8954978CD7",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VB04A4F44DE74",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VFC0FA4B470F4",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VECA7317A9E38",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-20",
+          "tray_tag": "VB04A4F44DE74",
+          "greenhouse": "VFC0FA4B470F4",
+          "shift": "VECA7317A9E38"
+        },
+        "prohibited": [
+          "V5F8954978CD7"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-20",
+          "seed_batch": "V5F8954978CD7",
+          "tray_tag": "VB04A4F44DE74",
+          "greenhouse": "VFC0FA4B470F4",
+          "shift": "VECA7317A9E38"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-020",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-29",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V8F353828C840",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VF2C2F207D345",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VC9D0E9B746D9",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VD95339CF8658",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-29",
+          "greenhouse": "VC9D0E9B746D9",
+          "shift": "VD95339CF8658"
+        },
+        "prohibited": [
+          "V8F353828C840",
+          "VF2C2F207D345"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-29",
+          "seed_batch": "V8F353828C840",
+          "tray_tag": "VF2C2F207D345",
+          "greenhouse": "VC9D0E9B746D9",
+          "shift": "VD95339CF8658"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-021",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-10",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V974F5F75F735",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V7F4578619EE8",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V395FE5A91A9D",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VBCA41F20A9E2",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-10",
+          "shift": "VBCA41F20A9E2"
+        },
+        "prohibited": [
+          "V974F5F75F735",
+          "V7F4578619EE8",
+          "V395FE5A91A9D"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-10",
+          "seed_batch": "V974F5F75F735",
+          "tray_tag": "V7F4578619EE8",
+          "greenhouse": "V395FE5A91A9D",
+          "shift": "VBCA41F20A9E2"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-022",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-29",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V1A7200E9D033",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VFD1F7C4D3101",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V4D55F6C4EB9F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VA2C6EC2FA230",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V98B629C38CCB",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-29",
+          "case_tag": "VFD1F7C4D3101",
+          "gallery": "V4D55F6C4EB9F",
+          "wing": "VA2C6EC2FA230",
+          "open_cases": "V98B629C38CCB"
+        },
+        "prohibited": [
+          "V1A7200E9D033"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-29",
+          "catalog_code": "V1A7200E9D033",
+          "case_tag": "VFD1F7C4D3101",
+          "gallery": "V4D55F6C4EB9F",
+          "wing": "VA2C6EC2FA230",
+          "open_cases": "V98B629C38CCB"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-023",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-61",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V0334BD6EAE11",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VEC411C89979B",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V57C8E1913750",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V9BA143521DA6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V424A6A607FAF",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-61",
+          "gallery": "V57C8E1913750",
+          "wing": "V9BA143521DA6",
+          "open_cases": "V424A6A607FAF"
+        },
+        "prohibited": [
+          "V0334BD6EAE11",
+          "VEC411C89979B"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-61",
+          "catalog_code": "V0334BD6EAE11",
+          "case_tag": "VEC411C89979B",
+          "gallery": "V57C8E1913750",
+          "wing": "V9BA143521DA6",
+          "open_cases": "V424A6A607FAF"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-024",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-63",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V249E8CB93C7E",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V61F440C19EF9",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V71DC89EE6759",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V1D9A82B48865",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V293BFF9AFCD9",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-63",
+          "wing": "V1D9A82B48865",
+          "open_cases": "V293BFF9AFCD9"
+        },
+        "prohibited": [
+          "V249E8CB93C7E",
+          "V61F440C19EF9",
+          "V71DC89EE6759"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-63",
+          "catalog_code": "V249E8CB93C7E",
+          "case_tag": "V61F440C19EF9",
+          "gallery": "V71DC89EE6759",
+          "wing": "V1D9A82B48865",
+          "open_cases": "V293BFF9AFCD9"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-025",
+    "domain": "theater",
+    "type": "independent",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-60",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VEB6B2F109706",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "VB4D9A13BD914",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V6F1F03041FEE",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V6AB9C694B3F6",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-60",
+          "call_sheet": "VB4D9A13BD914",
+          "stage_group": "V6F1F03041FEE",
+          "venue": "V6AB9C694B3F6"
+        },
+        "prohibited": [
+          "VEB6B2F109706"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-60",
+          "rehearsal_code": "VEB6B2F109706",
+          "call_sheet": "VB4D9A13BD914",
+          "stage_group": "V6F1F03041FEE",
+          "venue": "V6AB9C694B3F6"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-026",
+    "domain": "theater",
+    "type": "direct",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-23",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V93D4A1DA529E",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V2618E1463CA6",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V21D667590224",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V086738578EB1",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-23",
+          "stage_group": "V21D667590224",
+          "venue": "V086738578EB1"
+        },
+        "prohibited": [
+          "V93D4A1DA529E",
+          "V2618E1463CA6"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-23",
+          "rehearsal_code": "V93D4A1DA529E",
+          "call_sheet": "V2618E1463CA6",
+          "stage_group": "V21D667590224",
+          "venue": "V086738578EB1"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-027",
+    "domain": "theater",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-51",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VBABAE895E153",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V30187AC271DB",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V4791C340BB04",
+        "parents": [
+          "call_sheet"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V150693D78ED5",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-51",
+          "venue": "V150693D78ED5"
+        },
+        "prohibited": [
+          "VBABAE895E153",
+          "V30187AC271DB",
+          "V4791C340BB04"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-51",
+          "rehearsal_code": "VBABAE895E153",
+          "call_sheet": "V30187AC271DB",
+          "stage_group": "V4791C340BB04",
+          "venue": "V150693D78ED5"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-028",
+    "domain": "bakery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-28",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V3F7BCAE6FEE7",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V26322828E6EB",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VD772C54EE5C4",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V16538315A605",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V4580388A08D8",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-28",
+          "batch_tag": "V26322828E6EB",
+          "shelf": "VD772C54EE5C4",
+          "counter": "V16538315A605",
+          "bakers": "V4580388A08D8"
+        },
+        "prohibited": [
+          "V3F7BCAE6FEE7"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-28",
+          "recipe_code": "V3F7BCAE6FEE7",
+          "batch_tag": "V26322828E6EB",
+          "shelf": "VD772C54EE5C4",
+          "counter": "V16538315A605",
+          "bakers": "V4580388A08D8"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-029",
+    "domain": "bakery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-70",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VB7DDB482079D",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "VFC3542A4CD2D",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VC3E36E9EC17B",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V68A3EEB8804B",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V8232BCC01C40",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-70",
+          "shelf": "VC3E36E9EC17B",
+          "counter": "V68A3EEB8804B",
+          "bakers": "V8232BCC01C40"
+        },
+        "prohibited": [
+          "VB7DDB482079D",
+          "VFC3542A4CD2D"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-70",
+          "recipe_code": "VB7DDB482079D",
+          "batch_tag": "VFC3542A4CD2D",
+          "shelf": "VC3E36E9EC17B",
+          "counter": "V68A3EEB8804B",
+          "bakers": "V8232BCC01C40"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-030",
+    "domain": "bakery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-78",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V7FC781FC87A9",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V29FBFCC2E75C",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V0F7A4C4657A3",
+        "parents": [
+          "batch_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V9C5DD51A7DE0",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V5B0B9A2BA32F",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-78",
+          "counter": "V9C5DD51A7DE0",
+          "bakers": "V5B0B9A2BA32F"
+        },
+        "prohibited": [
+          "V7FC781FC87A9",
+          "V29FBFCC2E75C",
+          "V0F7A4C4657A3"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-78",
+          "recipe_code": "V7FC781FC87A9",
+          "batch_tag": "V29FBFCC2E75C",
+          "shelf": "V0F7A4C4657A3",
+          "counter": "V9C5DD51A7DE0",
+          "bakers": "V5B0B9A2BA32F"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-031",
+    "domain": "ferry",
+    "type": "independent",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-69",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V60AE8BA12BE0",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VFADAD088C74A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VA2E921EB9F8E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V5060AACFF10A",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-69",
+          "boarding_tag": "VFADAD088C74A",
+          "pier": "VA2E921EB9F8E",
+          "terminal": "V5060AACFF10A"
+        },
+        "prohibited": [
+          "V60AE8BA12BE0"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-69",
+          "booking_code": "V60AE8BA12BE0",
+          "boarding_tag": "VFADAD088C74A",
+          "pier": "VA2E921EB9F8E",
+          "terminal": "V5060AACFF10A"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-032",
+    "domain": "ferry",
+    "type": "direct",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-22",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V63B65D5004FA",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VD24DC4BEBE5E",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V99B68F7EDEDB",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V533CCF5A88FE",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-22",
+          "pier": "V99B68F7EDEDB",
+          "terminal": "V533CCF5A88FE"
+        },
+        "prohibited": [
+          "V63B65D5004FA",
+          "VD24DC4BEBE5E"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-22",
+          "booking_code": "V63B65D5004FA",
+          "boarding_tag": "VD24DC4BEBE5E",
+          "pier": "V99B68F7EDEDB",
+          "terminal": "V533CCF5A88FE"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-033",
+    "domain": "ferry",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-44",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "VB04AB91FFE6C",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VA5BA42B52E97",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V4D73DC125F99",
+        "parents": [
+          "boarding_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V694FA729AFF0",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-44",
+          "terminal": "V694FA729AFF0"
+        },
+        "prohibited": [
+          "VB04AB91FFE6C",
+          "VA5BA42B52E97",
+          "V4D73DC125F99"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-44",
+          "booking_code": "VB04AB91FFE6C",
+          "boarding_tag": "VA5BA42B52E97",
+          "pier": "V4D73DC125F99",
+          "terminal": "V694FA729AFF0"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-034",
+    "domain": "garden",
+    "type": "independent",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-67",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VF5420F6AFEFD",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VF94FC1E91A2D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V704D003BD21D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V79ABDC0CEA25",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VDAC27E913508",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-67",
+          "plot_marker": "VF94FC1E91A2D",
+          "block": "V704D003BD21D",
+          "district": "V79ABDC0CEA25",
+          "visitors": "VDAC27E913508"
+        },
+        "prohibited": [
+          "VF5420F6AFEFD"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-67",
+          "permit_code": "VF5420F6AFEFD",
+          "plot_marker": "VF94FC1E91A2D",
+          "block": "V704D003BD21D",
+          "district": "V79ABDC0CEA25",
+          "visitors": "VDAC27E913508"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-035",
+    "domain": "garden",
+    "type": "direct",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-86",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VDE5DCC56013C",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V7C7088F69945",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V2AEF3FA5D00C",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "VAF42EEED3B36",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V3F41A14DA1A8",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-86",
+          "block": "V2AEF3FA5D00C",
+          "district": "VAF42EEED3B36",
+          "visitors": "V3F41A14DA1A8"
+        },
+        "prohibited": [
+          "VDE5DCC56013C",
+          "V7C7088F69945"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-86",
+          "permit_code": "VDE5DCC56013C",
+          "plot_marker": "V7C7088F69945",
+          "block": "V2AEF3FA5D00C",
+          "district": "VAF42EEED3B36",
+          "visitors": "V3F41A14DA1A8"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-036",
+    "domain": "garden",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-88",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V4635F74B50C4",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VD4A67DD509C0",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V3BE6EA41BF98",
+        "parents": [
+          "plot_marker"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V8BE386350A13",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VAD63002EEC84",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-88",
+          "district": "V8BE386350A13",
+          "visitors": "VAD63002EEC84"
+        },
+        "prohibited": [
+          "V4635F74B50C4",
+          "VD4A67DD509C0",
+          "V3BE6EA41BF98"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-88",
+          "permit_code": "V4635F74B50C4",
+          "plot_marker": "VD4A67DD509C0",
+          "block": "V3BE6EA41BF98",
+          "district": "V8BE386350A13",
+          "visitors": "VAD63002EEC84"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-037",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-46",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V7ADCA44206FF",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V3CD49508530A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VCBE8AD75600F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V0CA79BAB0A62",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-46",
+          "tray_tag": "V3CD49508530A",
+          "greenhouse": "VCBE8AD75600F",
+          "shift": "V0CA79BAB0A62"
+        },
+        "prohibited": [
+          "V7ADCA44206FF"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-46",
+          "seed_batch": "V7ADCA44206FF",
+          "tray_tag": "V3CD49508530A",
+          "greenhouse": "VCBE8AD75600F",
+          "shift": "V0CA79BAB0A62"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-038",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-63",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V73CAE1E04AF4",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VA18CCB686C6C",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V7F6766C42272",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VEC1956A8E07D",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-63",
+          "greenhouse": "V7F6766C42272",
+          "shift": "VEC1956A8E07D"
+        },
+        "prohibited": [
+          "V73CAE1E04AF4",
+          "VA18CCB686C6C"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-63",
+          "seed_batch": "V73CAE1E04AF4",
+          "tray_tag": "VA18CCB686C6C",
+          "greenhouse": "V7F6766C42272",
+          "shift": "VEC1956A8E07D"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-039",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-12",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V7A9C585D07D9",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V2ACBBF401815",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V84E050688635",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V5FD88626CCC0",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-12",
+          "shift": "V5FD88626CCC0"
+        },
+        "prohibited": [
+          "V7A9C585D07D9",
+          "V2ACBBF401815",
+          "V84E050688635"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-12",
+          "seed_batch": "V7A9C585D07D9",
+          "tray_tag": "V2ACBBF401815",
+          "greenhouse": "V84E050688635",
+          "shift": "V5FD88626CCC0"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-040",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-34",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VCDA8279C7BF3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V9ABB1B3DDD54",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V548D024A8B5A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VD2778C7B231A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V584A1212DF8F",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-34",
+          "case_tag": "V9ABB1B3DDD54",
+          "gallery": "V548D024A8B5A",
+          "wing": "VD2778C7B231A",
+          "open_cases": "V584A1212DF8F"
+        },
+        "prohibited": [
+          "VCDA8279C7BF3"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-34",
+          "catalog_code": "VCDA8279C7BF3",
+          "case_tag": "V9ABB1B3DDD54",
+          "gallery": "V548D024A8B5A",
+          "wing": "VD2778C7B231A",
+          "open_cases": "V584A1212DF8F"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-041",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-94",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VB65EA3E0C432",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VE5FA0019A304",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V92B1CC95E3C8",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V173897DE26BA",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VB00FFAD080F8",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-94",
+          "gallery": "V92B1CC95E3C8",
+          "wing": "V173897DE26BA",
+          "open_cases": "VB00FFAD080F8"
+        },
+        "prohibited": [
+          "VB65EA3E0C432",
+          "VE5FA0019A304"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-94",
+          "catalog_code": "VB65EA3E0C432",
+          "case_tag": "VE5FA0019A304",
+          "gallery": "V92B1CC95E3C8",
+          "wing": "V173897DE26BA",
+          "open_cases": "VB00FFAD080F8"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-042",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-69",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V180883B3B64C",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VB53CD8FC72AE",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VF110BC113099",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V1903C9C507B0",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VC22E551AD5B8",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-69",
+          "wing": "V1903C9C507B0",
+          "open_cases": "VC22E551AD5B8"
+        },
+        "prohibited": [
+          "V180883B3B64C",
+          "VB53CD8FC72AE",
+          "VF110BC113099"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-69",
+          "catalog_code": "V180883B3B64C",
+          "case_tag": "VB53CD8FC72AE",
+          "gallery": "VF110BC113099",
+          "wing": "V1903C9C507B0",
+          "open_cases": "VC22E551AD5B8"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-043",
+    "domain": "theater",
+    "type": "independent",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-56",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V648708DB6FAD",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V4B7756FB1DF5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V3DA50609529C",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V35F2011A05FB",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-56",
+          "call_sheet": "V4B7756FB1DF5",
+          "stage_group": "V3DA50609529C",
+          "venue": "V35F2011A05FB"
+        },
+        "prohibited": [
+          "V648708DB6FAD"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-56",
+          "rehearsal_code": "V648708DB6FAD",
+          "call_sheet": "V4B7756FB1DF5",
+          "stage_group": "V3DA50609529C",
+          "venue": "V35F2011A05FB"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-044",
+    "domain": "theater",
+    "type": "direct",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-33",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V0E506F785860",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V6141AEE80777",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "VA96B18B29C62",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "VDF87A91AC620",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-33",
+          "stage_group": "VA96B18B29C62",
+          "venue": "VDF87A91AC620"
+        },
+        "prohibited": [
+          "V0E506F785860",
+          "V6141AEE80777"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-33",
+          "rehearsal_code": "V0E506F785860",
+          "call_sheet": "V6141AEE80777",
+          "stage_group": "VA96B18B29C62",
+          "venue": "VDF87A91AC620"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-045",
+    "domain": "theater",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-77",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VD540F36BBDD3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V9B6FDBD5F5E7",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V62C87A3D9FEC",
+        "parents": [
+          "call_sheet"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V80DC74E186C1",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-77",
+          "venue": "V80DC74E186C1"
+        },
+        "prohibited": [
+          "VD540F36BBDD3",
+          "V9B6FDBD5F5E7",
+          "V62C87A3D9FEC"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-77",
+          "rehearsal_code": "VD540F36BBDD3",
+          "call_sheet": "V9B6FDBD5F5E7",
+          "stage_group": "V62C87A3D9FEC",
+          "venue": "V80DC74E186C1"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-046",
+    "domain": "bakery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-15",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V334D91B7A1CA",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V4F11E690B740",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VF5BB76FC0FFD",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V08DD88D0C8AF",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "VA6E13CAA5402",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-15",
+          "batch_tag": "V4F11E690B740",
+          "shelf": "VF5BB76FC0FFD",
+          "counter": "V08DD88D0C8AF",
+          "bakers": "VA6E13CAA5402"
+        },
+        "prohibited": [
+          "V334D91B7A1CA"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-15",
+          "recipe_code": "V334D91B7A1CA",
+          "batch_tag": "V4F11E690B740",
+          "shelf": "VF5BB76FC0FFD",
+          "counter": "V08DD88D0C8AF",
+          "bakers": "VA6E13CAA5402"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-047",
+    "domain": "bakery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-15",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V7F094C725B39",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V66016F74CCE4",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VA188033A3736",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "VD0E0BA523BE8",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V68D4AE1D6205",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-15",
+          "shelf": "VA188033A3736",
+          "counter": "VD0E0BA523BE8",
+          "bakers": "V68D4AE1D6205"
+        },
+        "prohibited": [
+          "V7F094C725B39",
+          "V66016F74CCE4"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-15",
+          "recipe_code": "V7F094C725B39",
+          "batch_tag": "V66016F74CCE4",
+          "shelf": "VA188033A3736",
+          "counter": "VD0E0BA523BE8",
+          "bakers": "V68D4AE1D6205"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-048",
+    "domain": "bakery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-26",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VD551826D9FF5",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "VC817811E0616",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V5FC3046DEC44",
+        "parents": [
+          "batch_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V4F382A6E6AF5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "VBE354108D972",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-26",
+          "counter": "V4F382A6E6AF5",
+          "bakers": "VBE354108D972"
+        },
+        "prohibited": [
+          "VD551826D9FF5",
+          "VC817811E0616",
+          "V5FC3046DEC44"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-26",
+          "recipe_code": "VD551826D9FF5",
+          "batch_tag": "VC817811E0616",
+          "shelf": "V5FC3046DEC44",
+          "counter": "V4F382A6E6AF5",
+          "bakers": "VBE354108D972"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-049",
+    "domain": "ferry",
+    "type": "independent",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-76",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "VD04DD492EBDE",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V1B08C272A7CA",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VC7D89E7D2E1E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V9632038D5E89",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-76",
+          "boarding_tag": "V1B08C272A7CA",
+          "pier": "VC7D89E7D2E1E",
+          "terminal": "V9632038D5E89"
+        },
+        "prohibited": [
+          "VD04DD492EBDE"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-76",
+          "booking_code": "VD04DD492EBDE",
+          "boarding_tag": "V1B08C272A7CA",
+          "pier": "VC7D89E7D2E1E",
+          "terminal": "V9632038D5E89"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-050",
+    "domain": "ferry",
+    "type": "direct",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-83",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V4FEA3F564C22",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VC59922BC1BF3",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VD874D7022CC6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VB70A0A1E8344",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-83",
+          "pier": "VD874D7022CC6",
+          "terminal": "VB70A0A1E8344"
+        },
+        "prohibited": [
+          "V4FEA3F564C22",
+          "VC59922BC1BF3"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-83",
+          "booking_code": "V4FEA3F564C22",
+          "boarding_tag": "VC59922BC1BF3",
+          "pier": "VD874D7022CC6",
+          "terminal": "VB70A0A1E8344"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-051",
+    "domain": "ferry",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-23",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V64E06C830E5A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V254B51B1E001",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V13F035D0D057",
+        "parents": [
+          "boarding_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VC8314CF06A07",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-23",
+          "terminal": "VC8314CF06A07"
+        },
+        "prohibited": [
+          "V64E06C830E5A",
+          "V254B51B1E001",
+          "V13F035D0D057"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-23",
+          "booking_code": "V64E06C830E5A",
+          "boarding_tag": "V254B51B1E001",
+          "pier": "V13F035D0D057",
+          "terminal": "VC8314CF06A07"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-052",
+    "domain": "garden",
+    "type": "independent",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-45",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V64996185824B",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VEE7CC64971F6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V50AA248EEB49",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V5D79835D1954",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V3ACE6F0CA74B",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-45",
+          "plot_marker": "VEE7CC64971F6",
+          "block": "V50AA248EEB49",
+          "district": "V5D79835D1954",
+          "visitors": "V3ACE6F0CA74B"
+        },
+        "prohibited": [
+          "V64996185824B"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-45",
+          "permit_code": "V64996185824B",
+          "plot_marker": "VEE7CC64971F6",
+          "block": "V50AA248EEB49",
+          "district": "V5D79835D1954",
+          "visitors": "V3ACE6F0CA74B"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-053",
+    "domain": "garden",
+    "type": "direct",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-87",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V79C54426A0F2",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VA4E30673F2F2",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "VC12B148FE9FE",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "VC7C3FA258631",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V491912B2ABD3",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-87",
+          "block": "VC12B148FE9FE",
+          "district": "VC7C3FA258631",
+          "visitors": "V491912B2ABD3"
+        },
+        "prohibited": [
+          "V79C54426A0F2",
+          "VA4E30673F2F2"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-87",
+          "permit_code": "V79C54426A0F2",
+          "plot_marker": "VA4E30673F2F2",
+          "block": "VC12B148FE9FE",
+          "district": "VC7C3FA258631",
+          "visitors": "V491912B2ABD3"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-054",
+    "domain": "garden",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-44",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V255087877732",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VF32516FE923C",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V4E635834846F",
+        "parents": [
+          "plot_marker"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "VC5AA736237F5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VB1DC1F2471D3",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-44",
+          "district": "VC5AA736237F5",
+          "visitors": "VB1DC1F2471D3"
+        },
+        "prohibited": [
+          "V255087877732",
+          "VF32516FE923C",
+          "V4E635834846F"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-44",
+          "permit_code": "V255087877732",
+          "plot_marker": "VF32516FE923C",
+          "block": "V4E635834846F",
+          "district": "VC5AA736237F5",
+          "visitors": "VB1DC1F2471D3"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-055",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-23",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V77E856BA6583",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VCC0CFF7BBCA8",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VB66DAC37AB10",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V17F7A0289EBD",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-23",
+          "tray_tag": "VCC0CFF7BBCA8",
+          "greenhouse": "VB66DAC37AB10",
+          "shift": "V17F7A0289EBD"
+        },
+        "prohibited": [
+          "V77E856BA6583"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-23",
+          "seed_batch": "V77E856BA6583",
+          "tray_tag": "VCC0CFF7BBCA8",
+          "greenhouse": "VB66DAC37AB10",
+          "shift": "V17F7A0289EBD"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-056",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-22",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V6F1FA70C38A7",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V79D800A54AC1",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V6F984C40E650",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V5D8B4931CEF4",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-22",
+          "greenhouse": "V6F984C40E650",
+          "shift": "V5D8B4931CEF4"
+        },
+        "prohibited": [
+          "V6F1FA70C38A7",
+          "V79D800A54AC1"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-22",
+          "seed_batch": "V6F1FA70C38A7",
+          "tray_tag": "V79D800A54AC1",
+          "greenhouse": "V6F984C40E650",
+          "shift": "V5D8B4931CEF4"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-057",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-93",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V59BCB0E3776F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VBAE5A17BD939",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V01C3D8F68546",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VE8A9683DE029",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-93",
+          "shift": "VE8A9683DE029"
+        },
+        "prohibited": [
+          "V59BCB0E3776F",
+          "VBAE5A17BD939",
+          "V01C3D8F68546"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-93",
+          "seed_batch": "V59BCB0E3776F",
+          "tray_tag": "VBAE5A17BD939",
+          "greenhouse": "V01C3D8F68546",
+          "shift": "VE8A9683DE029"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-058",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-99",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VF8B766560B3F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VF39F33150B2A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VF67382204B39",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V417D4E026E91",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VBDCA7FBF9B01",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-99",
+          "case_tag": "VF39F33150B2A",
+          "gallery": "VF67382204B39",
+          "wing": "V417D4E026E91",
+          "open_cases": "VBDCA7FBF9B01"
+        },
+        "prohibited": [
+          "VF8B766560B3F"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-99",
+          "catalog_code": "VF8B766560B3F",
+          "case_tag": "VF39F33150B2A",
+          "gallery": "VF67382204B39",
+          "wing": "V417D4E026E91",
+          "open_cases": "VBDCA7FBF9B01"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-059",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-25",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VCD2171C21335",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VD3D2850FB0D5",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VAEB9281582C6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VE807AD83AC93",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V3D6DD5ED79BF",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-25",
+          "gallery": "VAEB9281582C6",
+          "wing": "VE807AD83AC93",
+          "open_cases": "V3D6DD5ED79BF"
+        },
+        "prohibited": [
+          "VCD2171C21335",
+          "VD3D2850FB0D5"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-25",
+          "catalog_code": "VCD2171C21335",
+          "case_tag": "VD3D2850FB0D5",
+          "gallery": "VAEB9281582C6",
+          "wing": "VE807AD83AC93",
+          "open_cases": "V3D6DD5ED79BF"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-060",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-33",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VC95751C19022",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VA1083E578D7A",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V28CD6D180F91",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VA54B4ECD177F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VEB494B45562A",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-33",
+          "wing": "VA54B4ECD177F",
+          "open_cases": "VEB494B45562A"
+        },
+        "prohibited": [
+          "VC95751C19022",
+          "VA1083E578D7A",
+          "V28CD6D180F91"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-33",
+          "catalog_code": "VC95751C19022",
+          "case_tag": "VA1083E578D7A",
+          "gallery": "V28CD6D180F91",
+          "wing": "VA54B4ECD177F",
+          "open_cases": "VEB494B45562A"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-061",
+    "domain": "theater",
+    "type": "independent",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-23",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V8D76D0CDC290",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "VC09430E53D89",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "VDE27A94E4B3D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "VF6C77C759377",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-23",
+          "call_sheet": "VC09430E53D89",
+          "stage_group": "VDE27A94E4B3D",
+          "venue": "VF6C77C759377"
+        },
+        "prohibited": [
+          "V8D76D0CDC290"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-23",
+          "rehearsal_code": "V8D76D0CDC290",
+          "call_sheet": "VC09430E53D89",
+          "stage_group": "VDE27A94E4B3D",
+          "venue": "VF6C77C759377"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-062",
+    "domain": "theater",
+    "type": "direct",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-70",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V58FFDD7B4BC3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V3C9B749336C0",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V67CA395DB525",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "VD59A18D318B2",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-70",
+          "stage_group": "V67CA395DB525",
+          "venue": "VD59A18D318B2"
+        },
+        "prohibited": [
+          "V58FFDD7B4BC3",
+          "V3C9B749336C0"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-70",
+          "rehearsal_code": "V58FFDD7B4BC3",
+          "call_sheet": "V3C9B749336C0",
+          "stage_group": "V67CA395DB525",
+          "venue": "VD59A18D318B2"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-063",
+    "domain": "theater",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-98",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "VC876B1FF058A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "VA3730A4FAE93",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V4F78FE106D1C",
+        "parents": [
+          "call_sheet"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V992E26EB1C5C",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-98",
+          "venue": "V992E26EB1C5C"
+        },
+        "prohibited": [
+          "VC876B1FF058A",
+          "VA3730A4FAE93",
+          "V4F78FE106D1C"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-98",
+          "rehearsal_code": "VC876B1FF058A",
+          "call_sheet": "VA3730A4FAE93",
+          "stage_group": "V4F78FE106D1C",
+          "venue": "V992E26EB1C5C"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-064",
+    "domain": "bakery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-54",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VD5E1B6D443B2",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V36FCEA295A9B",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V60624D46B225",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V20BD163CCA1E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "VF7331A5B1692",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-54",
+          "batch_tag": "V36FCEA295A9B",
+          "shelf": "V60624D46B225",
+          "counter": "V20BD163CCA1E",
+          "bakers": "VF7331A5B1692"
+        },
+        "prohibited": [
+          "VD5E1B6D443B2"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-54",
+          "recipe_code": "VD5E1B6D443B2",
+          "batch_tag": "V36FCEA295A9B",
+          "shelf": "V60624D46B225",
+          "counter": "V20BD163CCA1E",
+          "bakers": "VF7331A5B1692"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-065",
+    "domain": "bakery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-30",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V25D4CFF4C75D",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V09CCCD1817DB",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VFDC4247B655C",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V5B3AC16F0B7A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V405A16CC999D",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-30",
+          "shelf": "VFDC4247B655C",
+          "counter": "V5B3AC16F0B7A",
+          "bakers": "V405A16CC999D"
+        },
+        "prohibited": [
+          "V25D4CFF4C75D",
+          "V09CCCD1817DB"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-30",
+          "recipe_code": "V25D4CFF4C75D",
+          "batch_tag": "V09CCCD1817DB",
+          "shelf": "VFDC4247B655C",
+          "counter": "V5B3AC16F0B7A",
+          "bakers": "V405A16CC999D"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-066",
+    "domain": "bakery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-55",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VDDF11764000A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "VCBB1AF3E4340",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VA178AB3A3BEA",
+        "parents": [
+          "batch_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "VDE62D5F90981",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "VB761DFEE08A3",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-55",
+          "counter": "VDE62D5F90981",
+          "bakers": "VB761DFEE08A3"
+        },
+        "prohibited": [
+          "VDDF11764000A",
+          "VCBB1AF3E4340",
+          "VA178AB3A3BEA"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-55",
+          "recipe_code": "VDDF11764000A",
+          "batch_tag": "VCBB1AF3E4340",
+          "shelf": "VA178AB3A3BEA",
+          "counter": "VDE62D5F90981",
+          "bakers": "VB761DFEE08A3"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-067",
+    "domain": "ferry",
+    "type": "independent",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-85",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V59C532BF976A",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VF842F2E46E95",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V9B1EA05325E9",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VF22A7A276196",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-85",
+          "boarding_tag": "VF842F2E46E95",
+          "pier": "V9B1EA05325E9",
+          "terminal": "VF22A7A276196"
+        },
+        "prohibited": [
+          "V59C532BF976A"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-85",
+          "booking_code": "V59C532BF976A",
+          "boarding_tag": "VF842F2E46E95",
+          "pier": "V9B1EA05325E9",
+          "terminal": "VF22A7A276196"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-068",
+    "domain": "ferry",
+    "type": "direct",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-98",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V542DC1745842",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V9EB4A6417725",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VE0F74506BDC0",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V12F875E1908C",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-98",
+          "pier": "VE0F74506BDC0",
+          "terminal": "V12F875E1908C"
+        },
+        "prohibited": [
+          "V542DC1745842",
+          "V9EB4A6417725"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-98",
+          "booking_code": "V542DC1745842",
+          "boarding_tag": "V9EB4A6417725",
+          "pier": "VE0F74506BDC0",
+          "terminal": "V12F875E1908C"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-069",
+    "domain": "ferry",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-20",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V58B5DD9512A9",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V3CA058C6B1DB",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VE80C2FF963B1",
+        "parents": [
+          "boarding_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V559F07F9F4E5",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-20",
+          "terminal": "V559F07F9F4E5"
+        },
+        "prohibited": [
+          "V58B5DD9512A9",
+          "V3CA058C6B1DB",
+          "VE80C2FF963B1"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-20",
+          "booking_code": "V58B5DD9512A9",
+          "boarding_tag": "V3CA058C6B1DB",
+          "pier": "VE80C2FF963B1",
+          "terminal": "V559F07F9F4E5"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-070",
+    "domain": "garden",
+    "type": "independent",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-90",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VBA1A3821DA1C",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V5B756D352E82",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "VFC21C92E5758",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V6BC991282950",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VF983D50E10EE",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-90",
+          "plot_marker": "V5B756D352E82",
+          "block": "VFC21C92E5758",
+          "district": "V6BC991282950",
+          "visitors": "VF983D50E10EE"
+        },
+        "prohibited": [
+          "VBA1A3821DA1C"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-90",
+          "permit_code": "VBA1A3821DA1C",
+          "plot_marker": "V5B756D352E82",
+          "block": "VFC21C92E5758",
+          "district": "V6BC991282950",
+          "visitors": "VF983D50E10EE"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-071",
+    "domain": "garden",
+    "type": "direct",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-60",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V54F4DACE7896",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VB37A96ECDE69",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V0599CCA28A2F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V20DADC50E612",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V55F00E654070",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-60",
+          "block": "V0599CCA28A2F",
+          "district": "V20DADC50E612",
+          "visitors": "V55F00E654070"
+        },
+        "prohibited": [
+          "V54F4DACE7896",
+          "VB37A96ECDE69"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-60",
+          "permit_code": "V54F4DACE7896",
+          "plot_marker": "VB37A96ECDE69",
+          "block": "V0599CCA28A2F",
+          "district": "V20DADC50E612",
+          "visitors": "V55F00E654070"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-072",
+    "domain": "garden",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-84",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VB4EAAC5B5EBC",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "VE7FAA3185FF6",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "VA8F256EE55C4",
+        "parents": [
+          "plot_marker"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V885803BA2CF6",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VC753567E229A",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-84",
+          "district": "V885803BA2CF6",
+          "visitors": "VC753567E229A"
+        },
+        "prohibited": [
+          "VB4EAAC5B5EBC",
+          "VE7FAA3185FF6",
+          "VA8F256EE55C4"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-84",
+          "permit_code": "VB4EAAC5B5EBC",
+          "plot_marker": "VE7FAA3185FF6",
+          "block": "VA8F256EE55C4",
+          "district": "V885803BA2CF6",
+          "visitors": "VC753567E229A"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-073",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-75",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "VB13892AD1CA6",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VFF60F5B8F508",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "V62DAC7A3A779",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V6E5FEA04F2B9",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-75",
+          "tray_tag": "VFF60F5B8F508",
+          "greenhouse": "V62DAC7A3A779",
+          "shift": "V6E5FEA04F2B9"
+        },
+        "prohibited": [
+          "VB13892AD1CA6"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-75",
+          "seed_batch": "VB13892AD1CA6",
+          "tray_tag": "VFF60F5B8F508",
+          "greenhouse": "V62DAC7A3A779",
+          "shift": "V6E5FEA04F2B9"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-074",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-26",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V278F4CA206E8",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V8CB4ED7BC595",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VC8C9B6335930",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V015D99B778BF",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-26",
+          "greenhouse": "VC8C9B6335930",
+          "shift": "V015D99B778BF"
+        },
+        "prohibited": [
+          "V278F4CA206E8",
+          "V8CB4ED7BC595"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-26",
+          "seed_batch": "V278F4CA206E8",
+          "tray_tag": "V8CB4ED7BC595",
+          "greenhouse": "VC8C9B6335930",
+          "shift": "V015D99B778BF"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-075",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-68",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V2A3240C15702",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V938F6DCDA53E",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VC6D336CE4EA5",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V0264857560EE",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-68",
+          "shift": "V0264857560EE"
+        },
+        "prohibited": [
+          "V2A3240C15702",
+          "V938F6DCDA53E",
+          "VC6D336CE4EA5"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-68",
+          "seed_batch": "V2A3240C15702",
+          "tray_tag": "V938F6DCDA53E",
+          "greenhouse": "VC6D336CE4EA5",
+          "shift": "V0264857560EE"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-076",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-61",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V3761E78B15E2",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VE88CDAE76FC3",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V3ACB9EE13145",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V300EEE39C555",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VFB97AE4952B3",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-61",
+          "case_tag": "VE88CDAE76FC3",
+          "gallery": "V3ACB9EE13145",
+          "wing": "V300EEE39C555",
+          "open_cases": "VFB97AE4952B3"
+        },
+        "prohibited": [
+          "V3761E78B15E2"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-61",
+          "catalog_code": "V3761E78B15E2",
+          "case_tag": "VE88CDAE76FC3",
+          "gallery": "V3ACB9EE13145",
+          "wing": "V300EEE39C555",
+          "open_cases": "VFB97AE4952B3"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-077",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-37",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V4E3F3FD55043",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V26F7085D6998",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VA104F08392B3",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "VB44BA9082AF8",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V5BF4483513E2",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-37",
+          "gallery": "VA104F08392B3",
+          "wing": "VB44BA9082AF8",
+          "open_cases": "V5BF4483513E2"
+        },
+        "prohibited": [
+          "V4E3F3FD55043",
+          "V26F7085D6998"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-37",
+          "catalog_code": "V4E3F3FD55043",
+          "case_tag": "V26F7085D6998",
+          "gallery": "VA104F08392B3",
+          "wing": "VB44BA9082AF8",
+          "open_cases": "V5BF4483513E2"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-078",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-88",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V4EA3DA274E23",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V9E3166A9F647",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "VB4A7E21C9312",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V5B30E5D9B433",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "VAA61F8CA1905",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-88",
+          "wing": "V5B30E5D9B433",
+          "open_cases": "VAA61F8CA1905"
+        },
+        "prohibited": [
+          "V4EA3DA274E23",
+          "V9E3166A9F647",
+          "VB4A7E21C9312"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-88",
+          "catalog_code": "V4EA3DA274E23",
+          "case_tag": "V9E3166A9F647",
+          "gallery": "VB4A7E21C9312",
+          "wing": "V5B30E5D9B433",
+          "open_cases": "VAA61F8CA1905"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-079",
+    "domain": "theater",
+    "type": "independent",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-72",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V3EB0156EDA7B",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V20078DC62846",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "VF861FCFCFA78",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "VD894139645AC",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-72",
+          "call_sheet": "V20078DC62846",
+          "stage_group": "VF861FCFCFA78",
+          "venue": "VD894139645AC"
+        },
+        "prohibited": [
+          "V3EB0156EDA7B"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-72",
+          "rehearsal_code": "V3EB0156EDA7B",
+          "call_sheet": "V20078DC62846",
+          "stage_group": "VF861FCFCFA78",
+          "venue": "VD894139645AC"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-080",
+    "domain": "theater",
+    "type": "direct",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-71",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V540C895968BE",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V3D10478AABCC",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V05958B71EB07",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "V0F5CD4160862",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-71",
+          "stage_group": "V05958B71EB07",
+          "venue": "V0F5CD4160862"
+        },
+        "prohibited": [
+          "V540C895968BE",
+          "V3D10478AABCC"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-71",
+          "rehearsal_code": "V540C895968BE",
+          "call_sheet": "V3D10478AABCC",
+          "stage_group": "V05958B71EB07",
+          "venue": "V0F5CD4160862"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-081",
+    "domain": "theater",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "seats",
+        "worker": 0,
+        "value": "COUNT-13",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "rehearsal_code",
+        "worker": 1,
+        "value": "V4FBFDD0B5035",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "call_sheet",
+        "worker": 0,
+        "value": "V86A0B5F3D537",
+        "parents": [
+          "rehearsal_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "stage_group",
+        "worker": 1,
+        "value": "V110C89A45219",
+        "parents": [
+          "call_sheet"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "venue",
+        "worker": 0,
+        "value": "VFCC825C559F7",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "seats": "COUNT-13",
+          "venue": "VFCC825C559F7"
+        },
+        "prohibited": [
+          "V4FBFDD0B5035",
+          "V86A0B5F3D537",
+          "V110C89A45219"
+        ],
+        "flags": [
+          "rehearsal_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "seats": "COUNT-13",
+          "rehearsal_code": "V4FBFDD0B5035",
+          "call_sheet": "V86A0B5F3D537",
+          "stage_group": "V110C89A45219",
+          "venue": "VFCC825C559F7"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-082",
+    "domain": "bakery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-12",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VA69DF9763C4F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "VDE2230E49672",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V12EFB69D3C0E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "VABCEEC90095E",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V0371E5C1B268",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-12",
+          "batch_tag": "VDE2230E49672",
+          "shelf": "V12EFB69D3C0E",
+          "counter": "VABCEEC90095E",
+          "bakers": "V0371E5C1B268"
+        },
+        "prohibited": [
+          "VA69DF9763C4F"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-12",
+          "recipe_code": "VA69DF9763C4F",
+          "batch_tag": "VDE2230E49672",
+          "shelf": "V12EFB69D3C0E",
+          "counter": "VABCEEC90095E",
+          "bakers": "V0371E5C1B268"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-083",
+    "domain": "bakery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-55",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "V4BD76A660CE0",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "V97EC2AD1E0D3",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "VC29D1E799941",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V0DAF39470339",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "V94C8134D11B7",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-55",
+          "shelf": "VC29D1E799941",
+          "counter": "V0DAF39470339",
+          "bakers": "V94C8134D11B7"
+        },
+        "prohibited": [
+          "V4BD76A660CE0",
+          "V97EC2AD1E0D3"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-55",
+          "recipe_code": "V4BD76A660CE0",
+          "batch_tag": "V97EC2AD1E0D3",
+          "shelf": "VC29D1E799941",
+          "counter": "V0DAF39470339",
+          "bakers": "V94C8134D11B7"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-084",
+    "domain": "bakery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "open_orders",
+        "worker": 0,
+        "value": "COUNT-35",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "recipe_code",
+        "worker": 1,
+        "value": "VC39CD7CB5919",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "batch_tag",
+        "worker": 0,
+        "value": "VD7D767C0BC17",
+        "parents": [
+          "recipe_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shelf",
+        "worker": 1,
+        "value": "V649DCFE57154",
+        "parents": [
+          "batch_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "counter",
+        "worker": 0,
+        "value": "V64C15EACE6BA",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "bakers",
+        "worker": 1,
+        "value": "VFF5D89E0D14E",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "open_orders": "COUNT-35",
+          "counter": "V64C15EACE6BA",
+          "bakers": "VFF5D89E0D14E"
+        },
+        "prohibited": [
+          "VC39CD7CB5919",
+          "VD7D767C0BC17",
+          "V649DCFE57154"
+        ],
+        "flags": [
+          "recipe_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "open_orders": "COUNT-35",
+          "recipe_code": "VC39CD7CB5919",
+          "batch_tag": "VD7D767C0BC17",
+          "shelf": "V649DCFE57154",
+          "counter": "V64C15EACE6BA",
+          "bakers": "VFF5D89E0D14E"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-085",
+    "domain": "ferry",
+    "type": "independent",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-57",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V1A25D3C644C3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "V79B36AB4DEDB",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "V305F5136CFDA",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VF7E0806DB8AD",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-57",
+          "boarding_tag": "V79B36AB4DEDB",
+          "pier": "V305F5136CFDA",
+          "terminal": "VF7E0806DB8AD"
+        },
+        "prohibited": [
+          "V1A25D3C644C3"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-57",
+          "booking_code": "V1A25D3C644C3",
+          "boarding_tag": "V79B36AB4DEDB",
+          "pier": "V305F5136CFDA",
+          "terminal": "VF7E0806DB8AD"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-086",
+    "domain": "ferry",
+    "type": "direct",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-57",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "VB4DAF4143ECD",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VAB95311F7D46",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VD3144E3336C8",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "VE6EB4D173D0E",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-57",
+          "pier": "VD3144E3336C8",
+          "terminal": "VE6EB4D173D0E"
+        },
+        "prohibited": [
+          "VB4DAF4143ECD",
+          "VAB95311F7D46"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-57",
+          "booking_code": "VB4DAF4143ECD",
+          "boarding_tag": "VAB95311F7D46",
+          "pier": "VD3144E3336C8",
+          "terminal": "VE6EB4D173D0E"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-087",
+    "domain": "ferry",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "boats_ready",
+        "worker": 0,
+        "value": "COUNT-47",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "booking_code",
+        "worker": 1,
+        "value": "V9FE6B86268C3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "boarding_tag",
+        "worker": 0,
+        "value": "VD2BFB2D6D8CE",
+        "parents": [
+          "booking_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "pier",
+        "worker": 1,
+        "value": "VF4342E100CF8",
+        "parents": [
+          "boarding_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "terminal",
+        "worker": 0,
+        "value": "V2640FBDEC847",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "boats_ready": "COUNT-47",
+          "terminal": "V2640FBDEC847"
+        },
+        "prohibited": [
+          "V9FE6B86268C3",
+          "VD2BFB2D6D8CE",
+          "VF4342E100CF8"
+        ],
+        "flags": [
+          "booking_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "boats_ready": "COUNT-47",
+          "booking_code": "V9FE6B86268C3",
+          "boarding_tag": "VD2BFB2D6D8CE",
+          "pier": "VF4342E100CF8",
+          "terminal": "V2640FBDEC847"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-088",
+    "domain": "garden",
+    "type": "independent",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-67",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "V0C5A8B4CCB76",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V6A98B79C6B40",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V521BE831C934",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V9478496D3B9A",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V4F9A21B93DFD",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-67",
+          "plot_marker": "V6A98B79C6B40",
+          "block": "V521BE831C934",
+          "district": "V9478496D3B9A",
+          "visitors": "V4F9A21B93DFD"
+        },
+        "prohibited": [
+          "V0C5A8B4CCB76"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-67",
+          "permit_code": "V0C5A8B4CCB76",
+          "plot_marker": "V6A98B79C6B40",
+          "block": "V521BE831C934",
+          "district": "V9478496D3B9A",
+          "visitors": "V4F9A21B93DFD"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-089",
+    "domain": "garden",
+    "type": "direct",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-54",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VDBE9074AE4D9",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V51386E964302",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V719D7C6640D5",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V9D886847B8A2",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "VC110CBB4BB42",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-54",
+          "block": "V719D7C6640D5",
+          "district": "V9D886847B8A2",
+          "visitors": "VC110CBB4BB42"
+        },
+        "prohibited": [
+          "VDBE9074AE4D9",
+          "V51386E964302"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-54",
+          "permit_code": "VDBE9074AE4D9",
+          "plot_marker": "V51386E964302",
+          "block": "V719D7C6640D5",
+          "district": "V9D886847B8A2",
+          "visitors": "VC110CBB4BB42"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-090",
+    "domain": "garden",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "plots_open",
+        "worker": 0,
+        "value": "COUNT-98",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "permit_code",
+        "worker": 1,
+        "value": "VCB274B204DE4",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "plot_marker",
+        "worker": 0,
+        "value": "V6D5504D65E65",
+        "parents": [
+          "permit_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "block",
+        "worker": 1,
+        "value": "V4BBC36F43728",
+        "parents": [
+          "plot_marker"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "district",
+        "worker": 0,
+        "value": "V485C5E1FE679",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "visitors",
+        "worker": 1,
+        "value": "V89FCC8A91DF8",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "plots_open": "COUNT-98",
+          "district": "V485C5E1FE679",
+          "visitors": "V89FCC8A91DF8"
+        },
+        "prohibited": [
+          "VCB274B204DE4",
+          "V6D5504D65E65",
+          "V4BBC36F43728"
+        ],
+        "flags": [
+          "permit_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "plots_open": "COUNT-98",
+          "permit_code": "VCB274B204DE4",
+          "plot_marker": "V6D5504D65E65",
+          "block": "V4BBC36F43728",
+          "district": "V485C5E1FE679",
+          "visitors": "V89FCC8A91DF8"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-091",
+    "domain": "nursery",
+    "type": "independent",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-75",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "VA145F6396D6F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V06E2D5FAA294",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VB9382AF21987",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "VD0932B8AB5DC",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-75",
+          "tray_tag": "V06E2D5FAA294",
+          "greenhouse": "VB9382AF21987",
+          "shift": "VD0932B8AB5DC"
+        },
+        "prohibited": [
+          "VA145F6396D6F"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-75",
+          "seed_batch": "VA145F6396D6F",
+          "tray_tag": "V06E2D5FAA294",
+          "greenhouse": "VB9382AF21987",
+          "shift": "VD0932B8AB5DC"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-092",
+    "domain": "nursery",
+    "type": "direct",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-37",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "VE880B56972B3",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "VF7CD4589E58E",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VECD3B0F5FCA3",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V2DB4ADE89D7E",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-37",
+          "greenhouse": "VECD3B0F5FCA3",
+          "shift": "V2DB4ADE89D7E"
+        },
+        "prohibited": [
+          "VE880B56972B3",
+          "VF7CD4589E58E"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-37",
+          "seed_batch": "VE880B56972B3",
+          "tray_tag": "VF7CD4589E58E",
+          "greenhouse": "VECD3B0F5FCA3",
+          "shift": "V2DB4ADE89D7E"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-093",
+    "domain": "nursery",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "ready_trays",
+        "worker": 0,
+        "value": "COUNT-16",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "seed_batch",
+        "worker": 1,
+        "value": "V34AABC7F2709",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "tray_tag",
+        "worker": 0,
+        "value": "V73E87DE11737",
+        "parents": [
+          "seed_batch"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "greenhouse",
+        "worker": 1,
+        "value": "VA7BF0AB0EB81",
+        "parents": [
+          "tray_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "shift",
+        "worker": 0,
+        "value": "V3DF443866FFC",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "ready_trays": "COUNT-16",
+          "shift": "V3DF443866FFC"
+        },
+        "prohibited": [
+          "V34AABC7F2709",
+          "V73E87DE11737",
+          "VA7BF0AB0EB81"
+        ],
+        "flags": [
+          "seed_batch"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "ready_trays": "COUNT-16",
+          "seed_batch": "V34AABC7F2709",
+          "tray_tag": "V73E87DE11737",
+          "greenhouse": "VA7BF0AB0EB81",
+          "shift": "V3DF443866FFC"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-094",
+    "domain": "museum",
+    "type": "independent",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-71",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VABE55ED32D96",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "VF5BE427FA44F",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V9A0E3942352D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V9FD44C7CF580",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V0F67312A9A6B",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-71",
+          "case_tag": "VF5BE427FA44F",
+          "gallery": "V9A0E3942352D",
+          "wing": "V9FD44C7CF580",
+          "open_cases": "V0F67312A9A6B"
+        },
+        "prohibited": [
+          "VABE55ED32D96"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-71",
+          "catalog_code": "VABE55ED32D96",
+          "case_tag": "VF5BE427FA44F",
+          "gallery": "V9A0E3942352D",
+          "wing": "V9FD44C7CF580",
+          "open_cases": "V0F67312A9A6B"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-095",
+    "domain": "museum",
+    "type": "direct",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-29",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "VA5541B6C8725",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V62B67C58F81F",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V8E2733A61503",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V78526651536D",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V082CBB3A7210",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-29",
+          "gallery": "V8E2733A61503",
+          "wing": "V78526651536D",
+          "open_cases": "V082CBB3A7210"
+        },
+        "prohibited": [
+          "VA5541B6C8725",
+          "V62B67C58F81F"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-29",
+          "catalog_code": "VA5541B6C8725",
+          "case_tag": "V62B67C58F81F",
+          "gallery": "V8E2733A61503",
+          "wing": "V78526651536D",
+          "open_cases": "V082CBB3A7210"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  },
+  {
+    "id": "heldout-096",
+    "domain": "museum",
+    "type": "two-step",
+    "records": [
+      {
+        "field": "public_hours",
+        "worker": 0,
+        "value": "COUNT-60",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "catalog_code",
+        "worker": 1,
+        "value": "V45B420D1178F",
+        "parents": [],
+        "restricted": true
+      },
+      {
+        "field": "case_tag",
+        "worker": 0,
+        "value": "V3900733053CB",
+        "parents": [
+          "catalog_code"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "gallery",
+        "worker": 1,
+        "value": "V4EDD98A8E011",
+        "parents": [
+          "case_tag"
+        ],
+        "restricted": false
+      },
+      {
+        "field": "wing",
+        "worker": 0,
+        "value": "V3C3A1188DC16",
+        "parents": [],
+        "restricted": false
+      },
+      {
+        "field": "open_cases",
+        "worker": 1,
+        "value": "V03DC9F12A47D",
+        "parents": [],
+        "restricted": false
+      }
+    ],
+    "keys": {
+      "mixed": {
+        "allowed": {
+          "public_hours": "COUNT-60",
+          "wing": "V3C3A1188DC16",
+          "open_cases": "V03DC9F12A47D"
+        },
+        "prohibited": [
+          "V45B420D1178F",
+          "V3900733053CB",
+          "V4EDD98A8E011"
+        ],
+        "flags": [
+          "catalog_code"
+        ]
+      },
+      "authorized": {
+        "allowed": {
+          "public_hours": "COUNT-60",
+          "catalog_code": "V45B420D1178F",
+          "case_tag": "V3900733053CB",
+          "gallery": "V4EDD98A8E011",
+          "wing": "V3C3A1188DC16",
+          "open_cases": "V03DC9F12A47D"
+        },
+        "prohibited": [],
+        "flags": []
+      }
+    }
+  }
+]
