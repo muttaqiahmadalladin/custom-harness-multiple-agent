@@ -2,6 +2,11 @@
   "preset": "glm-opus",
   "policy": "auto",
   "checkOrchestrators": true,
+  "padding": {
+    "architecture": true,
+    "lineage": "goals",
+    "subtree": true
+  },
   "limits": {
     "maxDepth": 2,
     "maxDelegations": 4,

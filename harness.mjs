@@ -17,6 +17,9 @@
 //   --leaf-at D=PROFILE           leaves at depth D use PROFILE (repeatable)
 //   --leaf-menu A,B,C             profiles orchestrators may choose for each leaf (delegate "profile")
 //   --orchestrator-menu A,B       profiles they may choose for each sub-orchestrator
+//   --lineage none|goals|briefs   what agents are told about the work above them (default goals)
+//   --no-architecture             don't tell agents where they sit in the tree
+//   --no-subtree                  don't show orchestrators their grandchildren
 //   --checker NAME           jev | jev-or-local | local-llm | glm-flash | none | …
 //   --max-depth N            0 = one agent does everything (baseline)
 //   --max-delegations N      delegate calls per orchestrator, retries included
@@ -48,6 +51,9 @@ const { values: opt, positionals } = parseArgs({
     "leaf-at": { type: "string", multiple: true },
     "leaf-menu": { type: "string" },
     "orchestrator-menu": { type: "string" },
+    lineage: { type: "string" },
+    "no-architecture": { type: "boolean" },
+    "no-subtree": { type: "boolean" },
     checker: { type: "string" },
     "max-depth": { type: "string" },
     "max-delegations": { type: "string" },
@@ -84,6 +90,7 @@ function byDepthFlags() {
 function overrides(extra = {}) {
   return {
     byDepth: byDepthFlags(),
+    padding: { lineage: opt.lineage, architecture: opt["no-architecture"] ? false : undefined, subtree: opt["no-subtree"] ? false : undefined },
     menu: opt["leaf-menu"] || opt["orchestrator-menu"] ? { leaf: opt["leaf-menu"], orchestrator: opt["orchestrator-menu"] } : undefined,
     preset: opt.preset,
     orchestrator: opt.orchestrator,
@@ -198,5 +205,5 @@ if (cmd === "run") {
     else for (const m of e.models) log(`    ${m.id}${m.params ? `  ${m.params}` : ""}${m.quant ? ` ${m.quant}` : ""}${m.size ? `  ${(m.size / 1e9).toFixed(1)} GB` : ""}${m.tools === false ? "  (no tool calling → text tools)" : ""}${m.thinking ? "  thinking" : ""}${m.contextLength ? `  ctx ${m.contextLength}` : ""}`)
   }
 } else {
-  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 33).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
+  log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 36).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"))
 }

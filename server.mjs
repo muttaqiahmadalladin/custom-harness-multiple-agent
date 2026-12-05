@@ -128,6 +128,7 @@ const server = http.createServer(async (req, res) => {
         profiles: b.profiles,
         endpoints: b.endpoints,
         menu: b.menu,
+        padding: b.padding,
       })
       const runDir = createRun(b.task, cfg, { name: b.name })
       const id = path.basename(runDir)

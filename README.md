@@ -35,6 +35,7 @@ node server.mjs      # http://localhost:4317
 ```
 
 - **Compose:** pick a preset, or choose the orchestrator, leaf and checker profiles yourself. You can override models for specific depths and add custom profiles (runtime + endpoint + model + reasoning + tools). Set the limits (depth, delegations, agents, attempts, timeouts) and the sub-orchestrator policy. The readiness chips show which runtimes, endpoints and Jev are usable, and warnings flag models that aren't pulled, servers that are down, or models too big for this machine's RAM.
+- **Context passed down:** brief only, + goals above (default), or + parent brief; whether agents are told where they sit in the tree; whether orchestrators see their grandchildren. Each agent's drawer shows the full prompt it received.
 - **Tree plan:** a diagram of what runs at each depth (orchestrator and leaf models, per-depth overrides) and which extra models parents may pick, updated as you change settings.
 - **Models orchestrators can choose:** add profiles to the leaf or sub-orchestrator menu. Every orchestrator is told the default model for its children and the menu, and picks per subtask with delegate's `profile`. Picked agents get a `picked` tag in the run tree.
 - **Model servers:** every endpoint with its status and models. Click ◆ or ● on a model to make it the orchestrator or leaf. "+ Server" adds any URL (kept in your browser) and tests it.

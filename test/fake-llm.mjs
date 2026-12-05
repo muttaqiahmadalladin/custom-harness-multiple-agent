@@ -21,7 +21,9 @@ const status = (s, reason) => `<status>{"status": "${s}", "reason": "${reason}",
 
 function decide(model, messages, hasTools) {
   const sys = messages.find((m) => m.role === "system")?.content ?? ""
-  const user = messages.find((m) => m.role === "user")?.content ?? ""
+  const fullUser = messages.find((m) => m.role === "user")?.content ?? ""
+  // decide on the brief only, not the padding above it (ancestor goals mention PUSHBACK too)
+  const user = fullUser.includes("# Brief") ? fullUser.slice(fullUser.indexOf("# Brief")) : fullUser
   const toolMsgs = messages.filter((m) => m.role === "tool" || (m.role === "user" && String(m.content).includes("<tool_response")))
   const toolText = toolMsgs.map((m) => String(m.content)).join("\n")
 

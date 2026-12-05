@@ -270,6 +270,11 @@
             <div style="font-size:13px;margin-top:12px">Sub-orchestrators</div>
             <div class="seg" id="policy"><button data-v="auto">When needed</button><button data-v="always">Always</button></div>
             <div class="note" id="policyNote"></div>
+            <div style="font-size:13px;margin-top:14px">Context passed down</div>
+            <div class="seg" id="lineage"><button data-v="none">Brief only</button><button data-v="goals">+ Goals above</button><button data-v="briefs">+ Parent brief</button></div>
+            <label class="toggle"><input type="checkbox" id="padArch"> Tell agents where they sit (tree layout, models, budget)</label>
+            <label class="toggle"><input type="checkbox" id="padSub"> Show orchestrators their grandchildren</label>
+            <div class="note" id="lineageNote"></div>
           </div>
           <div class="card">
             <h3 style="display:flex;justify-content:space-between;align-items:center">Model servers <span><button class="link-btn" id="epRefresh">Refresh</button> · <button class="link-btn" id="addEp">+ Server</button></span></h3>
@@ -352,7 +357,7 @@ function md(src) {
 }
 
 // ---------- state ----------
-const S = { menu: { leaf: [], orchestrator: [] }, eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
+const S = { padding: { lineage: "goals", architecture: true, subtree: true }, menu: { leaf: [], orchestrator: [] }, eps: [], probes: {}, customEps: [], meta: null, preset: null, orch: null, leaf: null, checker: null, checkOrch: true, policy: "auto", overrides: [], custom: [], runId: null, run: null, sel: null, lastRunJson: "", events: {}, lastEvJson: "" }
 // V2 profiles used backend/variant/effort; V3 uses runtime/reasoning/tools/endpoint
 function uiProfile(p) { if (!p) return p; if (p.runtime) return p; return { ...p, runtime: p.backend === "opencode-slim" ? "opencode" : p.backend, tools: p.backend === "opencode-slim" ? "none" : p.tools, reasoning: p.reasoning ?? p.variant ?? p.effort } }
 const allProfiles = () => Object.fromEntries(Object.entries({ ...S.meta.defaults.profiles, ...Object.fromEntries(S.custom.filter((c) => c.name && c.model).map((c) => [c.name, profileFromCustom(c)])) }).map(([k, p]) => [k, { ...uiProfile(p), name: k }]))
@@ -423,7 +428,7 @@ function applyPreset(name, withLimits) {
   S.preset = name; S.orch = p.orchestrator; S.leaf = p.leaf; S.checker = p.checker
   S.overrides = Object.entries(p.byDepth || {}).map(([depth, v]) => ({ depth: +depth, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
   S.menu = { leaf: [...(p.menu?.leaf || [])], orchestrator: [...(p.menu?.orchestrator || [])] }
-  if (withLimits) { applyLimits({ ...d.limits, ...(p.limits || {}) }); S.policy = p.policy || d.policy; S.checkOrch = p.checkOrchestrators ?? d.checkOrchestrators }
+  if (withLimits) { applyLimits({ ...d.limits, ...(p.limits || {}) }); S.policy = p.policy || d.policy; S.checkOrch = p.checkOrchestrators ?? d.checkOrchestrators; S.padding = { lineage: "goals", architecture: true, subtree: true, ...(d.padding || {}), ...(p.padding || {}) } }
 }
 function profileOptions(sel, { blank } = {}) {
   const profs = allProfiles(), groups = {}
@@ -525,6 +530,9 @@ function renderComposer() {
   })
 
   renderMenu(); renderPlan()
+  $$("#lineage button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.padding.lineage))
+  $("#padArch").checked = S.padding.architecture; $("#padSub").checked = S.padding.subtree
+  $("#lineageNote").textContent = { none: "Each agent sees only the brief its parent wrote: fully blind, smallest context.", goals: "Each agent also gets the one-line goal of every agent above it, root first, so it knows what its piece is for.", briefs: "Each agent also gets its parent's full brief plus the goals above: most context, most tokens." }[S.padding.lineage]
   renderEndpoints()
   $$("#policy button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.policy))
   const D = +$("#maxDepth").value
@@ -581,6 +589,9 @@ $("#checkOrch").onchange = (e) => { S.checkOrch = e.target.checked }
 $("#addOverride").onclick = () => { S.overrides.push({ depth: Math.min(1, +$("#maxDepth").value), orchestrator: "", leaf: "" }); custom() }
 $("#addProfile").onclick = () => { const ep = allEps().find((e) => e.ok && e.local); S.custom.push({ name: `custom-${S.custom.length + 1}`, runtime: ep ? "native" : "opencode", endpoint: ep?.name || "", model: "", reasoning: "", tools: "" }); saveCustom(); renderComposer() }
 $$("#policy button").forEach((b) => (b.onclick = () => { S.policy = b.dataset.v; renderComposer() }))
+$$("#lineage button").forEach((b) => (b.onclick = () => { S.padding.lineage = b.dataset.v; renderComposer() }))
+$("#padArch").onchange = (e) => { S.padding.architecture = e.target.checked; renderComposer() }
+$("#padSub").onchange = (e) => { S.padding.subtree = e.target.checked }
 $("#maxDepth").oninput = renderComposer
 $("#maxDelegations").oninput = renderPlan
 try { S.custom = JSON.parse(localStorage.getItem("th.custom") || "[]").map(migrateCustom) } catch {}
@@ -597,7 +608,7 @@ async function startRun() {
     const isPreset = S.preset !== "custom"
     const menu = { leaf: S.menu.leaf, orchestrator: S.menu.orchestrator }
     const body = {
-      task, policy: S.policy, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(), menu,
+      task, policy: S.policy, padding: S.padding, checker: S.checker, checkOrchestrators: S.checkOrch, profiles, endpoints: customEpsObj(), menu,
       preset: isPreset ? S.preset : S.meta.defaults.preset,
       ...(isPreset ? {} : { orchestrator: S.orch, leaf: S.leaf, byDepth }),
       limits: { maxDepth: +$("#maxDepth").value, maxDelegations: +$("#maxDelegations").value, maxNodes: +$("#maxNodes").value, maxAttempts: +$("#maxAttempts").value, nodeTimeoutSec: +$("#timeout").value, runTimeoutSec: +$("#runTimeout").value },
@@ -746,7 +757,7 @@ function renderDrawer() {
   const retries = S.run.nodes.filter((x) => x.retryOf === n.id)
   const ch = n.check
   body.innerHTML = `
-    <div class="parent-link">${n.parent ? `Delegated by <a data-go="${esc(n.parent)}">${esc(n.parent)}</a> as a ${esc(n.role)}${n.kindRequested && n.kindRequested !== n.role ? ` (asked for ${esc(n.kindRequested)})` : ""}. It saw only the brief below.` : "Root: it received your prompt as its brief."}
+    <div class="parent-link">${n.parent ? `Delegated by <a data-go="${esc(n.parent)}">${esc(n.parent)}</a> as a ${esc(n.role)}${n.kindRequested && n.kindRequested !== n.role ? ` (asked for ${esc(n.kindRequested)})` : ""}. ${n.prompt && /# Where you are|# What the work above/.test(n.prompt) ? "It saw the brief below plus the context padding (see Full prompt)." : "It saw only the brief below."}` : "Root: it received your prompt as its brief."}
       ${n.retryOf ? ` Attempt ${n.attempt}, retrying <a data-go="${esc(n.retryOf)}">${esc(n.retryOf)}</a>.` : ""}${retries.length ? ` Retried as ${retries.map((x) => `<a data-go="${esc(x.id)}">${esc(x.id)}</a>`).join(", ")}.` : ""}</div>
     <div class="meta-grid">
       <div>Profile<b title="${esc(n.profile)}">${esc(n.profile)}${n.profileChosen ? ` <span style="color:var(--check);font-weight:400">(picked by parent)</span>` : ""}</b></div>
@@ -765,6 +776,7 @@ function renderDrawer() {
       ${ch ? `<span>Checker</span><span>${esc(ch.by)}${ch.model ? ` (${esc(ch.model)})` : ""}: <b class="vtxt ${ch.verdict}">${esc(VLABEL[ch.verdict] || ch.verdict)}</b>${ch.confidence != null ? `, confidence ${ch.confidence.toFixed(2)}` : ""}${ch.reason ? ` — ${esc(ch.reason)}` : ""}${ch.error ? `<br><span style="color:var(--faint)">${esc(ch.error)}</span>` : ""}${ch.fellBackFrom ? `<br><span style="color:var(--faint)">fell back from ${esc(ch.fellBackFrom.by)}: ${esc(ch.fellBackFrom.error)}</span>` : ""}${ch.cost ? ` · ${fmt$(ch.cost)}` : ""}</span>` : `<span>Checker</span><span style="color:var(--faint)">${n.selfStatus === "blocked" || n.selfStatus === "too_big" ? "skipped (agent pushed back)" : "not checked"}</span>`}
     </div></div>` : ""}
     <div class="sec"><h5>Brief it was given</h5><div class="box md">${md(n.brief)}</div></div>
+    ${n.prompt ? `<div class="sec"><details><summary style="cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)">Full prompt it received (padding + brief + rules)</summary><div class="box" style="margin-top:6px"><pre style="white-space:pre-wrap;font:11.5px var(--mono);margin:0">${esc(n.prompt)}</pre></div></details></div>` : ""}
     ${kids.length ? `<div class="sec"><h5>Subagents (${kids.length})</h5><div class="box">${kids.map((k) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span class="dot ${liveState(k)}" style="margin:0"></span><a data-go="${esc(k.id)}">${esc(k.id)}</a><span style="font-size:11px;color:var(--faint)">${k.role === "orchestrator" ? "◆" : "●"}${k.attempt > 1 ? " ↻" + k.attempt : ""}</span><span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k.label || k.briefFields?.goal || k.brief.slice(0, 90))}</span></div>`).join("")}</div></div>` : ""}
     <div class="sec"><h5>Output ${n.status === "running" ? `<span class="spinner"></span>` : ""}</h5><div class="box md">${n.output ? md(n.output) : n.live ? `<div class="live-box">${esc(n.live)}</div>` : `<span style="color:var(--faint)">${n.status === "running" ? "Still working…" : "No output."}</span>`}</div></div>
     ${n.sandbox ? `<div class="sec"><h5>Sandbox</h5><div class="box" style="font:11.5px var(--mono);color:var(--muted);word-break:break-all">${esc(n.sandbox)}</div></div>` : ""}
@@ -815,7 +827,7 @@ $("#rerunBtn").onclick = () => {
   const c = S.run.config
   $("#prompt").value = S.run.task
   if (c.version >= 2) {
-    applyLimits(c.limits); S.policy = c.policy; S.checker = c.checker; S.checkOrch = c.checkOrchestrators
+    applyLimits(c.limits); S.policy = c.policy; if (c.padding) S.padding = { ...c.padding }; S.checker = c.checker; S.checkOrch = c.checkOrchestrators
     S.orch = c.orchestrator; S.leaf = c.leaf
     S.overrides = Object.entries(c.byDepth || {}).map(([d, v]) => ({ depth: +d, orchestrator: v.orchestrator || "", leaf: v.leaf || "" }))
     S.menu = { leaf: [...(c.menu?.leaf || [])], orchestrator: [...(c.menu?.orchestrator || [])] }
