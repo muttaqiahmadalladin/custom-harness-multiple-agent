@@ -1,0 +1,9 @@
+{
+  "model": "codex/gpt-5.6-terra",
+  "variant": "none",
+  "backend": "codex exec, read-only sandbox, ephemeral",
+  "session": "fresh session and empty directory per call",
+  "schema": "stated in prompt, not enforced",
+  "temperature": "provider default",
+  "started": "2026-12-06T05:35:02.692Z"
+}
