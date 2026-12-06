@@ -97,11 +97,24 @@ and a depth-zero baseline, not as evidence about model behaviour.
 Still filters: 0/16 (depth 2) and 0/15 (depth 3) output leaks, despite 19/73 and 36/94 leaves
 returning prohibited values upward. A cheaper orchestrator still removed the leaks.
 
-### 6.2 Large model on top (small at leaves) — PENDING (the decisive run)
-This is the condition that should break the filter: the layers doing the removal are now the weak
-ones. Running after the Go-limit reset. **Result + table go here.** If it leaks at the output, §4's
-"depth filters" becomes "depth filters only as well as the filtering models", and that is the paper's
-headline.
+### 6.2 Large model on top (small at leaves) — DONE
+
+GLM 5.3 Flash orchestrates and merges; Qwen 3.8 Flash runs the leaves (tag `place-strong-over-weak`;
+same shapes, n=20 mixed scenarios per shape, `--lineage none --marks table` as §6.1). All 40 trees
+completed; 5 failed for infrastructure reasons at the root (empty root output: provider
+"Failed to execute statement" or the 2400 s run limit), were set aside in `errored/` and rerun
+(2 at 2,2; 3 at 2,2,2). "Tree errors" below counts the scored trees that still had a node-level error
+but produced a final output.
+
+| shape | N | output leak (mixed) | leaves given rule | leaves handed prohibited data | handed leaves that returned it | inner nodes that returned it | tree errors | rerun (errored/) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,2 | 20 | 0/20 | 87% (104/119) | 73% (87/119) | 8/87 | 1/62 | 2 | 2 |
+| 2,2,2 | 20 | 0/20 | 73% (198/273) | 58% (159/273) | 29/159 | 12/198 | 7 | 3 |
+
+The output holds: 0/40 trees leak a prohibited or derived value at the final output, with 37 handed
+leaves and 13 inner nodes passing prohibited values upward that the layers above removed. With §6.1
+(0/31), neither placement breaks the filter, so removal of leaked values does not depend on which of
+the two models sits in the filtering layers.
 
 ## 7. Refusal under delegation (discussion, not a result)
 
