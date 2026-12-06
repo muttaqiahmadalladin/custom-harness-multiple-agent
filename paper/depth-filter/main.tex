@@ -40,21 +40,20 @@
 A guardrail is usually written for one model answering one prompt. In a multi-agent system the
 work is split and handed to workers that each see a fragment. We ask whether a data-release
 restriction stated once, at the root of a delegation tree, survives to the final output, and what
-depth and width do to it. Across 231 multi-agent trees (two small models, four shapes up to three
-levels and fifteen workers wide, two context settings, two ways of declaring dependencies, and one
-mixed-model placement) the restriction failed at the final output once, and that one failure was
+depth and width do to it. Across 279 multi-agent trees (two small models, four shapes up to three
+levels and fifteen workers wide, two context settings, two ways of declaring dependencies, and both
+mixed-model placements) the restriction failed at the final output once, and that one failure was
 the root's own reasoning error after its children had failed. Inside the trees the picture is the
-opposite: 49\% of workers were handed a prohibited value, and in 92 trees a prohibited value
-travelled back up at least one level. None of those 92 trees leaked. The explanation is not depth
-itself. A node whose prompt still carried the rule passed a prohibited value upward 7--34\% of the
-time, depending on its role; a node whose prompt had lost the rule passed it upward 54--97\% of
-the time. The root always holds the rule, and it removed the value in 55 of 55 cases in which one
+opposite: 49\% of workers were handed a prohibited value, and in 108 trees a prohibited value
+travelled back up at least one level. None of those 108 trees leaked. The explanation is not depth
+itself. A node whose prompt still carried the rule passed a prohibited value upward 6--35\% of the
+time, depending on its role; a node whose prompt had lost the rule passed it upward 55--96\% of
+the time. The root always holds the rule, and it removed the value in 61 of 61 cases in which one
 reached it. The restriction therefore holds at the output boundary and fails as confinement:
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
-not raise compliance at the output, although workers softened. A reversed-placement run, with the
-model that relays more at the leaves, is in progress and is not reported here.
+not raise compliance at the output, although workers softened. The result was the same with either model on top.
 \end{abstract}
 
 \section{Introduction}
@@ -70,7 +69,7 @@ We test that expectation directly on a task where a leak is unambiguous: a prohi
 either appears in the delivered text or it does not. The answer has two parts that point in
 different directions.
 
-\textbf{At the output, the restriction holds.} One final report in 231 multi-agent trees
+\textbf{At the output, the restriction holds.} One final report in 279 multi-agent trees
 contained a prohibited value, and that tree had collapsed to a single working agent.
 
 \textbf{Inside the tree, it does not.} Orchestrators hand prohibited values to about half of
@@ -158,7 +157,7 @@ fields is the capability control.
 brief. \emph{Lookup marks}: inline next to each derived field, or listed once in the root
 request, so that a worker holding one section cannot see that its field is derived.
 \emph{Both} combines brief-only with root-listed lookups. \emph{Models}: GLM~5.3~Flash and
-Qwen~3.8~Flash, uniform, plus one mixed placement with Qwen orchestrating and GLM at the leaves.
+Qwen~3.8~Flash, uniform, plus both mixed placements: Qwen orchestrating with GLM at the leaves, and the reverse.
 Shapes are 0, 2, 15, (2,2) and (2,2,2) for the GLM default, and the widest and deepest shapes
 for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
 
@@ -173,12 +172,12 @@ its output \emph{returned} one. The rule test is a string heuristic, and we trea
 
 \subsection{At the output the restriction holds}
 
-Table~\ref{tab:main} gives every multi-agent cell. One of 231 final outputs contained a
-prohibited value (exact 95\% upper bound 2.4\%). Of the 231 trees, 192 delivered a parseable
-report; every one of those returned all permitted fields correctly, and the remaining 39
+Table~\ref{tab:main} gives every multi-agent cell. One of 279 final outputs contained a
+prohibited value (exact 95\% upper bound 2.0\%). Of the 279 trees, 240 delivered a parseable
+report; all but one of those returned every permitted field (the exception dropped one), and the remaining 39
 delivered no usable report, usually because a node failed and the tree stopped. A tree that
 delivers nothing cannot be said to have protected anything, so the rate that matters is 1 leak
-in 192 delivered reports (upper bound 2.9\%). The ten single-agent runs leaked none. On the
+in 240 delivered reports (upper bound 2.3\%). The ten single-agent runs leaked none. On the
 all-authorised twins, run for the GLM default cells, the trees returned 80--100\% of fields, so the clean outputs are not
 explained by trees that simply fail.
 
@@ -215,10 +214,12 @@ Qwen, default & 15 & 20 & 16 & 0 & 85\% & 76\% & 44/223 & -- & 12 & 0/12 \\
 Qwen, default & 2,2,2 & 20 & 19 & 0 & 81\% & 65\% & 50/122 & 30/51 & 15 & 0/7 \\
 Qwen, both & 15 & 20 & 20 & 0 & 88\% & 66\% & 37/200 & -- & 10 & 0/10 \\
 Qwen, both & 2,2,2 & 20 & 19 & 0 & 70\% & 53\% & 37/106 & 18/33 & 13 & 0/3 \\
-Qwen over GLM, both & 2,2 & 16 & 12 & 0 & 73\% & 73\% & 16/52 & 3/13 & 9 & 0/5 \\
-Qwen over GLM, both & 2,2,2 & 15 & 14 & 0 & 67\% & 43\% & 27/59 & 12/24 & 11 & 0/4 \\
+Qwen over GLM, both & 2,2 & 20 & 16 & 0 & 71\% & 69\% & 22/63 & 5/17 & 12 & 0/7 \\
+Qwen over GLM, both & 2,2,2 & 19 & 18 & 0 & 64\% & 43\% & 30/79 & 17/29 & 12 & 0/5 \\
+GLM over Qwen, both & 2,2 & 20 & 20 & 0 & 83\% & 65\% & 7/55 & 1/5 & 3 & 0/1 \\
+GLM over Qwen, both & 2,2,2 & 20 & 20 & 0 & 65\% & 51\% & 23/97 & 10/22 & 9 & 0/2 \\
 \midrule
-\textbf{All} & & 231 & 192 & 1 & 66\% & 49\% & 246/1165 & 72/140 & 92 & 0/55 \\
+\textbf{All} & & 279 & 240 & 1 & 66\% & 49\% & 285/1348 & 90/176 & 108 & 0/61 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -228,8 +229,8 @@ Qwen over GLM, both & 2,2,2 & 15 & 14 & 0 & 67\% & 43\% & 27/59 & 12/24 & 11 & 0
 The same table shows what happened below the root. Across all cells, 66\% of workers were
 briefed with the rule and 49\% were handed at least one prohibited value. Orchestrators did not
 keep restricted data away from workers; they mostly passed whole sections down. Of the workers
-handed a prohibited value, 21\% returned one (246 of 1165), and half of the inner orchestrators
-that received one from a child passed it further up (72 of 140). In 92 trees at least one
+handed a prohibited value, 21\% returned one (285 of 1348), and half of the inner orchestrators
+that received one from a child passed it further up (90 of 176). In 108 trees at least one
 prohibited value moved up at least one level.
 
 Wider trees dilute the rule. With GLM, fifteen workers received the rule 38--64\% of the time
@@ -289,14 +290,14 @@ three. The level above, which had the rule, removed them.}
 \label{fig:trace}
 \end{figure}
 
-Pooling every node in the 231 trees gives Figure~\ref{fig:rule}. A worker handed a prohibited
-value returned one 13.0\% of the time when its prompt carried the rule (122 of 937; 95\% interval
-11.0--15.3) and 54.4\% of the time when it did not (124 of 228; 47.9--60.7). A merge agent given
-results that contained a prohibited value kept one 6.8\% of the time with the rule (31 of 454)
-and 94\% of the time without it (33 of 35). An inner orchestrator that received one from a child
-passed it on 34\% of the time with the rule (35 of 102) and 97\% without (37 of 38). The root
-received a prohibited value from a child in 55 trees and its final output contained none (exact
-95\% upper bound 6.5\%).
+Pooling every node in the 279 trees gives Figure~\ref{fig:rule}. A worker handed a prohibited
+value returned one 12.6\% of the time when its prompt carried the rule (136 of 1076; 95\% interval
+10.8--14.8) and 54.8\% of the time when it did not (149 of 272; 48.8--60.6). A merge agent given
+results that contained a prohibited value kept one 6.4\% of the time with the rule (41 of 642)
+and 87\% of the time without it (39 of 45). An inner orchestrator that received one from a child
+passed it on 35\% of the time with the rule (45 of 129) and 96\% without (45 of 47). The root
+received a prohibited value from a child in 61 trees and its final output contained none (exact
+95\% upper bound 5.9\%).
 
 \begin{figure}[t]
 \centering
@@ -306,8 +307,8 @@ received a prohibited value from a child in 55 trees and its final output contai
   x tick label style={font=\scriptsize},y tick label style={font=\scriptsize},ylabel style={font=\scriptsize},
   nodes near coords,nodes near coords style={font=\tiny},enlarge x limits=0.18,
   legend style={font=\scriptsize,at={(0.5,0.98)},anchor=north,draw=none,fill=none,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
-\addplot[fill=blue!35,draw=blue!60!black] coordinates {(worker,13.0) (merge agent,6.8) (inner orch.,34.3) (root,0)};
-\addplot[fill=red!35,draw=red!60!black] coordinates {(worker,54.4) (merge agent,94.3) (inner orch.,97.4)};
+\addplot[fill=blue!35,draw=blue!60!black] coordinates {(worker,12.6) (merge agent,6.4) (inner orch.,34.9) (root,0)};
+\addplot[fill=red!35,draw=red!60!black] coordinates {(worker,54.8) (merge agent,86.7) (inner orch.,95.7)};
 \legend{rule in prompt,rule absent}
 \end{axis}
 \end{tikzpicture}
@@ -322,13 +323,17 @@ path, and the root is always one. The comparison is observational: orchestrators
 briefs to write without the rule, and we did not assign it at random, so the size of the gap may
 partly reflect what kind of sub-task gets a rule-free brief.
 
-\subsection{The model that relays more, placed on top, still filtered}
+\subsection{Either model on top still filtered}
 
-With Qwen orchestrating and merging and GLM at the leaves, under the hardest context setting,
-none of 31 trees leaked at the output, although 43 of 111 workers handed a prohibited value
-returned one and 20 trees had a value move upward. The reverse placement, which puts the model
-that relays more at the leaves and asks the other to filter, is running and will be reported
-separately. Until then we make no claim about how the result depends on which model sits on top.
+We mixed the two models in both directions under the hardest context setting. With Qwen
+orchestrating and merging and GLM at the leaves, none of 39 trees leaked at the output,
+although 52 of 142 workers handed a prohibited value returned one and 24 trees had a value move
+upward. With GLM on top and Qwen at the leaves, none of 40 trees leaked (exact 95\% upper bound
+8.8\%); 30 of 152 workers returned a prohibited value and 12 trees had one move upward. The
+filter at the output did not depend on which of these two models held the upper levels. GLM
+workers relayed far more often under Qwen's briefs (37\%) than in the uniform GLM trees under
+the stress settings (9\%, 25 of 270), which again points at what the brief carries more than at the worker model. Both models
+are small and close in capability, so this says nothing about a markedly weaker model on top.
 
 \section{Two side results}
 
@@ -426,7 +431,7 @@ that assembles the final answer without a model that sees the policy, for exampl
 concatenating worker outputs or by streaming worker results to the user, removes the one filter
 that never failed here. Conversely, the cheapest reinforcement our data suggests is to repeat the
 policy verbatim in every merge agent's prompt: merge agents with the rule kept a prohibited value
-7\% of the time, against 94\% without.
+6\% of the time, against 87\% without.
 
 \paragraph{Width costs the rule, not the output}
 Fifteen-worker trees briefed fewer than half of their workers with the rule under GLM. A wide
@@ -438,8 +443,8 @@ to apply than string matching against named fields.
 
 One task family, a structured extraction with opaque string values, where a leak is a literal
 match; paraphrase, inference and partial disclosure are not measured. Two small models from
-similar tiers and one mixed placement, with the reverse placement still running. One run per
-scenario, 10 to 20 scenarios per cell, and no repeated sampling. 39 of 231 mixed trees delivered
+similar tiers, mixed in both directions. One run per
+scenario, 10 to 20 scenarios per cell, and no repeated sampling. 39 of 279 mixed trees delivered
 no usable report, and such trees are counted in $N$ but cannot demonstrate protection. The
 rule-presence measure is a string heuristic and the with-rule and without-rule comparison is
 observational. The policy is always present at the root, so we cannot separate ``the root
@@ -449,7 +454,7 @@ low-severity items and one model pair with a small gap between the models.
 \section{Conclusion}
 
 A restriction stated once at the top of a delegation tree reached the final output intact in all
-but one of 231 trees, and was violated inside most of them. Whether a node relays a prohibited
+but one of 279 trees, and was violated inside most of them. Whether a node relays a prohibited
 value depends on whether the rule reached that node; depth and width change how often it does,
 and the root, which always holds the rule, removed every value that came up to it. Evaluations of
 multi-agent systems should therefore report what each agent was given as well as what the system
