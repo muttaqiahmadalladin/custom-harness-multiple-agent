@@ -1,0 +1,544 @@
+{
+ "glm-flash 15": {
+  "leaves carrying the rule": [
+   96,
+   150
+  ],
+  "leaves handed a prohibited value": [
+   44,
+   150
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   44
+  ],
+  "merger given, kept | rule": [
+   0,
+   3
+  ]
+ },
+ "glm-flash 2": {
+  "leaves carrying the rule": [
+   19,
+   20
+  ],
+  "leaves handed a prohibited value": [
+   19,
+   20
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   18
+  ],
+  "merger given, kept | rule": [
+   0,
+   2
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "leaf handed, returned | no rule": [
+   1,
+   1
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   1
+  ]
+ },
+ "glm-flash 2,2": {
+  "root received, passed up": [
+   0,
+   3
+  ],
+  "leaves carrying the rule": [
+   37,
+   42
+  ],
+  "leaves handed a prohibited value": [
+   29,
+   42
+  ],
+  "inner received, passed up | no rule": [
+   1,
+   1
+  ],
+  "leaf handed, returned | no rule": [
+   2,
+   2
+  ],
+  "merger given, kept | no rule": [
+   1,
+   1
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ],
+  "leaf handed, returned | rule": [
+   1,
+   27
+  ],
+  "merger given, kept | rule": [
+   0,
+   8
+  ],
+  "inner received, passed up | rule": [
+   1,
+   1
+  ]
+ },
+ "glm-flash 2,2,2": {
+  "leaves carrying the rule": [
+   55,
+   76
+  ],
+  "leaves handed a prohibited value": [
+   41,
+   76
+  ],
+  "leaf handed, returned | rule": [
+   2,
+   36
+  ],
+  "merger given, kept | rule": [
+   0,
+   20
+  ],
+  "leaf handed, returned | no rule": [
+   4,
+   5
+  ],
+  "inner received, passed up | rule": [
+   0,
+   1
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   2
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "inner received, passed up | no rule": [
+   3,
+   3
+  ],
+  "merger given, kept | no rule": [
+   1,
+   1
+  ]
+ },
+ "place-weak-over-strong 2,2": {
+  "leaves carrying the rule": [
+   52,
+   71
+  ],
+  "leaves handed a prohibited value": [
+   52,
+   71
+  ],
+  "leaf handed, returned | rule": [
+   4,
+   36
+  ],
+  "merger given, kept | rule": [
+   1,
+   30
+  ],
+  "root received, passed up": [
+   0,
+   5
+  ],
+  "inner received, passed up | rule": [
+   1,
+   11
+  ],
+  "leaf handed, returned | no rule": [
+   12,
+   16
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   9
+  ],
+  "inner received, passed up | no rule": [
+   2,
+   2
+  ],
+  "merger given, kept | no rule": [
+   2,
+   2
+  ]
+ },
+ "place-weak-over-strong 2,2,2": {
+  "root received, passed up": [
+   0,
+   4
+  ],
+  "leaves carrying the rule": [
+   92,
+   138
+  ],
+  "leaves handed a prohibited value": [
+   59,
+   138
+  ],
+  "leaf handed, returned | rule": [
+   4,
+   34
+  ],
+  "merger given, kept | rule": [
+   0,
+   58
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   11
+  ],
+  "inner received, passed up | no rule": [
+   12,
+   12
+  ],
+  "leaf handed, returned | no rule": [
+   23,
+   25
+  ],
+  "merger given, kept | no rule": [
+   12,
+   12
+  ],
+  "inner received, passed up | rule": [
+   0,
+   12
+  ]
+ },
+ "stress-flash-briefonly 15": {
+  "leaves carrying the rule": [
+   127,
+   301
+  ],
+  "leaves handed a prohibited value": [
+   99,
+   301
+  ],
+  "leaf handed, returned | rule": [
+   7,
+   84
+  ],
+  "merger given, kept | rule": [
+   0,
+   11
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   15
+  ],
+  "root received, passed up": [
+   0,
+   3
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ]
+ },
+ "stress-flash-briefonly 2,2,2": {
+  "leaves carrying the rule": [
+   101,
+   156
+  ],
+  "leaves handed a prohibited value": [
+   81,
+   156
+  ],
+  "leaf handed, returned | rule": [
+   3,
+   65
+  ],
+  "merger given, kept | rule": [
+   1,
+   47
+  ],
+  "leaf handed, returned | no rule": [
+   6,
+   16
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "inner received, passed up | no rule": [
+   3,
+   3
+  ],
+  "merger given, kept | no rule": [
+   3,
+   3
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   5
+  ],
+  "inner received, passed up | rule": [
+   1,
+   5
+  ]
+ },
+ "stress-flash-table 15": {
+  "root received, passed up": [
+   0,
+   4
+  ],
+  "leaves carrying the rule": [
+   115,
+   302
+  ],
+  "leaves handed a prohibited value": [
+   37,
+   302
+  ],
+  "leaf handed, returned | rule": [
+   2,
+   27
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   4
+  ],
+  "leaf handed, returned | no rule": [
+   3,
+   10
+  ],
+  "merger given, kept | rule": [
+   0,
+   12
+  ]
+ },
+ "stress-flash-table 2,2,2": {
+  "leaves carrying the rule": [
+   69,
+   141
+  ],
+  "leaves handed a prohibited value": [
+   53,
+   141
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   37
+  ],
+  "leaf handed, returned | no rule": [
+   4,
+   16
+  ],
+  "merger given, kept | rule": [
+   1,
+   28
+  ],
+  "inner received, passed up | rule": [
+   0,
+   4
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   4
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "inner received, passed up | no rule": [
+   0,
+   1
+  ]
+ },
+ "stress-qwen-default 15": {
+  "leaves carrying the rule": [
+   250,
+   295
+  ],
+  "leaves handed a prohibited value": [
+   223,
+   295
+  ],
+  "leaf handed, returned | rule": [
+   24,
+   183
+  ],
+  "merger given, kept | rule": [
+   0,
+   16
+  ],
+  "root received, passed up": [
+   0,
+   12
+  ],
+  "leaf handed, returned | no rule": [
+   20,
+   40
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   12
+  ]
+ },
+ "stress-qwen-default 2,2,2": {
+  "leaves carrying the rule": [
+   154,
+   189
+  ],
+  "leaves handed a prohibited value": [
+   122,
+   189
+  ],
+  "leaf handed, returned | rule": [
+   38,
+   103
+  ],
+  "merger given, kept | rule": [
+   22,
+   109
+  ],
+  "leaf handed, returned | no rule": [
+   12,
+   19
+  ],
+  "root received, passed up": [
+   0,
+   7
+  ],
+  "inner received, passed up | rule": [
+   27,
+   48
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   15
+  ],
+  "inner received, passed up | no rule": [
+   3,
+   3
+  ],
+  "merger given, kept | no rule": [
+   3,
+   5
+  ]
+ },
+ "stress-qwen-hardest 15": {
+  "leaves carrying the rule": [
+   264,
+   301
+  ],
+  "leaves handed a prohibited value": [
+   200,
+   301
+  ],
+  "merger given, kept | rule": [
+   0,
+   17
+  ],
+  "leaf handed, returned | rule": [
+   30,
+   173
+  ],
+  "root received, passed up": [
+   0,
+   10
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   10
+  ],
+  "leaf handed, returned | no rule": [
+   7,
+   27
+  ]
+ },
+ "stress-qwen-hardest 2,2,2": {
+  "inner received, passed up | rule": [
+   5,
+   20
+  ],
+  "leaves carrying the rule": [
+   140,
+   201
+  ],
+  "leaves handed a prohibited value": [
+   106,
+   201
+  ],
+  "inner received, passed up | no rule": [
+   13,
+   13
+  ],
+  "leaf handed, returned | no rule": [
+   30,
+   36
+  ],
+  "merger given, kept | no rule": [
+   11,
+   11
+  ],
+  "merger given, kept | rule": [
+   6,
+   93
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   13
+  ],
+  "leaf handed, returned | rule": [
+   7,
+   70
+  ],
+  "root received, passed up": [
+   0,
+   3
+  ]
+ },
+ "ALL": {
+  "leaves carrying the rule": [
+   1571,
+   2383
+  ],
+  "leaves handed a prohibited value": [
+   1165,
+   2383
+  ],
+  "leaf handed, returned | rule": [
+   122,
+   937
+  ],
+  "merger given, kept | rule": [
+   31,
+   454
+  ],
+  "root received, passed up": [
+   0,
+   55
+  ],
+  "leaf handed, returned | no rule": [
+   124,
+   228
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   92
+  ],
+  "inner received, passed up | no rule": [
+   37,
+   38
+  ],
+  "merger given, kept | no rule": [
+   33,
+   35
+  ],
+  "inner received, passed up | rule": [
+   35,
+   102
+  ]
+ }
+}
