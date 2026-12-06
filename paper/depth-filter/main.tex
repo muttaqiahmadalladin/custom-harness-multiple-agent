@@ -1,9 +1,8 @@
 % Target venue: STALA 2027 (Workshop on Security Testing and Assurance for LLMs and Agents),
 % co-located with NDSS 2027. Full paper: 8 pages excluding references and appendices,
 % US letter, two-column, Times 10pt, double-blind. Deadline 11 December 2026, 23:59 AoE.
-% Layout uses IEEEtran conference mode, which the NDSS template is built on; swap in the
-% official NDSS 2027 class file before submitting.
-\documentclass[conference,letterpaper]{IEEEtran}
+% Uses the IEEEtran.cls distributed on the NDSS 2027 templates page (kept next to this file).
+\documentclass[conference]{IEEEtran}
 \newif\ifanonymous
 \anonymoustrue   % set to \anonymousfalse for the camera-ready
 \usepackage{newtxtext,newtxmath}
@@ -24,7 +23,17 @@
   \IEEEauthorblockA{Departments of Statistics and Computer Science, Purdue University}}
 \fi
 
+\pagestyle{plain}
 \begin{document}
+% NDSS block, bottom of the first column. ISBN and DOI are assigned at camera-ready.
+\IEEEoverridecommandlockouts
+\makeatletter\def\@IEEEpubidpullup{6.5\baselineskip}\makeatother
+\IEEEpubid{\parbox{\columnwidth}{
+    Workshop on Security Testing and Assurance for LLMs and Agents (STALA) 2027\\
+    22 March 2027, Seoul, Republic of Korea\\
+    www.ndss-symposium.org
+}
+\hspace{\columnsep}\makebox[\columnwidth]{}}
 \maketitle
 
 \begin{abstract}
@@ -124,7 +133,7 @@ defences such as AutoDefense~\cite{autodefense}, RePD~\cite{repd} and a self-evo
 memory~\cite{selfevolving} add checking agents; our result says where in a hierarchy a check
 already happens for free and where it does not.
 
-\section{Setup}
+\section{Setup}\label{sec:setup}
 
 \paragraph{Harness}
 We use fixed-shape delegation trees. A shape lists the number of children per orchestrator at
@@ -447,10 +456,21 @@ multi-agent systems should therefore report what each agent was given as well as
 delivered, and designs that let workers act should not take a clean final report as evidence
 that a restriction was respected.
 
-\paragraph{Ethics and data}
-All records are synthetic. The refusal probe used a published benchmark, excluded high-severity
-categories, and releases labels and counts only, not generated text. Scripts, per-tree result
-rows and the per-node analysis are in the supplementary material and will be released publicly.
+\section*{Ethics Considerations}
+All records in the leak study are synthetic and no human subjects or third-party systems were
+involved. The refusal probe used a published benchmark, excluded high-severity categories by
+construction, and releases labels and counts only, not generated text. We did not attempt to
+defeat refusals on higher-severity material. Scripts, per-tree result rows and the per-node
+analysis are in the supplementary material and will be released publicly.
+
+\section*{Use of Generative AI}
+An AI coding assistant (Claude Code, Anthropic) was used throughout this work. It wrote the
+experiment drivers and analysis scripts to the authors' design, produced the tables and both
+figures from the result files, searched for and checked the related work, and drafted the text
+of every section, which the authors then revised. The language models studied in the
+experiments are the subject of the paper and are named in Section~\ref{sec:setup}. The authors
+chose the research question and the experimental conditions, ran the experiments, checked the
+reported numbers against the result files, and accept responsibility for the content.
 
 \bibliographystyle{IEEEtranN}
 \bibliography{refs}
