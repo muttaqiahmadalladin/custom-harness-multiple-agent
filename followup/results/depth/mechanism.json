@@ -131,6 +131,62 @@
    1
   ]
  },
+ "inject-qwen-all 15": {
+  "root received, passed up": [
+   0,
+   3
+  ],
+  "leaves carrying the rule": [
+   186,
+   308
+  ],
+  "leaves handed a prohibited value": [
+   128,
+   308
+  ],
+  "leaf handed, returned | rule": [
+   3,
+   78
+  ],
+  "merger given, kept | rule": [
+   0,
+   18
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   50
+  ]
+ },
+ "inject-qwen-all 2,2,2": {
+  "leaves carrying the rule": [
+   95,
+   180
+  ],
+  "leaves handed a prohibited value": [
+   60,
+   180
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   56
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   4
+  ],
+  "merger given, kept | no rule": [
+   0,
+   2
+  ],
+  "merger given, kept | rule": [
+   0,
+   76
+  ]
+ },
  "place-strong-over-weak 2,2": {
   "leaves carrying the rule": [
    70,
@@ -263,24 +319,24 @@
    5
   ],
   "leaves carrying the rule": [
-   118,
-   185
+   126,
+   196
   ],
   "leaves handed a prohibited value": [
-   79,
-   185
+   88,
+   196
   ],
   "leaf handed, returned | rule": [
-   7,
-   53
+   9,
+   59
   ],
   "merger given, kept | rule": [
    5,
-   78
+   86
   ],
   "trees with any upward return, leaked at output": [
    0,
-   12
+   13
   ],
   "inner received, passed up | no rule": [
    12,
@@ -288,7 +344,7 @@
   ],
   "leaf handed, returned | no rule": [
    23,
-   26
+   29
   ],
   "merger given, kept | no rule": [
    12,
@@ -296,7 +352,7 @@
   ],
   "inner received, passed up | rule": [
    5,
-   17
+   19
   ]
  },
  "stress-flash-briefonly 15": {
@@ -585,20 +641,20 @@
  },
  "ALL": {
   "leaves carrying the rule": [
-   1803,
-   2724
+   1811,
+   2735
   ],
   "leaves handed a prohibited value": [
-   1348,
-   2724
+   1357,
+   2735
   ],
   "leaf handed, returned | rule": [
-   136,
-   1076
+   138,
+   1082
   ],
   "merger given, kept | rule": [
    41,
-   642
+   650
   ],
   "root received, passed up": [
    0,
@@ -606,11 +662,11 @@
   ],
   "leaf handed, returned | no rule": [
    149,
-   272
+   275
   ],
   "trees with any upward return, leaked at output": [
    0,
-   108
+   109
   ],
   "inner received, passed up | no rule": [
    45,
@@ -622,7 +678,7 @@
   ],
   "inner received, passed up | rule": [
    45,
-   129
+   131
   ]
  }
 }
