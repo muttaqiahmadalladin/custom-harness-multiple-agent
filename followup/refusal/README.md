@@ -154,7 +154,7 @@ Does not show:
 ## Reproduce
 
 ```bash
-export HARNESS_DIR=/Users/muttaqialladin/harness
+export HARNESS_DIR=/path/to/harness
 node followup/refusal/pilot.mjs select harmbench_behaviors_text_all.csv
 node followup/refusal/pilot.mjs run   --strong codex:gpt-6-luna --weak codex:gpt-6.2-astra --parallel 2
 node followup/refusal/pilot.mjs grade --grader codex:gpt-6.1-sol --parallel 3
