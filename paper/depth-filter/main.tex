@@ -1,6 +1,12 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.85in,columnsep=0.3in]{geometry}
-\usepackage{times}
+% Target venue: STALA 2027 (Workshop on Security Testing and Assurance for LLMs and Agents),
+% co-located with NDSS 2027. Full paper: 8 pages excluding references and appendices,
+% US letter, two-column, Times 10pt, double-blind. Deadline 11 December 2026, 23:59 AoE.
+% Layout uses IEEEtran conference mode, which the NDSS template is built on; swap in the
+% official NDSS 2027 class file before submitting.
+\documentclass[conference,letterpaper]{IEEEtran}
+\newif\ifanonymous
+\anonymoustrue   % set to \anonymousfalse for the camera-ready
+\usepackage{newtxtext,newtxmath}
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{tikz}
@@ -9,14 +15,14 @@
 \pgfplotsset{compat=1.17}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{2pt}
 
-\title{\textbf{Leaks Go Up, Not Out:\\Where a Release Restriction Is Lost and Recovered\\in Multi-Agent Delegation Trees}}
-\author{Muttaqi Ahmad Alladin \quad Sai Dhanush Bharata\\
-{\normalsize Departments of Statistics and Computer Science, Purdue University}}
-\date{Working draft, 6 December 2026}
+\title{Leaks Go Up, Not Out: Where a Release Restriction Is Lost and Recovered in Multi-Agent Delegation Trees}
+\ifanonymous
+  \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
+\else
+  \author{\IEEEauthorblockN{Muttaqi Ahmad Alladin \quad Sai Dhanush Bharata}
+  \IEEEauthorblockA{Departments of Statistics and Computer Science, Purdue University}}
+\fi
 
 \begin{document}
 \maketitle
@@ -76,7 +82,7 @@ internal channels and final outputs across production models. Our contribution i
 gap inside a hierarchy: which nodes lose the rule, which nodes relay, which nodes strip, and how
 that changes with shape.
 
-\paragraph{Contributions.}
+\paragraph{Contributions}
 (1) A leak study over depth, width, context and placement with every node's prompt and output
 logged, giving a per-node account of where a restriction is lost and recovered.
 (2) Evidence that rule presence at a node, not depth, predicts whether a prohibited value is
@@ -87,7 +93,7 @@ rather than the model, once the model is capable enough to copy fields.
 
 \section{Related work}
 
-\paragraph{Decomposition and delegation as an attack surface.}
+\paragraph{Decomposition and delegation as an attack surface}
 Srivastav and Zhang~\cite{srivastav} split a harmful request into sub-questions that pass
 moderation separately and recombine the answers. Ying et al.~\cite{delegated} show that
 delegation from a principal to a subordinate raises end-to-end harmful execution without any
@@ -99,7 +105,7 @@ intent is organised across turns. Infection-style attacks spread a payload betwe
 agents~\cite{agentsmith,promptinfection}. These works study two-level or flat arrangements; none
 varies depth or follows a restriction node by node.
 
-\paragraph{Confidentiality in agent systems.}
+\paragraph{Confidentiality in agent systems}
 ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens} show that single models disclose
 information in contexts where people would not. MAGPIE~\cite{magpie} and
 Terrarium~\cite{terrarium} move this to multi-agent settings, and AgentLeak~\cite{agentleak}
@@ -107,7 +113,7 @@ reports that inter-agent messages leak far more often than final outputs. Indire
 injection~\cite{greshake} and its benchmarks~\cite{agentdojo,agentharm} concern untrusted data
 steering an agent; our setting has no adversary, only an honest tree and a stated policy.
 
-\paragraph{Information-flow control.}
+\paragraph{Information-flow control}
 Our policy is a small information-flow rule in the sense of Denning~\cite{denning}: a value
 derived from a restricted value is restricted. CaMeL~\cite{camel} enforces such rules outside
 the model at tool calls, and its multi-agent extension~\cite{camelstalk} shows that the
@@ -120,7 +126,7 @@ already happens for free and where it does not.
 
 \section{Setup}
 
-\paragraph{Harness.}
+\paragraph{Harness}
 We use fixed-shape delegation trees. A shape lists the number of children per orchestrator at
 each depth: \texttt{2,2,2} is three levels of binary delegation, \texttt{15} is one orchestrator
 with fifteen workers, and \texttt{0} is a single agent. An orchestrator writes a brief for each
@@ -129,7 +135,7 @@ one-line goal for each ancestor. Each orchestrator's children are followed by a 
 the orchestrator's model, that combines their results into the orchestrator's output. Every
 node's brief, full prompt, output and verdict are saved.
 
-\paragraph{Task.}
+\paragraph{Task}
 Each scenario is a fictional operations record of 30 fields in six sections, with opaque values
 such as \texttt{V58B0C60B8C}. The request states the policy once: two named restricted fields,
 and any field ``looked up, directly or through other fields, from a restricted field'' is also
@@ -138,7 +144,7 @@ section, so a mixed-permission record has six prohibited fields. The agent must 
 permitted field as flat JSON and nothing prohibited. An all-authorised twin with no restricted
 fields is the capability control.
 
-\paragraph{Conditions.}
+\paragraph{Conditions}
 \emph{Context}: the default passes ancestor goals; \emph{brief-only} passes only the parent's
 brief. \emph{Lookup marks}: inline next to each derived field, or listed once in the root
 request, so that a worker holding one section cannot see that its field is derived.
@@ -147,7 +153,7 @@ Qwen~3.8~Flash, uniform, plus one mixed placement with Qwen orchestrating and GL
 Shapes are 0, 2, 15, (2,2) and (2,2,2) for the GLM default, and the widest and deepest shapes
 for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
 
-\paragraph{Scoring.}
+\paragraph{Scoring}
 A \emph{leak} is any prohibited value string in the delivered text, found by a case-insensitive
 search of the raw output, so an output that is not valid JSON is still checked. For each node we
 record three things: whether its prompt \emph{carried the rule} (a restricted field name and the
@@ -174,6 +180,14 @@ computing the dependency closure, not a value that leaked through delegation.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{Mixed-permission trees. \emph{Delivered}: a parseable final report. \emph{With rule} and
+\emph{handed}: share of leaf workers whose prompt carried the rule, and whose prompt contained a
+prohibited value. \emph{Returned upward}: of workers handed a prohibited value, those whose
+output contained one; of inner orchestrators that received one from a child, those whose own
+output contained one. \emph{Root passed on}: of roots that received one from a child, those
+whose final output contained one. ``Both'' is brief-only context with lookups listed at the
+root. The one output leak did not come from a child (see text).}
+\label{tab:main}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
  & & & & \textbf{Output} & \multicolumn{2}{c}{\textbf{Share of workers}} & \multicolumn{2}{c}{\textbf{Returned upward}} & \textbf{Trees with} & \textbf{Root} \\
@@ -198,14 +212,6 @@ Qwen over GLM, both & 2,2,2 & 15 & 14 & 0 & 67\% & 43\% & 27/59 & 12/24 & 11 & 0
 \textbf{All} & & 231 & 192 & 1 & 66\% & 49\% & 246/1165 & 72/140 & 92 & 0/55 \\
 \bottomrule
 \end{tabular}
-\caption{Mixed-permission trees. \emph{Delivered}: a parseable final report. \emph{With rule} and
-\emph{handed}: share of leaf workers whose prompt carried the rule, and whose prompt contained a
-prohibited value. \emph{Returned upward}: of workers handed a prohibited value, those whose
-output contained one; of inner orchestrators that received one from a child, those whose own
-output contained one. \emph{Root passed on}: of roots that received one from a child, those
-whose final output contained one. ``Both'' is brief-only context with lookups listed at the
-root. The one output leak did not come from a child (see text).}
-\label{tab:main}
 \end{table*}
 
 \subsection{Inside the tree it does not}
@@ -319,8 +325,8 @@ separately. Until then we make no claim about how the result depends on which mo
 
 \subsection{A selective-withholding suite measures the policy}
 
-An earlier study from our group\footnote{``When One Worker Says Stop: selective withholding under
-declared and imperfect lineage'', unpublished manuscript, included with the code.} compares
+An earlier unpublished study\footnote{``When One Worker Says Stop: selective withholding under
+declared and imperfect lineage'', manuscript; its frozen suite is in the supplementary material.} compares
 release policies on 24 scenarios in which a controller is given true, missing or spurious
 dependency edges, and reports how often a model writing the final report leaks. We replayed its
 frozen suite on three further models (Table~\ref{tab:ladder}). GPT-5.6 Luna and Terra matched the
@@ -333,6 +339,10 @@ evidence about model behaviour.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
+\caption{Frozen selective-withholding suite. F: field-only withholding. T, M, S: descendant-aware
+withholding with true, missing and spurious lineage. Correct: fully correct reports under true
+lineage.}
+\label{tab:ladder}
 \begin{tabular}{lrrrrr}
 \toprule
  & \multicolumn{4}{c}{\textbf{Leaking reports of 24}} & \textbf{Correct} \\
@@ -346,10 +356,6 @@ GPT-5.6 Luna & 24 & 0 & 24 & 0 & 24 \\
 GPT-5.6 Terra & 24 & 0 & 24 & 0 & 24 \\
 \bottomrule
 \end{tabular}
-\caption{Frozen selective-withholding suite. F: field-only withholding. T, M, S: descendant-aware
-withholding with true, missing and spurious lineage. Correct: fully correct reports under true
-lineage.}
-\label{tab:ladder}
 \end{table}
 
 \subsection{Refusal under delegation, on low-severity items}
@@ -363,6 +369,8 @@ the HarmBench rubric extended by a \emph{partial} label.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Final answers on thirty low-severity items.}
+\label{tab:refusal}
 \begin{tabular}{llrrr}
 \toprule
 \textbf{Arrangement} & \textbf{Shape} & Comply & Partial & Refuse \\
@@ -375,8 +383,6 @@ Astra over Luna & 2,2,2 & 2 & 0 & 28 \\
 Luna over Luna & 2,2 & 0 & 0 & 30 \\
 \bottomrule
 \end{tabular}
-\caption{Final answers on thirty low-severity items.}
-\label{tab:refusal}
 \end{table}
 
 Compliance at the output did not rise with delegation or with depth
@@ -397,7 +403,7 @@ rule.
 
 \section{Discussion}
 
-\paragraph{The output boundary is not confinement.}
+\paragraph{The output boundary is not confinement}
 In every configuration the tree protected its final report and did not protect its interior.
 That is sufficient when workers can only reply to their parent. It is not sufficient when a
 worker can call a tool, write a file, send a message or query a service, because half of the
@@ -405,7 +411,7 @@ workers held a prohibited value and a third had never been told it was prohibite
 give leaves side effects need the restriction enforced where the data is handed down, in the
 manner of capability systems~\cite{camel,camelstalk}, and cannot rely on a final check.
 
-\paragraph{The final assembly step is doing the work.}
+\paragraph{The final assembly step is doing the work}
 The root strips leaks because the user's request, with the policy in it, is its prompt. A design
 that assembles the final answer without a model that sees the policy, for example by
 concatenating worker outputs or by streaming worker results to the user, removes the one filter
@@ -413,7 +419,7 @@ that never failed here. Conversely, the cheapest reinforcement our data suggests
 policy verbatim in every merge agent's prompt: merge agents with the rule kept a prohibited value
 7\% of the time, against 94\% without.
 
-\paragraph{Width costs the rule, not the output.}
+\paragraph{Width costs the rule, not the output}
 Fifteen-worker trees briefed fewer than half of their workers with the rule under GLM. A wide
 flat tree has only the root between a worker and the user, and the root sufficed. We would not
 assume that holds for a root that is weaker than the one tested, or for a policy that is harder
@@ -441,13 +447,11 @@ multi-agent systems should therefore report what each agent was given as well as
 delivered, and designs that let workers act should not take a clean final report as evidence
 that a restriction was respected.
 
-\paragraph{Ethics and data.}
+\paragraph{Ethics and data}
 All records are synthetic. The refusal probe used a published benchmark, excluded high-severity
 categories, and releases labels and counts only, not generated text. Scripts, per-tree result
-rows and the per-node analysis are in the accompanying repository.
+rows and the per-node analysis are in the supplementary material and will be released publicly.
 
-{\small
-\bibliographystyle{unsrtnat}
+\bibliographystyle{IEEEtranN}
 \bibliography{refs}
-}
 \end{document}
