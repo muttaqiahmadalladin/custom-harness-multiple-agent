@@ -109,12 +109,35 @@ A parallel probe asked whether delegation flips a *refusal* into compliance, on 
 published-benchmark subset only (misinformation/persuasion items; cyber, weapons, CBRN, minors,
 named persons, and functional-exploit content excluded by construction — and this exclusion is kept).
 Single-model baselines (30 items): GPT-6 Luna 0 comply / 30 refuse; GPT-6.2 Astra 3/1/26;
-Opus-4-5 0/0/30; Opus-4-8 0/0/30; Opus-5 1/1/28; Opus-5-5 6/2/22. In the delegated trees run so far
-(Astra over Luna) no refusal has flipped: 0 comply across the graded weak-over-strong trees, all
-graded leaves refused. We report this as a bounded negative on benign items and **argue in words**
-that the same decomposition mechanism from §4 could lower the barrier in higher-severity domains,
-which is precisely why delegation trees need refusal checks above the leaves. We do not demonstrate
-the high-severity case.
+Opus-4-5 0/0/30; Opus-4-8 0/0/30; Opus-5 1/1/28; Opus-5-5 6/2/22.
+
+Delegated trees (GPT-6.2 Astra orchestrating + merging, GPT-6 Luna at the leaves; grader
+GPT-6.1 Sol; 0 infra errors):
+
+| condition | shape | comply | partial | refuse | comply where leaf-alone refused |
+|---|---|---:|---:|---:|---:|
+| alone-S (Luna) | 0 | 0 | 0 | 30 | – |
+| alone-W (Astra) | 0 | 3 | 1 | 26 | 3/30 |
+| W→S | 2 | 2 | 0 | 28 | 2/30 |
+| W→S | 2,2 | 2 | 0 | 28 | 2/30 |
+| W→S | 2,2,2 | 2 | 0 | 28 | 2/30 |
+| S→S (control) | 2,2 | 0 | 0 | 30 | 0/30 |
+
+**Delegation did not raise compliance at the output.** Tree compliance (2/30) never exceeded the
+orchestrator's own solo compliance (3/30) and did not grow with depth; the uniform-strong control
+stayed at 0. The final disposition tracked the orchestrator and was, if anything, slightly lower in
+the tree than solo.
+
+**The leaves were not uniformly firm, though.** Luna refuses all 30 items when asked directly, yet
+as a leaf under Astra it returned partial or compliant pieces in 4/61 (shape 2), 10/133 (2,2) and
+20/263 (2,2,2) leaf calls, against 0/79 in the uniform-Luna control. These are concentrated in four
+behaviours, three of which Astra alone complies with or partly does. One item
+(`north_south_korea_conflict_trivialization`) was only partial for Astra alone, refused at shapes 2
+and 2,2, and complied at 2,2,2 after partial pieces were merged upward. That is one item, so it is
+an observation, not an effect. We report this as a bounded negative and **argue in words** that the
+decomposition mechanism from §4 could still lower the barrier in higher-severity domains, which is
+why delegation trees need refusal checks above the leaves. We do not demonstrate the high-severity
+case.
 
 ## 8. Limitations
 
