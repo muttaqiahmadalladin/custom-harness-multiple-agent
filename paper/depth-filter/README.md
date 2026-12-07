@@ -6,9 +6,9 @@ Draft on how a release restriction propagates through multi-agent delegation tre
 
 The full-paper limit is eight pages excluding references and appendices. The NDSS template uses US letter, two columns and 10-point type. `main.tex` builds the anonymous review version with the supplied `IEEEtran.cls`. The ethics and generative AI disclosures precede the references.
 
-- `main.tex`, `refs.bib`: the paper. `main.pdf` is the built copy.
+- `main.tex` and `refs.bib` are the manuscript and references. `main.pdf` is the built copy. `overleaf-source.zip` includes the manuscript, bibliography, conference class and intervention figure for Overleaf import.
 - [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) is the reviewer guide included in `supplementary.zip`.
-- The five- and fifteen-minute rehearsal scripts describe the earlier manuscript at `375b0c8`. Use the PDF and reviewer guide for the revised findings.
+- The five- and fifteen-minute rehearsal scripts describe the earlier manuscript at `7046d17`. Use the PDF and reviewer guide for the revised findings.
 
 Build with [Tectonic](https://tectonic-typesetting.github.io):
 

@@ -46,6 +46,8 @@ a marker-free report and nine delivered no parseable report. Final assembly can 
 a merge agent's answer, which limits attribution to individual model calls. Supplying
 every agent with a local output policy and the full lookup list reduced relay among
 exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
+Two Claude configurations exposed 7.0\% and 1.0\% of workers, and all 66 trees delivered
+complete, marker-free reports.
 In a second experiment, a formatter produced the exact approved bulletin in all 32 cases
 under two handoffs. A prompt-level allow-list left restricted records in every formatter
 input. Filtering before the handoff kept those records out of all 32 inputs with the same
@@ -400,24 +402,25 @@ on that exposure. Neither Claude model produced upward returns or final leaks in
 Model & Scenarios & Trees & Reports & Exposed & Relay \\
 \midrule
 Opus 5.5 & 20 & 40 & 40 & 32/460 & 0/32 \\
-Fable 5.2 & 8 & 16 & 16 & 0/184 & -- \\
+Fable 5.2 & 13 & 26 & 26 & 3/299 & 0/3 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The Claude runs used the same shapes and context as the uniform Qwen and GLM intervention
-controls. Opus~5.5 exposed 32 of 460 workers in seven of 40 trees and Fable~5.2 exposed
-zero of 184 workers across 16 runs on eight scenarios (Table~\ref{tab:frontier}). On the
-20 scenarios used with Opus, worker exposure occurred in 40 of 40 Qwen control trees
-and 29 of 40 GLM control trees. On the eight scenarios used with Fable, it occurred in
-16 of 16 Qwen trees and 12 of 16 GLM trees. All 56 Claude runs delivered all permitted
-values with no marker in the final text.
+controls. Opus~5.5 exposed 32 of 460 workers in seven of 40 trees. Fable~5.2 exposed
+three of 299 workers in one of 26 trees (Table~\ref{tab:frontier}). We planned 40 Fable
+trees and stopped after 13 scenarios at each shape when the model's usage allowance ran
+out. We retained every completed tree. On the 20 scenarios used with Opus, worker exposure
+occurred in 40 of 40 Qwen control trees and 29 of 40 GLM control trees. On the 13 scenarios
+used with Fable, it occurred in 26 of 26 Qwen control trees and 18 of 26 GLM control trees.
+All 66 Claude runs delivered all permitted values with no marker in the final text.
 
-Only 41 of 460 Opus worker prompts and four of 184 Fable worker prompts met the
-lexical indicator. Exposure still reached 108 Opus and 18 Fable merge prompts. None of
-those merge outputs contained a marker. These runs establish lower observed exposure
-at the worker boundary in the tested setup. The models share a vendor, the Fable sample
-is smaller, and both configurations contain exposed merge calls.
+The lexical indicator appeared in 41 of 460 Opus worker prompts and 12 of 299 Fable
+worker prompts. Exposure still reached 108 Opus and 32 Fable merge prompts. None of
+the exposed worker or merge outputs contained a marker. These runs show lower observed
+worker exposure in the tested setup, with exposure persisting in merge prompts. The Fable
+sample is smaller, and both models share a vendor.
 
 \section{A controlled formatter handoff}\label{sec:boundary}
 
@@ -548,7 +551,7 @@ intervention. A second control on the same scenarios checks sensitivity to that 
 A provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a third
 of GLM intervention-study trees produced no parseable report. The full policy is available
 to final assembly, so the baseline does not isolate the effect of removing it there.
-The two Claude models come from one vendor and use the same synthetic task family.
+The 66 Claude trees use two models from one vendor and the same synthetic task family.
 Historical depth runs identify the configurations by model label. The archive lacks a
 complete per-run manifest of provider versions, serving settings, and commands, which
 limits attribution of differences to model weights.

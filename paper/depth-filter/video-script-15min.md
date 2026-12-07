@@ -1,7 +1,7 @@
 # Video script, 15 minutes: Leaks Go Up, Not Out
 
 About 2,650 words of narration: 15 to 16 minutes at a steady speaking pace. The section times are guides.
-This rehearsal script accompanies the historical manuscript at commit `375b0c8`. The [revised paper](main.pdf) updates the completion denominators, uncertainty intervals, and attribution of filtering during assembly.
+This rehearsal script accompanies the historical manuscript at commit `7046d17`. The [revised paper](main.pdf) updates the completion denominators, uncertainty intervals, and attribution of filtering during assembly.
 "SAY" is narration. "SHOW" is what is on screen.
 Keep the video unlisted and do not link it from the submission: the review is double-blind.
 
@@ -249,13 +249,13 @@ These two models are small and close in capability. This says nothing about a cl
 model on top.
 
 So we also ran frontier models in every role, under the hardest setting: 40 trees with Claude
-Opus 5.5 and 16 with Claude Fable 5.2. All 56 delivered a complete report and none leaked. And
+Opus 5.5 and 26 with Claude Fable 5.2. All 66 delivered a complete report and none leaked. And
 the inside looks different. These orchestrators rarely repeated the rule: 41 of 460 worker
-briefs for Opus, 4 of 184 for Fable. They did not need to, because they kept the prohibited
-values at the top. Opus handed one to 32 of 460 workers, Fable to none of 184. The 32 that got
+briefs for Opus, 12 of 299 for Fable. They did not need to, because they kept the prohibited
+values at the top. Opus handed one to 32 of 460 workers, Fable to 3 of 299. The 35 that got
 one returned none, and no value moved upward in any tree. The small models pass data down and
 rely on the root to clean up. These two decide at the root what each worker may see, which is
-the confinement the small-model trees lack. It is 56 trees, two models, one vendor, so it is an
+the confinement the small-model trees lack. It is 66 trees, two models, one vendor, so it is an
 observation and not a rate.
 
 ## 10. Two side results (11:10 – 12:30)
@@ -319,7 +319,7 @@ where data is handed down.
 **SAY:**
 What this does not show. It is one kind of task, where a leak is an exact string. Paraphrase,
 inference and partial disclosure are not measured. The main data are two small models of similar
-strength, and the frontier result is 56 trees from one vendor.
+strength, and the frontier result is 66 trees from one vendor.
 Each scenario ran once, with ten to twenty scenarios per cell. The same twenty scenarios are
 reused across all cells, so the pooled per-node intervals overstate how independent the data
 are. 39 of 280 trees delivered no
@@ -358,4 +358,4 @@ given.
 - Refusal probe: 30 items; trees comply on 2; workers 4/61, 10/133, 20/263 vs 0/79.
 - Second Qwen control: 70/308 (22.7%), 28 trees with upward movement, 39 of 40 delivered, 0 leaks.
 - GLM injection: control 21/159 (13.2%), mergers 2/53, 27 delivered; every agent 2/79 (2.5%), mergers 0/52, 26 delivered, 1 leak (root note); workers only 5/107 (4.7%), 26 delivered. By scenario: −10.7 points (1.7–22.1) every agent; −8.5 (−5.3 to 24.3) workers only. Delivery check: 0/725, 470/470 and 0/231, 706/706.
-- Frontier: Opus 5.5, 40 trees, 0 leaks, rule 41/460, handed 32/460 in 7 trees, returned 0/32, mergers 0/108. Fable 5.2, 16 trees, 0 leaks, rule 4/184, handed 0/184, mergers 0/18.
+- Frontier: Opus 5.5, 40 trees, 0 leaks, rule 41/460, handed 32/460 in 7 trees, returned 0/32, mergers 0/108. Fable 5.2, 26 trees, 0 leaks, rule 12/299, handed 3/299 in 1 tree, returned 0/3, mergers 0/32.

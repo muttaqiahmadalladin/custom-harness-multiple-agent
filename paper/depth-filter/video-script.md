@@ -1,7 +1,7 @@
 # Video script: Leaks Go Up, Not Out
 
 Target length: about five minutes at a normal speaking pace (roughly 700 words of narration).
-This rehearsal script accompanies the historical manuscript at commit `375b0c8`. The [revised paper](main.pdf) updates the completion denominators and attribution of filtering during assembly.
+This rehearsal script accompanies the historical manuscript at commit `7046d17`. The [revised paper](main.pdf) updates the completion denominators and attribution of filtering during assembly.
 "SAY" is narration. "SHOW" is what is on screen.
 
 ---
@@ -121,7 +121,7 @@ differently.
 
 **SAY:**
 We also swapped which model sits on top. The answer stayed clean both ways. And we ran two
-frontier models, Claude Opus 5.5 and Fable 5.2, in every role: 56 trees, no leaks, and they
+frontier models, Claude Opus 5.5 and Fable 5.2, in every role: 66 trees, no leaks, and they
 handled it differently, by almost never handing the restricted values to workers at all. But
 everything here is one kind of task, and the main data are two small models. So the claim is
 narrow, and it is this: in a delegation

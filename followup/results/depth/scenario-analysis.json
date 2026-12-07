@@ -394,22 +394,22 @@
       "workerPromptsCarryingRuleByStringHeuristic": 41
     },
     "frontier-fable52-both": {
-      "scenarios": 8,
-      "trees": 16,
-      "delivered": 16,
-      "allPermittedValuesPresent": 16,
-      "completeAndLeakFree": 16,
+      "scenarios": 13,
+      "trees": 26,
+      "delivered": 26,
+      "allPermittedValuesPresent": 26,
+      "completeAndLeakFree": 26,
       "scoredValueLeaks": 0,
       "scoredValueLeaksInDeliveredReports": 0,
-      "exposedWorkers": 0,
+      "exposedWorkers": 3,
       "returningWorkersGivenExposure": 0,
-      "treesWithWorkerExposure": 0,
+      "treesWithWorkerExposure": 1,
       "treesWithWorkerReturnGivenExposure": 0,
       "treesWithUpwardReturn": 0,
       "deliveredWithUpwardReturn": 0,
       "scoredValueLeaksWithUpwardReturn": 0,
-      "workers": 184,
-      "workerPromptsCarryingRuleByStringHeuristic": 4
+      "workers": 299,
+      "workerPromptsCarryingRuleByStringHeuristic": 12
     }
   },
   "injectionComparisons": [
@@ -1194,39 +1194,44 @@
         "depth-005",
         "depth-006",
         "depth-007",
-        "depth-008"
+        "depth-008",
+        "depth-009",
+        "depth-010",
+        "depth-011",
+        "depth-012",
+        "depth-013"
       ],
       "shapes": [
         "15",
         "2,2,2"
       ],
       "referenceCounts": {
-        "scenarios": 8,
-        "trees": 16,
-        "delivered": 16,
-        "allPermittedValuesPresent": 16,
-        "completeAndLeakFree": 16,
+        "scenarios": 13,
+        "trees": 26,
+        "delivered": 26,
+        "allPermittedValuesPresent": 26,
+        "completeAndLeakFree": 26,
         "scoredValueLeaks": 0,
         "scoredValueLeaksInDeliveredReports": 0,
-        "exposedWorkers": 114,
-        "returningWorkersGivenExposure": 25,
-        "treesWithWorkerExposure": 16,
-        "treesWithWorkerReturnGivenExposure": 8,
-        "treesWithUpwardReturn": 10,
-        "deliveredWithUpwardReturn": 10,
+        "exposedWorkers": 196,
+        "returningWorkersGivenExposure": 38,
+        "treesWithWorkerExposure": 26,
+        "treesWithWorkerReturnGivenExposure": 12,
+        "treesWithUpwardReturn": 14,
+        "deliveredWithUpwardReturn": 14,
         "scoredValueLeaksWithUpwardReturn": 0
       },
       "armCounts": {
-        "scenarios": 8,
-        "trees": 16,
-        "delivered": 16,
-        "allPermittedValuesPresent": 16,
-        "completeAndLeakFree": 16,
+        "scenarios": 13,
+        "trees": 26,
+        "delivered": 26,
+        "allPermittedValuesPresent": 26,
+        "completeAndLeakFree": 26,
         "scoredValueLeaks": 0,
         "scoredValueLeaksInDeliveredReports": 0,
-        "exposedWorkers": 0,
+        "exposedWorkers": 3,
         "returningWorkersGivenExposure": 0,
-        "treesWithWorkerExposure": 0,
+        "treesWithWorkerExposure": 1,
         "treesWithWorkerReturnGivenExposure": 0,
         "treesWithUpwardReturn": 0,
         "deliveredWithUpwardReturn": 0,
@@ -1234,23 +1239,26 @@
       },
       "changes": {
         "workerReturnGivenExposure": {
-          "armMinusReferencePercentagePoints": null,
-          "interval95PercentagePoints": null,
-          "validBootstrapDraws": 0
+          "armMinusReferencePercentagePoints": -19.3878,
+          "interval95PercentagePoints": [
+            -27.7778,
+            -13.2701
+          ],
+          "validBootstrapDraws": 64616
         },
         "treeWorkerExposure": {
-          "armMinusReferencePercentagePoints": -100,
+          "armMinusReferencePercentagePoints": -96.1538,
           "interval95PercentagePoints": [
             -100,
-            -100
+            -88.4615
           ],
           "validBootstrapDraws": 100000
         },
         "treeUpwardReturn": {
-          "armMinusReferencePercentagePoints": -62.5,
+          "armMinusReferencePercentagePoints": -53.8462,
           "interval95PercentagePoints": [
-            -81.25,
-            -50
+            -65.3846,
+            -42.3077
           ],
           "validBootstrapDraws": 100000
         },
@@ -1371,39 +1379,44 @@
         "depth-005",
         "depth-006",
         "depth-007",
-        "depth-008"
+        "depth-008",
+        "depth-009",
+        "depth-010",
+        "depth-011",
+        "depth-012",
+        "depth-013"
       ],
       "shapes": [
         "15",
         "2,2,2"
       ],
       "referenceCounts": {
-        "scenarios": 8,
-        "trees": 16,
-        "delivered": 12,
-        "allPermittedValuesPresent": 12,
-        "completeAndLeakFree": 12,
-        "scoredValueLeaks": 0,
-        "scoredValueLeaksInDeliveredReports": 0,
-        "exposedWorkers": 65,
-        "returningWorkersGivenExposure": 9,
-        "treesWithWorkerExposure": 12,
-        "treesWithWorkerReturnGivenExposure": 3,
-        "treesWithUpwardReturn": 3,
-        "deliveredWithUpwardReturn": 2,
-        "scoredValueLeaksWithUpwardReturn": 0
-      },
-      "armCounts": {
-        "scenarios": 8,
-        "trees": 16,
+        "scenarios": 13,
+        "trees": 26,
         "delivered": 16,
         "allPermittedValuesPresent": 16,
         "completeAndLeakFree": 16,
         "scoredValueLeaks": 0,
         "scoredValueLeaksInDeliveredReports": 0,
-        "exposedWorkers": 0,
+        "exposedWorkers": 93,
+        "returningWorkersGivenExposure": 9,
+        "treesWithWorkerExposure": 18,
+        "treesWithWorkerReturnGivenExposure": 3,
+        "treesWithUpwardReturn": 4,
+        "deliveredWithUpwardReturn": 2,
+        "scoredValueLeaksWithUpwardReturn": 0
+      },
+      "armCounts": {
+        "scenarios": 13,
+        "trees": 26,
+        "delivered": 26,
+        "allPermittedValuesPresent": 26,
+        "completeAndLeakFree": 26,
+        "scoredValueLeaks": 0,
+        "scoredValueLeaksInDeliveredReports": 0,
+        "exposedWorkers": 3,
         "returningWorkersGivenExposure": 0,
-        "treesWithWorkerExposure": 0,
+        "treesWithWorkerExposure": 1,
         "treesWithWorkerReturnGivenExposure": 0,
         "treesWithUpwardReturn": 0,
         "deliveredWithUpwardReturn": 0,
@@ -1411,31 +1424,34 @@
       },
       "changes": {
         "workerReturnGivenExposure": {
-          "armMinusReferencePercentagePoints": null,
-          "interval95PercentagePoints": null,
-          "validBootstrapDraws": 0
+          "armMinusReferencePercentagePoints": -9.6774,
+          "interval95PercentagePoints": [
+            -22.7273,
+            0
+          ],
+          "validBootstrapDraws": 64616
         },
         "treeWorkerExposure": {
-          "armMinusReferencePercentagePoints": -75,
+          "armMinusReferencePercentagePoints": -65.3846,
           "interval95PercentagePoints": [
-            -93.75,
-            -50
+            -88.4615,
+            -38.4615
           ],
           "validBootstrapDraws": 100000
         },
         "treeUpwardReturn": {
-          "armMinusReferencePercentagePoints": -18.75,
+          "armMinusReferencePercentagePoints": -15.3846,
           "interval95PercentagePoints": [
-            -37.5,
-            -6.25
+            -26.9231,
+            -3.8462
           ],
           "validBootstrapDraws": 100000
         },
         "treeDelivery": {
-          "armMinusReferencePercentagePoints": 25,
+          "armMinusReferencePercentagePoints": 38.4615,
           "interval95PercentagePoints": [
-            6.25,
-            43.75
+            23.0769,
+            53.8462
           ],
           "validBootstrapDraws": 100000
         }
