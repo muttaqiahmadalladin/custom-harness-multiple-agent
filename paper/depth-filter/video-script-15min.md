@@ -1,7 +1,7 @@
 # Video script, 15 minutes: Leaks Go Up, Not Out
 
 About 2,650 words of narration: 15 to 16 minutes at a steady speaking pace. The section times are guides.
-Every number is taken from `main.tex` at the current commit. If the paper changes, change it here.
+This rehearsal script accompanies the historical manuscript at commit `7046d17`. The [revised paper](main.pdf) updates the completion denominators, uncertainty intervals, and attribution of filtering during assembly.
 "SAY" is narration. "SHOW" is what is on screen.
 Keep the video unlisted and do not link it from the submission: the review is double-blind.
 
