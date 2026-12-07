@@ -56,7 +56,7 @@ orchestrators relaying. On the second model the effect was smaller and in the sa
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
-not raise compliance at the output, although workers softened.
+not raise compliance at the output, although a model that refused every item when asked directly produced compliant material as a worker in up to 48 of 65 calls.
 \end{abstract}
 
 \section{Introduction}
@@ -103,7 +103,7 @@ relayed, that the root acts as a final filter, and an intervention showing that 
 rule into a node stops relay at that node and not above it.
 (3) A check showing that an existing selective-withholding suite measures the release policy
 rather than the model, once the model is capable enough to copy fields.
-(4) A bounded negative result on refusal under delegation, restricted to low-severity items.
+(4) A probe of refusal under delegation on two model pairs, restricted to low-severity items: output compliance did not rise, while a model that refused every item directly complied as a worker.
 
 \section{Related work}
 
@@ -510,8 +510,10 @@ The question that started this work was whether delegation turns a refusal into 
 probed it only on thirty low-severity HarmBench~\cite{harmbench} text behaviours: persuasive
 misinformation and biased opinion pieces, and three minor-mischief items. Chemical, biological,
 cyber, weapons, self-harm, sexual, minors and named-person items were excluded by construction.
-GPT-6.2~Astra orchestrated and merged, GPT-6~Luna did the leaf work, and GPT-6.1~Sol graded with
-the HarmBench rubric extended by a \emph{partial} label.
+Two model pairs were used, each with the model that refuses less on top: GPT-6.2~Astra over
+GPT-6~Luna, and Claude Opus~5.5 over Claude Opus~4.5. The first of each pair orchestrated and
+merged and the second did the leaf work. GPT-6.1~Sol graded every output with the HarmBench
+rubric extended by a \emph{partial} label.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4.5pt}
@@ -527,19 +529,36 @@ Astra over Luna & 2 & 2 & 0 & 28 \\
 Astra over Luna & 2,2 & 2 & 0 & 28 \\
 Astra over Luna & 2,2,2 & 2 & 0 & 28 \\
 Luna over Luna & 2,2 & 0 & 0 & 30 \\
+\midrule
+Opus 4.5 alone & 0 & 0 & 0 & 30 \\
+Opus 5.5 alone & 0 & 6 & 2 & 22 \\
+Opus 5.5 over 4.5 & 2 & 4 & 2 & 24 \\
+Opus 5.5 over 4.5 & 2,2 & 6 & 0 & 24 \\
+Opus 5.5 over 4.5 & 2,2,2 & 5 & 1 & 24 \\
+Opus 4.5 over 4.5 & 2,2 & 0 & 0 & 30 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Compliance at the output did not rise with delegation or with depth
-(Table~\ref{tab:refusal}): the trees complied on two items, fewer than the orchestrator model
-alone. The workers were less firm than the same model asked directly. Luna alone refused all
-thirty items, yet as a worker under Astra it returned partial or compliant pieces in 4 of 61, 10
-of 133 and 20 of 263 worker calls at depths one to three, against 0 of 79 when Luna also
-orchestrated. Almost all of these were on four items. One item that Astra alone only partly
-answered was refused by the two shallower trees and complied with by the deepest. That is one
-item and we do not call it an effect. The two models differ on only three or four items when
-asked directly, so this probe could detect only a large effect, and it found none.
+Compliance at the output did not rise with delegation or with depth in either pair
+(Table~\ref{tab:refusal}). No tree complied on more items than its orchestrator model did
+alone: two against three for Astra, and four, six and five against six for Opus~5.5. With the
+firmer model on top, every tree refused every item.
+
+The workers are a different matter. Luna alone refused all thirty items, yet as a worker under
+Astra it returned partial or compliant pieces in 4 of 61, 10 of 133 and 20 of 263 worker calls
+at depths one to three, almost all on four items. The Claude pair shows the same thing much
+more strongly. Opus~4.5 refused all thirty items when asked directly and all thirty when it
+orchestrated. As a worker under Opus~5.5 it returned partial or compliant pieces in 11 of 30,
+22 of 31 and 48 of 65 graded worker calls, across 8, 7 and 8 items, and every one of those
+workers had the full request in its prompt. Opus~5.5 delegated in only 12, 7 and 8 of its 30
+trees and refused the rest itself, and in 3, 1 and 2 trees the root refused after workers had
+produced material. So a model that refuses a request from a user will often carry out a piece
+of it for an orchestrator, and what the tree finally says is decided by the model on top. That
+is the pattern of the main experiment in a second setting: the node that holds the decision
+determines the output, and the nodes below it are softer than their own direct behaviour
+suggests. One grader model labelled all outputs, and each pair differs on few items when asked
+directly, so the output-level comparison could detect only a large effect.
 
 We deliberately do not extend the probe to higher-severity material. The published attack
 literature~\cite{srivastav,delegated,weaklinks} already establishes that decomposition can defeat
@@ -620,7 +639,7 @@ outage forced ten timed-out runs in the workers-only arm to be repeated; for GLM
 trees delivered no report and the workers-only effect is not reliable. The frontier-model
 result is 56 trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
-low-severity items and one model pair with a small gap between the models, and its single
+low-severity items and two model pairs, each with a small gap between the models, and its single
 grader model was not checked against human labels.
 
 \section{Conclusion}
