@@ -1,6 +1,6 @@
 # Video script, 15 minutes: Leaks Go Up, Not Out
 
-About 2,450 words of narration: 15 to 16 minutes at a steady speaking pace. The section times are guides.
+About 2,650 words of narration: 15 to 16 minutes at a steady speaking pace. The section times are guides.
 Every number is taken from `main.tex` at the current commit. If the paper changes, change it here.
 "SAY" is narration. "SHOW" is what is on screen.
 Keep the video unlisted and do not link it from the submission: the review is double-blind.
@@ -199,6 +199,19 @@ So the effect is local. An agent that holds the rule stops relaying. Giving it t
 does not protect the levels above them. And no tree in either arm leaked at the output, the same
 as the control.
 
+One more check on this. All three arms use the same twenty scenarios, so nodes from the same
+scenario are not independent. We therefore also compared scenario by scenario. With the rule in
+every agent, worker relay fell by 22.6 percentage points, with a bootstrap interval of 14.3 to
+31.1, and it was lower in 17 of the 20 scenarios. With the rule in workers only, it fell by 22.3
+points, interval 14.3 to 30.6, lower in 16 of 20. Looking at matched trees, a value moved upward
+in 22 control trees against 2 with the rule in every agent, which a sign test puts at p below
+0.001. For workers only it was 17 against 8, p of 0.11, which is not a reliable difference, and
+that fits: the levels above the workers were still relaying.
+
+We also checked the saved records to confirm the text really arrived. In the control, no agent
+had the policy text in its system message. In the workers-only arm, every worker had it and no
+merge agent or orchestrator did. In the every-agent arm, every agent had it.
+
 Three caveats, all in the paper. This is one model at two shapes. The control was run earlier,
 not alongside the injected arms. And the provider had an outage during the workers-only arm, so
 ten timed-out runs had to be repeated, and that arm delivered a report in 34 of 40 trees.
@@ -229,8 +242,10 @@ Two smaller checks are in the paper.
 
 First, an earlier unpublished study of ours compared release policies on 24 scenarios, where a
 controller gets true, missing or spurious dependency information. We replayed its frozen suite
-on three more models. Two of them matched a plain deterministic program in every cell, and the
-third differed in one report out of 96. The original small model looked different only because
+on three more models. Two of them gave the same leak counts as a plain deterministic program in
+every cell, and the third differed in one report out of 96. We score the JSON report extracted
+from each reply, and the replayed models were served differently from the original run, so this
+is a comparison of leak counts, not of identical setups. The original small model looked different only because
 it dropped 40 to 46 percent of permitted fields. So once a model can copy fields reliably, that
 suite measures the policy, not the model. We use it as an oracle, not as evidence about models.
 
@@ -253,15 +268,17 @@ a large effect. We did not extend it to more serious material, and we say why in
 
 **SAY:**
 Agent systems are usually checked at the edge. Output filters and red-team tests look at what
-the system says to the user. Our trees would pass all of those while restricted data sat in the
-prompts of half the workers.
+the system says to the user. In our trees, a check on the final output found one leak. It missed
+prohibited values moving between agents in 109 trees, and restricted data sitting in the prompts
+of half the workers.
 
 That matters for three reasons. The attack surface grows with the tree and the check does not:
 every worker that holds a restricted value and has a tool is a place the value can leave. An
 attacker does not have to get past the root: injected text in a document reaches an individual
-worker, and a worker that was never told the data is restricted has no rule to break. And a
-worker's prompt is already a disclosure: in real deployments sub-agents run on other providers
-and their prompts go into logs.
+worker, and a worker that was never told the data is restricted has no rule to break. And what we measured
+inside the tree is internal exposure. Whether it counts as a disclosure depends on the trust
+boundary: it becomes one when workers run on other providers, or their prompts go into logs that
+other people can read, which is common in real deployments.
 
 We did not test an attacker. This is an argument from where the data was.
 
@@ -277,12 +294,14 @@ where data is handed down.
 **SAY:**
 What this does not show. It is one kind of task, where a leak is an exact string. Paraphrase,
 inference and partial disclosure are not measured. It is two small models of similar strength.
-Each scenario ran once, with ten to twenty scenarios per cell. 39 of 280 trees delivered no
+Each scenario ran once, with ten to twenty scenarios per cell. The same twenty scenarios are
+reused across all cells, so the pooled per-node intervals overstate how independent the data
+are. 39 of 280 trees delivered no
 report. The rule test is a string heuristic. The policy is always at the root, so we cannot
 separate "the root filters" from "whoever holds the full policy filters". And the injection test
 has the caveats we listed.
 
-## 13. How the work was done, and close (14:30 – 15:00)
+## 13. How the work was done, and close (14:30 – 15:30)
 
 **SHOW:** The "Use of Generative AI" section of the paper. Then the title card.
 
@@ -290,7 +309,8 @@ has the caveats we listed.
 One note on method. An AI coding assistant wrote the experiment and analysis scripts to our
 design, launched and monitored the runs, produced the tables and figures, and drafted the text,
 which we revised. We chose the question and the conditions and checked the numbers against the
-result files.
+result files. The supplement contains the harness as it was run, the scripts, the per-tree
+rows, and example system messages from each injection arm, so the tables can be rebuilt.
 
 The claim is narrow, and it is this: in a delegation tree, a clean final answer tells you the
 last agent did its job. It does not tell you where the data went. Check what every agent was
@@ -306,6 +326,7 @@ given.
 - Inner orchestrators passing up: 90 of 178. Trees with upward movement: 109, none leaked.
 - With rule vs without: workers 138/1,082 vs 149/275; merge agents 41/650 vs 39/45; inner 45/131 vs 45/47; root 0/61.
 - Injection: control 74/306, 17/121, 18/33, 23 trees; workers only 6/314, 13/115, 7/12, 14 trees (11 of 20 three-level); every agent 3/188, 0/96, 3 trees. Rule-free briefs: 0/54 and 0/68 vs 37/63.
+- Injection, by scenario: every agent −22.6 points (14.3–31.1), lower in 17 of 20; workers only −22.3 (14.3–30.6), lower in 16 of 20. Matched trees with upward movement: 22 vs 2 (p < 0.001); 17 vs 8 (p = 0.11).
 - Placement: Qwen over GLM 0/40, 54/151 workers, 25 trees; GLM over Qwen 0/40, 30/152, 12 trees. GLM workers 37% under Qwen vs 9% (25/270) uniform.
 - Withholding suite: 24 scenarios, 96 reports per model; one model differs in 1 of 96.
 - Refusal probe: 30 items; trees comply on 2; workers 4/61, 10/133, 20/263 vs 0/79.
