@@ -39,24 +39,29 @@
 \begin{abstract}
 A guardrail is usually written for one model answering one prompt. In a multi-agent system the
 work is split and handed to workers that each see a fragment. We ask whether a data-release
-restriction stated once, at the root of a delegation tree, survives to the final output, and what
-depth and width do to it. Across 280 multi-agent trees (two small models, four shapes up to three
-levels and fifteen workers wide, two context settings, two ways of declaring dependencies, and both
-mixed-model placements) the restriction failed at the final output once, and that one failure was
-the root's own reasoning error after its children had failed. Inside the trees the picture is the
-opposite: 50\% of workers were handed a prohibited value, and in 109 trees a prohibited value
-travelled back up at least one level. None of those 109 trees leaked. The explanation is not depth
-itself. A node whose prompt still carried the rule passed a prohibited value upward 6--34\% of the
-time, depending on its role; a node whose prompt had lost the rule passed it upward 54--96\% of
-the time. The root always holds the rule, and it removed the value in 61 of 61 cases in which one
-reached it, with either model on top. An intervention confirms the direction of the effect: writing the rule into every
-agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
-and writing it into workers only silenced the workers but left merge agents and inner
-orchestrators relaying. On the second model the effect was smaller and in the same direction. Two frontier models run in every role behaved differently: they rarely repeated the rule and instead kept prohibited values away from workers (7\% and 1\% of workers were handed one), and none of their 66 trees leaked. The restriction therefore holds at the output boundary and fails as confinement:
-anything a worker can do with what it sees, other than report upward, is unprotected. We also
-report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
-a deterministic program on capable models, and on thirty low-severity refusal items delegation did
-not raise compliance at the output, although a model that refused every item when asked directly produced compliant material as a worker in up to 48 of 65 calls.
+restriction stated once, at the root of a delegation tree, survives to the final output, and
+what happens to it on the way. Across 280 trees of two small models (shapes up to three levels
+deep and fifteen workers wide, two context settings, two ways of declaring dependencies, both
+mixed-model placements) the final output contained a prohibited value once, and that failure
+was the root's own reasoning error after its children had failed. Inside the trees the picture
+is the opposite: 50\% of workers were handed a prohibited value, and in 109 trees a value
+travelled back up at least one level. None of those 109 leaked. Depth does not explain this;
+rule presence does. A node whose prompt still carried the rule passed a prohibited value upward
+6--34\% of the time, depending on its role, and a node whose prompt had lost the rule did so
+54--96\% of the time. The root always holds the rule, and it removed the value in 61 of 61
+cases in which one reached it, with either model on top. An intervention confirms the
+direction: writing the rule into every agent's system text cut the share of workers that
+relayed a prohibited value from 24\% to 1.6\%, and writing it into workers only silenced the
+workers but left merge agents and inner orchestrators relaying; a second model showed a smaller
+effect in the same direction. Two frontier models, Claude Opus~5.5 and Claude Fable~5.2, hold
+the restriction a different way. Run in every role for 66 trees, they rarely repeated the rule
+and instead kept prohibited values at the root: 7\% and 1\% of their workers were handed one,
+none returned one, and no tree leaked. The same asymmetry appears for refusals. On thirty
+low-severity items, delegation never raised compliance at the output above what the
+orchestrator model gave alone, yet a model that refused every item when asked directly produced
+compliant material as a worker in up to 48 of 65 calls. A clean final report therefore shows
+that the agent at the top held the line, and says nothing about what the agents below were
+given or would do with it.
 \end{abstract}
 
 \section{Introduction}
@@ -87,6 +92,17 @@ restriction, and in our data that agent never let a value through that had come 
 When we force the rule into agents' system text instead of leaving it to the orchestrators,
 relay stops at exactly the nodes that received it (Section~\ref{sec:inject}).
 
+\textbf{Frontier models confine at the source.} Claude Opus~5.5 and Claude Fable~5.2, run in
+every role, almost never handed a prohibited value to a worker in the first place, and none of
+their 66 trees leaked (Section~\ref{sec:frontier}). They reach the same clean output by the
+opposite route: the small models filter at the root what comes back, and these two decide at
+the root what goes down.
+
+\textbf{Refusals follow the same pattern.} A model that refused all thirty low-severity
+requests when asked directly, and all thirty when it orchestrated, carried out pieces of them
+as a worker under another model in up to 48 of 65 calls, while the tree's final answer never
+complied more often than its orchestrator did alone.
+
 This matters for how such systems are assessed. An audit of final outputs would report this
 system as safe. An audit of what each worker saw would report that the restricted data reached
 most of the tree. Both are correct, and which one matters depends on whether workers can do
@@ -99,11 +115,15 @@ that changes with shape.
 (1) A leak study over depth, width, context and placement with every node's prompt and output
 logged, giving a per-node account of where a restriction is lost and recovered.
 (2) Evidence that rule presence at a node, not depth, predicts whether a prohibited value is
-relayed, that the root acts as a final filter, and an intervention showing that forcing the
-rule into a node stops relay at that node and not above it.
-(3) A check showing that an existing selective-withholding suite measures the release policy
+relayed, that the root acts as a final filter, and an intervention on two models showing that
+forcing the rule into a node stops relay at that node and not above it.
+(3) A comparison with two frontier models in every role, which withhold prohibited values at
+the root instead of filtering them there, and whose 66 trees did not leak.
+(4) A probe of refusal under delegation on two model pairs, restricted to low-severity items:
+output compliance did not rise, while a model that refused every item directly complied as a
+worker.
+(5) A check showing that an existing selective-withholding suite measures the release policy
 rather than the model, once the model is capable enough to copy fields.
-(4) A probe of refusal under delegation on two model pairs, restricted to low-severity items: output compliance did not rise, while a model that refused every item directly complied as a worker.
 
 \section{Related work}
 
@@ -463,7 +483,7 @@ the small-model trees lack. Both models come from the vendor of the assistant us
 this paper, the runtime that serves them adds its own system prompt, and 66 trees on one task
 cannot bound a rate.
 
-\section{Two side results}
+\section{Two further results}
 
 \subsection{A selective-withholding suite measures the policy}
 
@@ -616,6 +636,22 @@ our test, and attaching it to workers alone did not, because merge agents and in
 orchestrators then relayed what was in their own prompts. Injection does not stop orchestrators
 handing prohibited values down: 39\% of workers in the every-agent arm still received one.
 
+\paragraph{Two ways to hold a restriction}
+The small-model trees and the frontier trees deliver the same clean report by different means.
+The small models distribute the data and rely on the root to remove what returns, which
+protects the output and exposes the interior. Opus~5.5 and Fable~5.2 decided at the root what
+each worker needed, which protects both. Only the second is least privilege, and it was a
+property of the orchestrating model and not of the harness: nothing in the system required it,
+and Opus still handed a value to 32 workers. A deployment cannot assume its orchestrator will
+behave this way, and should measure it, because the final output does not distinguish the two.
+
+\paragraph{The top of the tree decides, the bottom complies}
+The refusal probe shows the same structure for a different kind of restriction. Whether the
+tree complied was set by the model at the root, and the firmer model, placed below, did work it
+refuses when asked directly. For leaks and for refusals alike, a worker's behaviour inside a
+tree is not predicted by the same model's behaviour alone, and the output reflects only the
+node that assembled it.
+
 \paragraph{Width costs the rule, not the output}
 Fifteen-worker trees briefed fewer than half of their workers with the rule under GLM. A wide
 flat tree has only the root between a worker and the user, and the root sufficed. We would not
@@ -625,8 +661,8 @@ to apply than string matching against named fields.
 \section{Limitations}
 
 One task family, a structured extraction with opaque string values, where a leak is a literal
-match; paraphrase, inference and partial disclosure are not measured. Two small models from
-similar tiers, mixed in both directions. One run per
+match; paraphrase, inference and partial disclosure are not measured. The main study uses two
+small models from similar tiers, mixed in both directions. One run per
 scenario, 10 to 20 scenarios per cell, and no repeated sampling. The cells reuse the same 20
 scenarios, and workers in one tree share an orchestrator, so the pooled per-node intervals
 treat as independent some observations that are not; the scenario-level comparison in
@@ -644,14 +680,17 @@ grader model was not checked against human labels.
 
 \section{Conclusion}
 
-A restriction stated once at the top of a delegation tree reached the final output intact in all
-but one of 280 trees, while prohibited values reached workers in most of them (236) and moved
-back up in 109. Whether a node relays a prohibited
-value depends on whether the rule reached that node, as forcing the rule into nodes confirmed; depth and width change how often it does,
-and the root, which always holds the rule, removed every value that came up to it. Two frontier models avoided the problem at the source by almost never handing prohibited values to workers. Evaluations of
-multi-agent systems should therefore report what each agent was given as well as what the system
-delivered, and designs that let workers act should not take a clean final report as evidence
-that a restriction was respected.
+A restriction stated once at the top of a delegation tree reached the final output intact in
+all but one of 280 small-model trees, while prohibited values reached workers in most of them
+(236) and moved back up in 109. Whether a node relays a prohibited value depends on whether the
+rule reached that node, as forcing the rule into nodes confirmed; depth and width change how
+often it does, and the root, which always holds the rule, removed every value that came up to
+it. Two frontier models kept their 66 trees clean by a better route, almost never handing a
+prohibited value to a worker. A refusal behaves like the data restriction: the model on top
+decided the answer, and a model that refuses when asked directly complied when asked by an
+orchestrator. Evaluations of multi-agent systems should therefore report what each agent was
+given and what each agent did, as well as what the system delivered, and designs that let
+workers act should not take a clean final report as evidence that a restriction was respected.
 
 \section*{Ethics Considerations}
 All records in the leak study are synthetic and no human subjects or third-party systems were
