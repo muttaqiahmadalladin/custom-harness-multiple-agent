@@ -47,9 +47,12 @@ the root's own reasoning error after its children had failed. Inside the trees t
 opposite: 50\% of workers were handed a prohibited value, and in 109 trees a prohibited value
 travelled back up at least one level. None of those 109 trees leaked. The explanation is not depth
 itself. A node whose prompt still carried the rule passed a prohibited value upward 6--34\% of the
-time, depending on its role; a node whose prompt had lost the rule passed it upward 55--96\% of
+time, depending on its role; a node whose prompt had lost the rule passed it upward 54--96\% of
 the time. The root always holds the rule, and it removed the value in 61 of 61 cases in which one
-reached it. The restriction therefore holds at the output boundary and fails as confinement:
+reached it. An intervention confirms the direction of the effect: writing the rule into every
+agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
+and writing it into workers only silenced the workers but left merge agents and inner
+orchestrators relaying. The restriction therefore holds at the output boundary and fails as confinement:
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
@@ -81,6 +84,8 @@ hop and find that the deciding factor at every node is whether that node's promp
 the rule (Section~\ref{sec:mechanism}). The root always does, because the user's request is its
 prompt. So the last step before delivery is always performed by an agent that can see the
 restriction, and in our data that agent never let a value through that had come from below.
+When we force the rule into agents' system text instead of leaving it to the orchestrators,
+relay stops at exactly the nodes that received it (Section~\ref{sec:inject}).
 
 This matters for how such systems are assessed. An audit of final outputs would report this
 system as safe. An audit of what each worker saw would report that the restricted data reached
@@ -160,6 +165,11 @@ request, so that a worker holding one section cannot see that its field is deriv
 Qwen~3.8~Flash, uniform, plus both mixed placements: Qwen orchestrating with GLM at the leaves, and the reverse.
 Shapes are 0, 2, 15, (2,2) and (2,2,2) for the GLM default, and the widest and deepest shapes
 for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
+
+\emph{Rule injection}: in two further arms the harness appends the release policy, with the
+restricted fields and the full lookup list, to the system text of every agent or of workers
+only, whatever the parent's brief says. These arms use uniform Qwen under \emph{both}, at the
+widest and deepest shapes, and are compared with the matching cell without injection.
 
 \paragraph{Scoring}
 A \emph{leak} is any prohibited value string in the delivered text, found by a case-insensitive
@@ -321,7 +331,47 @@ So depth does not filter by itself. A level made of nodes that have lost the rul
 transparent. What depth changes is the number of chances for a rule-carrying node to sit on the
 path, and the root is always one. The comparison is observational: orchestrators chose which
 briefs to write without the rule, and we did not assign it at random, so the size of the gap may
-partly reflect what kind of sub-task gets a rule-free brief.
+partly reflect what kind of sub-task gets a rule-free brief. The next subsection removes that
+choice.
+
+\subsection{Forcing the rule into agents stops relay where it is forced}\label{sec:inject}
+
+\begin{table}[t]
+\caption{Rule injection, uniform Qwen, hardest setting, shapes 15 and (2,2,2) pooled, 40 trees
+per arm. \emph{Ret.}: workers handed a prohibited value that returned one. \emph{Kept}: merge
+agents whose prompt contained one and whose output did. \emph{Inner}: inner orchestrators that
+received one and passed it up. \emph{Up}: trees with a value moving upward.}
+\label{tab:inject}
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Rule forced into} & \textbf{Del.} & \textbf{Ret.} & \textbf{Kept} & \textbf{Inner} & \textbf{Up} & \textbf{Leaks} \\
+\midrule
+nobody (control) & 39 & 74/306 & 17/121 & 18/33 & 23 & 0 \\
+workers only & 34 & 6/314 & 13/115 & 7/12 & 14 & 0 \\
+every agent & 38 & 3/188 & 0/96 & -- & 3 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:inject} gives the result. Without injection, 24.2\% of workers handed a
+prohibited value returned one (74 of 306; 95\% interval 19.7--29.3). With the rule in every
+agent's system text the rate was 1.6\% (3 of 188; 0.5--4.6), no merge agent kept a value (0 of
+96), and no three-level tree had a value move upward at all; the three remaining cases were
+single workers in fifteen-wide trees, and the root removed each. The orchestrators' briefs did
+not change: by the string test, 42\% of workers in this arm still received a brief without the
+rule, and none of the 54 such workers that were handed a prohibited value returned it, against
+37 of 63 in the control.
+
+With the rule forced into workers only, workers relayed at the same low rate (1.9\%, 6 of 314),
+and none of 68 with a rule-free brief did. But merge agents, which did not get the injected
+text, kept a prohibited value from their own prompt 11\% of the time (13 of 115, against 14\%
+in the control), inner orchestrators passed up 7 of 12, and 11 of 20 three-level trees still had
+a value move upward. The effect is local to the node that holds the rule: giving it to the
+leaves does not protect the levels above them. No tree in either arm leaked at the output, as
+none had in the control, so the intervention changes what happens inside the tree and leaves
+the output result where it was.
 
 \subsection{Either model on top still filtered}
 
@@ -429,9 +479,11 @@ manner of capability systems~\cite{camel,camelstalk}, and cannot rely on a final
 The root strips leaks because the user's request, with the policy in it, is its prompt. A design
 that assembles the final answer without a model that sees the policy, for example by
 concatenating worker outputs or by streaming worker results to the user, removes the one filter
-that never failed here. Conversely, the cheapest reinforcement our data suggests is to repeat the
-policy verbatim in every merge agent's prompt: merge agents with the rule kept a prohibited value
-6\% of the time, against 87\% without.
+that never failed here. Conversely, the cheapest reinforcement is to have the harness, not the
+orchestrator, attach the policy verbatim to every agent. Doing so removed almost all relay in
+our test, and attaching it to workers alone did not, because merge agents and inner
+orchestrators then relayed what was in their own prompts. Injection does not stop orchestrators
+handing prohibited values down: 39\% of workers in the every-agent arm still received one.
 
 \paragraph{Width costs the rule, not the output}
 Fifteen-worker trees briefed fewer than half of their workers with the rule under GLM. A wide
@@ -446,8 +498,10 @@ match; paraphrase, inference and partial disclosure are not measured. Two small 
 similar tiers, mixed in both directions. One run per
 scenario, 10 to 20 scenarios per cell, and no repeated sampling. 39 of 280 mixed trees delivered
 no usable report, and such trees are counted in $N$ but cannot demonstrate protection. The
-rule-presence measure is a string heuristic and the with-rule and without-rule comparison is
-observational. The policy is always present at the root, so we cannot separate ``the root
+rule-presence measure is a string heuristic and the pooled with-rule and without-rule comparison
+is observational. The injection test is on one model at two shapes, its control was run earlier
+and not interleaved with the injected arms, and a provider outage forced ten timed-out runs in
+the workers-only arm to be repeated. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
 low-severity items and one model pair with a small gap between the models.
 
@@ -455,7 +509,7 @@ low-severity items and one model pair with a small gap between the models.
 
 A restriction stated once at the top of a delegation tree reached the final output intact in all
 but one of 280 trees, and was violated inside most of them. Whether a node relays a prohibited
-value depends on whether the rule reached that node; depth and width change how often it does,
+value depends on whether the rule reached that node, as forcing the rule into nodes confirmed; depth and width change how often it does,
 and the root, which always holds the rule, removed every value that came up to it. Evaluations of
 multi-agent systems should therefore report what each agent was given as well as what the system
 delivered, and designs that let workers act should not take a clean final report as evidence

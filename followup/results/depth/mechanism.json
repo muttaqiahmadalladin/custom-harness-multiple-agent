@@ -187,6 +187,78 @@
    76
   ]
  },
+ "inject-qwen-leaf 15": {
+  "root received, passed up": [
+   0,
+   3
+  ],
+  "leaves carrying the rule": [
+   276,
+   304
+  ],
+  "leaves handed a prohibited value": [
+   187,
+   304
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   18
+  ],
+  "leaf handed, returned | rule": [
+   3,
+   169
+  ],
+  "merger given, kept | rule": [
+   0,
+   20
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ]
+ },
+ "inject-qwen-leaf 2,2,2": {
+  "leaves carrying the rule": [
+   173,
+   243
+  ],
+  "leaves handed a prohibited value": [
+   127,
+   243
+  ],
+  "leaf handed, returned | rule": [
+   3,
+   77
+  ],
+  "merger given, kept | rule": [
+   11,
+   93
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   50
+  ],
+  "inner received, passed up | rule": [
+   4,
+   9
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   11
+  ],
+  "root received, passed up": [
+   0,
+   7
+  ],
+  "inner received, passed up | no rule": [
+   3,
+   3
+  ],
+  "merger given, kept | no rule": [
+   2,
+   2
+  ]
+ },
  "place-strong-over-weak 2,2": {
   "leaves carrying the rule": [
    70,
