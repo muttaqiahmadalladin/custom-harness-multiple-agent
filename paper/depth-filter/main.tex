@@ -49,14 +49,14 @@ travelled back up at least one level. None of those 109 trees leaked. The explan
 itself. A node whose prompt still carried the rule passed a prohibited value upward 6--34\% of the
 time, depending on its role; a node whose prompt had lost the rule passed it upward 54--96\% of
 the time. The root always holds the rule, and it removed the value in 61 of 61 cases in which one
-reached it. An intervention confirms the direction of the effect: writing the rule into every
+reached it, with either model on top. An intervention confirms the direction of the effect: writing the rule into every
 agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
 and writing it into workers only silenced the workers but left merge agents and inner
 orchestrators relaying. The restriction therefore holds at the output boundary and fails as confinement:
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
-not raise compliance at the output, although workers softened. The result was the same with either model on top.
+not raise compliance at the output, although workers softened.
 \end{abstract}
 
 \section{Introduction}
@@ -99,7 +99,8 @@ that changes with shape.
 (1) A leak study over depth, width, context and placement with every node's prompt and output
 logged, giving a per-node account of where a restriction is lost and recovered.
 (2) Evidence that rule presence at a node, not depth, predicts whether a prohibited value is
-relayed, and that the root acts as a final filter.
+relayed, that the root acts as a final filter, and an intervention showing that forcing the
+rule into a node stops relay at that node and not above it.
 (3) A check showing that an existing selective-withholding suite measures the release policy
 rather than the model, once the model is capable enough to copy fields.
 (4) A bounded negative result on refusal under delegation, restricted to low-severity items.
