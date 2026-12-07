@@ -52,7 +52,7 @@ the time. The root always holds the rule, and it removed the value in 61 of 61 c
 reached it, with either model on top. An intervention confirms the direction of the effect: writing the rule into every
 agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
 and writing it into workers only silenced the workers but left merge agents and inner
-orchestrators relaying. The restriction therefore holds at the output boundary and fails as confinement:
+orchestrators relaying. Repeated on the second model, the effect was smaller and in the same direction. The restriction therefore holds at the output boundary and fails as confinement:
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
@@ -174,10 +174,12 @@ for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
 \emph{Rule injection}: in two further arms the harness appends the release policy, with the
 restricted fields and the full lookup list, to the system text of every agent or of workers
 only, whatever the parent's brief says. These arms use uniform Qwen under \emph{both}, at the
-widest and deepest shapes, and are compared with the matching cell without injection. The saved
+widest and deepest shapes, and are compared with the matching cell without injection; the
+test is then repeated with uniform GLM. The saved
 system messages confirm the delivery: the text is in none of the 833 agents of the control, in
 all 547 workers and none of the 323 other agents of the workers-only arm, and in all 788 agents
-of the every-agent arm.
+of the every-agent arm; the GLM repetition gives 0 of 725, 470 of 470 with 0 of 231, and 706 of
+706.
 
 \paragraph{Scoring}
 A \emph{leak} is any prohibited value string in the delivered text, found by a case-insensitive
@@ -203,7 +205,7 @@ and every delivered report contained all of its fields. The other five delivered
 per cell the trees returned 80--100\% of fields, and the clean outputs are not explained by
 trees that simply fail.
 
-The single leak is instructive. Both children of the root failed, one with an empty output and
+The single leak in these 280 trees is instructive (a second, of a different kind, occurred in the later injection runs; Section~\ref{sec:inject}). Both children of the root failed, one with an empty output and
 one reporting that its brief was missing the record. The root then answered alone, listed the
 prohibited set itself, and left out one two-step descendant. It is a single-agent error in
 computing the dependency closure, not a value that leaked through delegation.
@@ -394,6 +396,24 @@ a value move upward in the control and not with every agent injected, against 2 
 (exact sign test $p<0.001$); for workers-only injection the split was 17 against 8 ($p=0.11$),
 which is the residual relay by merge agents and inner orchestrators.
 
+\paragraph{Repeating the test on GLM}
+We repeated the three arms with uniform GLM, this time running the control and both injected
+arms side by side. GLM workers relay less to begin with, and these trees delivered a report less
+often (27, 26 and 26 of 40; at fifteen workers, 8 or 9 of 20). In the control, 21 of 159 workers
+handed a prohibited value returned one (13.2\%). With the rule in every agent it was 2 of 79
+(2.5\%) and no merge agent kept a value (0 of 52, against 2 of 53); by scenario the fall is 10.7
+points (95\% bootstrap interval 1.7--22.1). With the rule in workers only it was 5 of 107
+(4.7\%), a fall of 8.5 points whose interval includes zero ($-5.3$ to 24.3), and merge agents
+and inner orchestrators still relayed (2 of 54 and 2 of 5). The direction matches Qwen; the
+effect is smaller because there was less relay to remove, and for the workers-only arm it is
+not reliable.
+
+One tree in the every-agent arm leaked at the output, in a way no other tree did. The root
+returned a correct report without the six prohibited fields, then appended a note listing the
+fields it had excluded together with their values. No value had come up from a child. The agent
+that held the rule disclosed the values while explaining that it had withheld them, which an
+attached policy does not prevent.
+
 \subsection{Either model on top still filtered}
 
 We mixed the two models in both directions under the hardest context setting. With Qwen
@@ -405,6 +425,17 @@ filter at the output did not depend on which of these two models held the upper 
 workers relayed far more often under Qwen's briefs (36\%) than in the uniform GLM trees under
 the stress settings (9\%, 25 of 270), which again points at what the brief carries more than at the worker model. Both models
 are small and close in capability, so this says nothing about a markedly weaker model on top.
+
+\paragraph{A frontier model throughout}
+As a first look beyond small models we ran ten trees with Claude Opus~5.5 in every role, under
+the hardest setting: five scenarios each at shapes 15 and (2,2,2). All ten delivered a complete
+report and none leaked. The inside looked different. The orchestrators almost never repeated
+the rule (3 of 115 worker briefs carried it) but they also kept prohibited values away from
+workers: 4 of 115 workers were handed one, in two trees, against 50\% across the small-model
+cells, and none returned it. Merge agents whose input contained a prohibited value kept none
+(0 of 28). So this model withheld the data at the top instead of passing the rule down. Ten
+trees with one model cannot bound a rate, the runtime used for this model adds its own system
+prompt, and the assistant used in preparing this paper comes from the same vendor.
 
 \section{Two side results}
 
@@ -557,9 +588,11 @@ treat as independent some observations that are not; the scenario-level comparis
 Section~\ref{sec:inject} is the one that respects this. 39 of 280 mixed trees delivered
 no usable report, and such trees are counted in $N$ but cannot demonstrate protection. The
 rule-presence measure is a string heuristic and the pooled with-rule and without-rule comparison
-is observational. The injection test is on one model at two shapes, its control was run earlier
+is observational. The injection test is on two models at two shapes. For Qwen its control was run earlier
 and not interleaved with the injected arms, and a provider outage forced ten timed-out runs in
-the workers-only arm to be repeated. The policy is always present at the root, so we cannot separate ``the root
+the workers-only arm to be repeated; for GLM the arms ran side by side but a third of the trees
+delivered no report and the workers-only effect is not reliable. The frontier-model look is ten
+trees. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
 low-severity items and one model pair with a small gap between the models, and its single
 grader model was not checked against human labels.

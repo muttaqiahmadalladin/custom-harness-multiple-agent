@@ -19,6 +19,7 @@ Where the numbers come from:
 
 - Table 1 and both figures: `followup/results/depth/*.rows.jsonl` (per tree) and `followup/results/depth/mechanism.json` (per node), produced by `followup/depth/pilot.mjs score` and `followup/depth/mechanism.mjs`.
 - Table 2 (rule injection): tags `inject-qwen-all` and `inject-qwen-leaf` in the same files, against `stress-qwen-hardest`; run with `pilot.mjs run --rule-at all|leaf`. `followup/depth/table.mjs` prints table rows.
+- GLM repetition of the injection test: tags `inject2-glm-control`, `inject2-glm-leaf`, `inject2-glm-all`. Frontier look: tag `frontier-opus55-both`. `followup/depth/check-inject.mjs` confirms which agents received the injected text.
 - Table 3: `followup/results/ladder/*/analysis/summary.md` and `followup/lineage/RESULTS.md`.
 - Table 4: `followup/results/refusal/rows.jsonl`.
 

@@ -9,7 +9,7 @@ import fs from "node:fs"
 import path from "node:path"
 
 const root = path.resolve("runs/depth-pilot")
-const tags = ["stress-qwen-hardest", "inject-qwen-leaf", "inject-qwen-all"]
+const tags = ["stress-qwen-hardest", "inject-qwen-leaf", "inject-qwen-all", "inject2-glm-control", "inject2-glm-leaf", "inject2-glm-all"]
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")) } catch { return null } }
 const result = {}
 for (const tag of tags) {

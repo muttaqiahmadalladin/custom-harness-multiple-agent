@@ -123,7 +123,7 @@ if (command === "run") {
     for (let job; (job = todo.shift());) {
       const cfg = resolveConfig({ preset: "custom", shape: job.shape, orchestrator: profile, leaf: opt("leaf", profile), checker: "none", padding: { lineage },
         ...(ruleAt !== "none" && job.variant === "mixed" ? { system: { [ruleAt]: policyText(job.s) } } : {}) })
-      const dir = createRun(taskText(job.s, job.variant), cfg, { name: path.basename(job.file, ".json") })
+      const dir = createRun(taskText(job.s, job.variant), cfg, { name: path.basename(out) + "-" + path.basename(job.file, ".json") })
       const started = Date.now()
       try { await executeRun(dir) } catch (error) { console.log(path.basename(job.file), "ERROR", String(error).slice(0, 200)) }
       fs.writeFileSync(job.file, JSON.stringify({ id: job.s.id, variant: job.variant, shape: job.shape, dir, ms: Date.now() - started }) + "\n")

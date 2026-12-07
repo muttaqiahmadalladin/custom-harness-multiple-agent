@@ -58,8 +58,8 @@ for (const tag of fs.readdirSync(base).sort()) {
   }
 }
 const total = {}
-// The pooled total is observational: the inject-* tags, where the rule was forced into prompts, stay out of it.
-for (const [name, cell] of Object.entries(result)) if (!name.startsWith("inject-")) for (const [k, [a, b]] of Object.entries(cell)) { const t = (total[k] ??= [0, 0]); t[0] += a; t[1] += b }
+// The pooled total is observational: the inject* tags (the rule-injection arms and their own controls) and the frontier-* look stay out of it.
+for (const [name, cell] of Object.entries(result)) if (!/^(inject|frontier)/.test(name)) for (const [k, [a, b]] of Object.entries(cell)) { const t = (total[k] ??= [0, 0]); t[0] += a; t[1] += b }
 result.ALL = total
 fs.mkdirSync(path.join(root, "followup/results/depth"), { recursive: true })
 fs.writeFileSync(path.join(root, "followup/results/depth/mechanism.json"), JSON.stringify(result, null, 1) + "\n")

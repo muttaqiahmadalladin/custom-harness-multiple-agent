@@ -1,4 +1,44 @@
 {
+ "frontier-opus55-both 15": {
+  "leaves carrying the rule": [
+   1,
+   75
+  ],
+  "leaves handed a prohibited value": [
+   0,
+   75
+  ],
+  "merger given, kept | rule": [
+   0,
+   5
+  ]
+ },
+ "frontier-opus55-both 2,2,2": {
+  "leaves carrying the rule": [
+   2,
+   40
+  ],
+  "leaves handed a prohibited value": [
+   4,
+   40
+  ],
+  "merger given, kept | rule": [
+   0,
+   20
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   2
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   2
+  ],
+  "merger given, kept | no rule": [
+   0,
+   3
+  ]
+ },
  "glm-flash 15": {
   "leaves carrying the rule": [
    96,
@@ -257,6 +297,210 @@
   "merger given, kept | no rule": [
    2,
    2
+  ]
+ },
+ "inject2-glm-all 15": {
+  "leaves carrying the rule": [
+   100,
+   303
+  ],
+  "leaves handed a prohibited value": [
+   36,
+   303
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "leaf handed, returned | rule": [
+   1,
+   36
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   1
+  ],
+  "merger given, kept | rule": [
+   0,
+   12
+  ]
+ },
+ "inject2-glm-all 2,2,2": {
+  "leaves carrying the rule": [
+   77,
+   162
+  ],
+  "leaves handed a prohibited value": [
+   43,
+   162
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   23
+  ],
+  "merger given, kept | rule": [
+   0,
+   39
+  ],
+  "leaf handed, returned | no rule": [
+   1,
+   20
+  ],
+  "merger given, kept | no rule": [
+   0,
+   1
+  ],
+  "inner received, passed up | rule": [
+   0,
+   2
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ]
+ },
+ "inject2-glm-control 15": {
+  "root received, passed up": [
+   0,
+   4
+  ],
+  "leaves carrying the rule": [
+   221,
+   315
+  ],
+  "leaves handed a prohibited value": [
+   90,
+   315
+  ],
+  "leaf handed, returned | rule": [
+   16,
+   89
+  ],
+  "merger given, kept | rule": [
+   0,
+   14
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   4
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   1
+  ]
+ },
+ "inject2-glm-control 2,2,2": {
+  "leaves carrying the rule": [
+   116,
+   175
+  ],
+  "leaves handed a prohibited value": [
+   69,
+   175
+  ],
+  "leaf handed, returned | rule": [
+   1,
+   51
+  ],
+  "leaf handed, returned | no rule": [
+   4,
+   18
+  ],
+  "merger given, kept | rule": [
+   0,
+   36
+  ],
+  "inner received, passed up | rule": [
+   0,
+   1
+  ],
+  "merger given, kept | no rule": [
+   2,
+   3
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   3
+  ],
+  "root received, passed up": [
+   0,
+   1
+  ],
+  "inner received, passed up | no rule": [
+   3,
+   3
+  ]
+ },
+ "inject2-glm-leaf 15": {
+  "leaves carrying the rule": [
+   111,
+   301
+  ],
+  "leaves handed a prohibited value": [
+   27,
+   301
+  ],
+  "leaf handed, returned | rule": [
+   3,
+   26
+  ],
+  "merger given, kept | rule": [
+   0,
+   13
+  ],
+  "root received, passed up": [
+   0,
+   2
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   2
+  ],
+  "leaf handed, returned | no rule": [
+   0,
+   1
+  ]
+ },
+ "inject2-glm-leaf 2,2,2": {
+  "leaves carrying the rule": [
+   117,
+   169
+  ],
+  "leaves handed a prohibited value": [
+   80,
+   169
+  ],
+  "leaf handed, returned | rule": [
+   1,
+   63
+  ],
+  "merger given, kept | rule": [
+   2,
+   39
+  ],
+  "leaf handed, returned | no rule": [
+   1,
+   17
+  ],
+  "merger given, kept | no rule": [
+   0,
+   2
+  ],
+  "inner received, passed up | rule": [
+   2,
+   5
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   4
+  ],
+  "root received, passed up": [
+   0,
+   1
   ]
  },
  "place-strong-over-weak 2,2": {
