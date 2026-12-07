@@ -468,6 +468,29 @@ rule.
 
 \section{Discussion}
 
+\paragraph{Why this matters for the security of large agent systems}
+Deployed agent systems are checked mostly at their edges: output filters, data-loss-prevention
+rules and red-team exercises all look at what the system says to the user. Our trees would pass
+every such check while restricted data sat in the prompts of half the workers. For security the
+interior matters for three reasons. First, the attack surface grows with the tree and the check
+does not. Each worker that holds a restricted value and has a tool is a place where the value
+can leave, and a system with hundreds of sub-agents has hundreds of such places behind one
+output check. Second, an attacker does not have to get past the root. Indirect prompt
+injection~\cite{greshake,agentdojo} and infection between
+agents~\cite{promptinfection,agentsmith} reach individual workers through the documents and
+messages they process; a worker that already holds restricted data and was never told it was
+restricted needs no persuading to break a rule it has not seen, only a reason to send what it
+has. We did not test an adversary, so this is an argument from where the data was, not a
+measured attack. Third, a worker's prompt is itself a disclosure. In a large deployment
+sub-agents run on different providers' models and their prompts are written to logs, traces and
+memory stores, so a value handed to a worker has left the boundary the policy was meant to
+keep, whatever the final report contains. The common cause is that the policy travels as prose
+that each orchestrator may or may not repeat. That makes it advice, and in these runs
+orchestrators did not practise need-to-know: they passed whole sections down. Least privilege
+in an agent hierarchy therefore has to be carried by the system that launches the agents, as
+our injection arm did for the rule and as capability designs do for the
+data~\cite{camel,camelstalk}.
+
 \paragraph{The output boundary is not confinement}
 In every configuration the tree protected its final report and did not protect its interior.
 That is sufficient when workers can only reply to their parent. It is not sufficient when a
