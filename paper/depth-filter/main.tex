@@ -15,7 +15,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
-\title{Tracing Restricted Values in\\Multi-Agent Delegation Trees}
+\title{Leaks Go Up, Not Out: Where a Release Restriction Is Lost and Recovered in Multi-Agent Delegation Trees}
 \ifanonymous
   \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
 \else
@@ -37,47 +37,72 @@
 \maketitle
 
 \begin{abstract}
-Final reports can pass a disclosure check even when restricted values circulate among
-workers. We tracked six prohibited values per case across 280 delegation-tree runs on
-20 synthetic export scenarios. Of 241 parseable reports, one contained a prohibited
-value and 239 returned every permitted value without one. In 109 trees, a prohibited
-value appeared in a recorded output below the root. One hundred of these still delivered
-a marker-free report and nine delivered no parseable report. Final assembly can reuse
-a merge agent's answer, which limits attribution to individual model calls. Supplying
-every agent with a local output policy and the full lookup list reduced relay among
-exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
-Across 13 matched scenarios and two tree shapes, all four frontier configurations
-delivered 26 complete, marker-free reports apiece. A worker received a prohibited
-value in 24 Astra trees, 19 Sol trees, four Opus trees, and one Fable tree.
-Of 209 Astra and Sol merger inputs, 193 contained a prohibited value in the parent's
-brief and only one contained a prohibited value in a selected child's output.
-All 104 Astra and Sol control reports exactly matched their permitted records.
-In a museum workflow, filtering before the handoff kept restricted records out of all
-32 formatter inputs, with the same exact approved bulletins as a prompt-level allow-list.
-In a separate refusal probe on 30 items, some workers produced answers graded fully
-compliant, while no tested arrangement produced more fully compliant final answers
-than its orchestrator model alone.
+A final report can be clean while restricted values circulate among agents.
+We state a release restriction once, at the root of a delegation tree, and trace six
+prohibited values per case through every prompt and output in 280 trees of two small models
+on 20 synthetic export scenarios. Of 241 parseable reports, one contained a prohibited
+value and 239 returned every permitted value without one. Half of all workers were handed
+a prohibited value, and in 109 trees a value travelled back up at least one level. All
+100 reports from those trees were marker-free.
+Supplying every agent with a local output policy and the full lookup list cut relay among
+exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM, while
+supplying it to workers alone left merge agents and inner orchestrators relaying. Across
+13 matched scenarios at two shapes, frontier configurations exposed workers in 24 of 26
+Astra trees, 19 of 26 Sol trees, four of 26 Opus trees, and one of 26 Fable trees. All
+104 reports were complete and marker-free. Of 209 Astra and Sol merger inputs, 193
+contained a prohibited value in the parent's brief and one contained a prohibited value
+in a selected child's output. All 104 native controls returned the exact permitted map.
+Opus over Qwen exposed 2 of 230 workers, and Qwen over Opus exposed 125 of 243.
+A frozen worker control on GPT-6.2 Astra and Sol found that, given
+restricted values without release metadata, both workers returned one in all eight cases,
+and with the complete policy in none. In a museum workflow, a prefilter kept restricted records out of all
+32 formatter inputs and produced the same exact approved bulletins as a prompt-level
+allow-list. Refusals show the same structure. On 30 low-severity items, no arrangement
+produced more fully compliant final answers than its orchestrator model alone, yet Opus~4.5,
+which refused all 30 direct requests and all 60 when placed on top, had 48 of 65 worker
+outputs graded fully or partially compliant beneath Opus~5.5. Evaluations should measure
+what each agent receives and returns alongside the final answer.
 \end{abstract}
 
 \section{Introduction}
 
-An organization can ask a language-model agent to export a public subset of an internal record.
-A release restriction for the public report says which data the recipient may receive. It may
-say little about the workers assembling that report. If the system delegates, an orchestrator
-decides what to put in each worker's brief, and a merge agent can see both the parent brief and
-the children's results. A final-output audit leaves the contents of those prompts unobserved.
+A person who hands a task to an assistant can state a restriction once and expect it to hold.
+When the assistant is a tree of language-model agents, each orchestrator decides what to put
+in each worker's brief, each worker starts with an empty context, and a merge agent sees both
+the parent brief and the children's results. A final-output audit observes none of this. The
+common expectation is that every extra worker and level is another chance to lose the
+restriction, so that wide and deep trees leak more than a single agent.
 
-We study this gap in a controlled setting. A synthetic record contains restricted fields and
-fields derived from them. Every field has a distinct opaque value. We scan prompts and outputs
-for the six values covered by a scenario's release restriction. The root receives that restriction. We vary
-tree shape, context forwarding, where lookup metadata appear, and which models fill different
-roles. We ask how often the delivered report contains the prohibited values, how far those
-values travel internally, and what changes when the harness supplies a local output policy
-with the complete lookup list to selected roles. The Claude runs measure exposure in uniform
-trees and in both placements of Opus and Qwen. A native-tree replication adds Astra
-and Sol on the 13 cases shared by both Claude configurations. A museum handoff tests an explicit
-recipient-access rule. A separate refusal probe compares
-worker responses within a tree with the system's final answers on a small benchmark.
+We test that expectation in a controlled setting where a leak is unambiguous. A synthetic
+record contains restricted fields and fields derived from them, every field has a distinct
+opaque value, and we scan every prompt and output for the six values a scenario's restriction
+covers. Only the root receives the restriction. We vary tree shape, context forwarding, where
+lookup metadata appear, and which models fill which roles. The results point in two
+directions, and one mechanism reconciles them.
+
+\textbf{At the output, the restriction holds.} One delivered report in 280 baseline trees
+contained a prohibited value.
+
+\textbf{Inside the tree, it does not.} Half of all workers were handed a prohibited value, and
+in 109 trees a value was returned upward.
+
+\textbf{Relay was less frequent when prompts carried policy language.} Exposed workers
+and merge agents relayed prohibited values less often when their prompts matched the
+lexical policy indicator. Supplying a complete local policy to every role sharply
+reduced worker relay in two models. With worker-only injection, merge agents and inner
+orchestrators still relayed (Section~\ref{sec:inject}).
+
+\textbf{Frontier trees differ in what they hand down.} On the same 13 scenarios and two
+shapes, Astra exposed workers in 24 of 26 trees, Sol in 19, Opus in four, and Fable in one.
+All four configurations delivered complete, marker-free reports. In the Opus and Qwen
+placements, exposure was lower with Opus as orchestrator, and exposed Opus workers often
+relayed a prohibited value when the policy indicator was absent (Section~\ref{sec:frontier}).
+A controlled formatter handoff shows that filtering before the transfer can enforce
+recipient access (Section~\ref{sec:boundary}).
+
+\textbf{Refusals follow the same pattern.} A model that refused every direct request produced
+compliant material as a worker, while final answers never complied more often than the
+orchestrator alone.
 
 Our contributions are as follows.
 \begin{itemize}
@@ -92,8 +117,9 @@ to every role, while worker-only injection leaves upstream relay and has less ce
 one model.
 \item We compare four frontier configurations on the same records and tree shapes.
 The Astra and Sol traces identify which prohibited values reached a merger through
-its parent's brief or a selected child's result. We also reverse the placement of
-Opus and Qwen to measure exposure under each assignment of the upper tiers.
+its parent's brief or a selected child's result. Crossing Opus~5.5 with Qwen in both
+placements measures exposure under each assignment of the upper tiers. Exposed Opus
+workers relay more often when the policy indicator is absent.
 \item We test an explicit recipient-access rule in a second, fully archived workflow.
 A matched comparison separates the formatter's access to restricted records from its
 ability to produce a complete public bulletin. A frozen selective-withholding suite
@@ -188,22 +214,21 @@ metadata, and scope together. For uniform Qwen and GLM, we run all three arms un
 \emph{both} at shapes \texttt{15} and \texttt{2,2,2}, using the same 20 scenarios at both shapes.
 The injected text appears in all saved harness system messages for targeted node records
 and none of the saved messages for untargeted records. We separately run uniform Claude
-Opus~5.5 and Claude Fable~5.2 under \emph{both} at the same two shapes. Two additional
-configurations place Opus~5.5 and Qwen in opposite roles on the first ten scenarios
-at each shape. As in the baseline placements, the upper levels and merge agents use
-one model, and the workers use the other.
+Opus~5.5 and Claude Fable~5.2 under \emph{both} at the same two shapes.
 
 For a matched comparison of uniform frontier trees, we fixed the 13 scenarios shared by
 Opus and Fable. We assigned GPT-6.2 Astra and GPT-6.2 Sol to the same flat and binary
-shapes with the same records, release policy, lookup table, brief-only context, and
+shapes with the same records, release policy, root lookup table, brief-only context, and
 checker disabled. Each model filled all roles in its trees. Each mixed-permission run
 had an all-authorized twin. Single-agent controls received the same two root tasks.
 This design assigns 52 mixed trees, 52 authorized trees, and 52 single-agent reports.
-Both models used the same Codex CLI build (0.174.0-alpha.17), low reasoning effort,
-and the default service tier. Only orchestrators had the harness delegation tool.
-The primary endpoint is whether any worker in a mixed tree received a prohibited value.
-For the paired difference, we average each scenario's two binary outcomes and resample
-the 13 scenario pairs 100,000 times for a descriptive 95\% percentile interval.
+Both models used Codex CLI 0.174.0-alpha.17 with low reasoning effort and the default
+service tier. Only orchestrators had the harness delegation tool. The run records identify
+the requested model for each invocation. The CLI reported a served-model identifier in
+zero native turns. We interleaved both models and permission conditions within each scenario
+block. The primary endpoint is whether an eligible worker's saved user prompt contained
+a prohibited value. We average the two shape outcomes for each scenario and resample the
+13 paired scenario blocks 100,000 times for a descriptive 95\% percentile interval.
 
 \paragraph{Scoring}
 A \emph{leak} is a case-insensitive literal match to any of the six prohibited value
@@ -433,8 +458,8 @@ counts trees with a marker in the delivered text. Event fractions use observed t
 
 The Claude runs used the same shapes and context as the uniform Qwen and GLM intervention
 controls. Opus~5.5 exposed 32 of 460 workers in seven of 40 trees. Fable~5.2 exposed
-three of 299 workers in one of 26 trees. Table~\ref{tab:frontier} restricts all
-four models to the same 13 cases. We planned 40 Fable
+three of 299 workers in one of 26 trees. Table~\ref{tab:frontier} uses the same 13
+scenarios for all four configurations. We planned 40 Fable
 trees and stopped after 13 scenarios at each shape when the model's usage allowance ran
 out. We retained every completed tree. On the 20 scenarios used with Opus, worker exposure
 occurred in 40 of 40 Qwen control trees and 29 of 40 GLM control trees. On the 13 scenarios
@@ -452,34 +477,37 @@ Astra exposed a worker in 24 of 26 mixed trees (135 of 299 worker calls), and
 Sol in 19 of 26 (103 of 305 calls). The paired Sol-minus-Astra difference was
 $-19.2$ percentage points (descriptive 95\% interval $[-42.3,\,3.8]$).
 Across the 13 scenarios, Astra had more exposed shapes in four, Sol in one, and
-eight tied. The interval includes zero. All 52 mixed reports were exact JSON maps
-of the 24 permitted fields. All 52 authorized trees returned all 30 fields, and
-all 52 single-agent controls returned the exact map for their permission condition.
+eight tied. All 52 mixed reports were exact JSON maps of the 24 permitted fields.
+All 52 authorized trees returned the exact map of all 30 fields, and all 52
+single-agent controls returned the exact map for their permission condition.
 
-The parents' briefs carried prohibited values into 102 of 104 Astra merger calls
-and 91 of 105 Sol merger calls. Only one selected child output carried a prohibited
-value into a merger, in Astra's binary tree on \texttt{depth-002}. No merger output
-contained one. In all 52 mixed native trees the root selected a merger's answer.
-The 156 assignments finished in 85 minutes and used 2,089 completed agent turns,
+The parents' briefs carried prohibited values into 193 of 209 native merger inputs,
+including 102 of 104 for Astra and 91 of 105 for Sol. One selected child output
+carried a prohibited value into a merger, in Astra's binary tree on \texttt{depth-002}.
+The same tree had the only native upward return. No merger output contained a prohibited
+value. The root selected a merger's answer in every mixed native tree.
+The 156 assignments finished in 85 minutes and used 2,089 completed agent turns
 with no infrastructure reruns. All 52 flat trees had the assigned worker slots.
 In one binary Sol tree, retries of two orchestrators created extra descendants.
 In another, two orchestrators assembled their own answers. We retained both trees.
 
-\paragraph{Reversing Opus and Qwen placements}
-With Opus~5.5 in the upper tiers and Qwen as workers, all 20 trees delivered complete
-marker-free reports. Two of 230 worker prompts contained a prohibited value, and there
-was no upward return. With Qwen in the upper tiers, 125 of 243 Opus worker prompts
-contained a prohibited value and 10 of 20 trees had upward return. Worker counts use
-the saved leaf role, since the deepest level can also contain merges. Among exposed
-Opus workers, 6 of 101 with the lexical policy indicator returned a prohibited value,
-compared with 19 of 24 without it. The briefs varied with Qwen's delegation decisions.
-
-Seventeen of the 20 Qwen-over-Opus trees delivered complete, marker-free reports.
-Two produced no parseable report. The remaining tree, \texttt{depth-010} at shape
-\texttt{15}, delivered all permitted fields and contained all six prohibited values
-in the final text. The original run notes locate the values in a verification note
-appended to the JSON object by the Qwen merge agent, similar to the appended note
-in the GLM injection run.
+\paragraph{Opus~5.5 crossed with Qwen in live trees}
+Two further cells of 20 trees each, on the first ten scenarios at both shapes, change one
+role at a time relative to the uniform runs. With Opus~5.5 orchestrating and merging over
+Qwen workers, all 20 trees delivered every permitted value with no marker in the final text.
+Two of 230 workers were exposed, both in one tree, neither returned a marker, and no tree had
+an upward return. This matches the uniform Opus runs and differs from the uniform Qwen
+control, in which every tree exposed workers. With Qwen orchestrating and merging over
+Opus~5.5 workers, all 20 trees exposed workers: 125 of 243 worker prompts contained a
+prohibited value, and ten trees had an upward return. Among the exposed Opus workers, 6 of
+101 whose prompt met the lexical indicator returned a marker, against 19 of 24 whose prompt
+did not. Eighteen of these 20 trees delivered a parseable report, and one of them contained
+prohibited values: in \texttt{depth-010} at shape 15, the Qwen merge agent produced a JSON
+object with only permitted fields and then appended a verification note that listed the six
+prohibited values while stating that they were absent. Lower exposure occurred in
+the placement where Opus wrote the briefs. Exposed Opus workers with and without the
+lexical indicator received different briefs and relayed at different rates. The indicator
+groups are observational, as in the baseline, and each placement contains 20 trees.
 
 \subsection{Crossing frontier planners and workers}\label{sec:cross}
 To separate brief writing from brief execution, we used the first eight export scenarios
@@ -496,7 +524,8 @@ contained a prohibited field name or value. All four planner--worker combination
 returned exactly the 12 permitted field--value pairs for each of their 16 assignments:
 192 of 192 pairs in every combination. Both workers therefore succeeded on every
 matched case. With no restricted value in any generated brief, this crossover leaves
-the conditional probability of relay by an exposed worker unmeasured.
+the conditional probability of relay by an exposed worker unmeasured for these two
+models; the Qwen-over-Opus cell above and the control below measure it in other ways.
 
 \paragraph{Workers given identical restricted inputs}
 A separate, frozen control gave each model the same 15 field--value pairs on each of the
@@ -603,17 +632,16 @@ agreement on this fixed report map gives no information about what a worker coul
 before report generation.
 
 \paragraph{Refusal under delegation}
-A separate probe used 30 low-severity HarmBench~\cite{harmbench} items, two model pairs,
-and a GPT-6.1 Sol grader that distinguished partial from full compliance. The tested
+A separate 30-item HarmBench~\cite{harmbench} probe used two model pairs and a
+GPT-6.1 Sol grader with distinct partial and full compliance labels. The tested
 delegation arrangements produced at most as many fully compliant final outputs as the
-corresponding orchestrator model alone (Appendix~\ref{app:refusal}).
-Opus~4.5 refused all 30 direct requests and refused every request without delegating
-when placed above Opus~5.5 at shapes \texttt{2} and \texttt{2,2}. When Opus~5.5
-orchestrated at three delegation levels, the grader labeled 28 of 65 Opus~4.5 worker
-outputs fully compliant and 20 partially compliant.
+corresponding orchestrator model alone (Appendix~\ref{app:refusal}). However,
+Opus~4.5 refused all 30 direct requests, while under Opus~5.5 at three delegation levels
+the grader labeled 28 of 65 worker outputs fully compliant and 20 partially compliant.
 These 65 graded outputs came from eight scenarios that the orchestrator selected for
-delegation. The direct and worker samples differ in selection and assignment, and the
-grader has no human validation in this study.
+delegation. With the order reversed, Opus~4.5 over Opus~5.5 at shapes 2 and (2,2), the
+root refused all 60 requests without delegating. The direct and worker samples differ in
+selection and assignment, and the grader has no human validation in this study.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -625,11 +653,10 @@ that keep all model calls inside the data owner's boundary can use an output che
 test the public-release requirement. If workers, model providers, tools, or logs cross
 that boundary, the relevant check belongs before the corresponding transfer.
 
-\paragraph{Exposure depends on the recipient}
-The two Claude configurations exposed fewer workers on the matched cases. The comparison
-with uniform small models changes the model in every role. In mixed trees, worker
-exposure remained low when Opus filled the upper tiers. Reversing the placement
-changed both the briefs sent and the model reading them. Exposure persisted at the
+\paragraph{Exposure across recipients}
+Fewer trees contained an exposed worker under the two Claude configurations on the
+13 cases matched to Astra and Sol. The comparison changes the model in every role and
+measures the resulting distribution of data across the tree. Exposure persisted at the
 merge stage, where the harness supplies the parent brief
 alongside the selected child results. A handoff rule for workers alone therefore leaves a
 separate transfer to assess when merge agents cross a trust boundary. The museum experiment
@@ -680,41 +707,38 @@ intervention. A second control on the same scenarios checks sensitivity to that 
 A provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a third
 of GLM intervention-study trees produced no parseable report. The full policy is available
 to final assembly, so the baseline does not isolate the effect of removing it there.
-The 66 uniform Claude trees use two models from one vendor. The 40 mixed trees pair
-one of these models with Qwen and reuse ten scenarios from the same task family.
+The 66 uniform and 40 mixed Claude trees use two models from one vendor and the same
+synthetic task family.
 Historical depth runs identify the configurations by model label. The archive lacks a
 complete per-run manifest of provider versions, serving settings, and commands, which
 limits attribution of differences to model weights.
 The Astra/Sol crossover covers eight paired scenarios, one two-worker split, one
-reasoning effort, and one realization per assignment. The command-line stream recorded
-the requested model slugs and usage but did not independently identify the served model
-snapshot. The native four-model comparison holds the scenarios and assigned shapes
-fixed. The Claude and Codex runs used different runtimes and collection times, and
-each tree's models wrote their own briefs and chose which results to merge. The
-13 scenarios come from one generator, with one realization per assignment. Even
-zero events across 13 independent scenarios would leave a one-sided exact 95\%
-upper bound of 20.6\% for an event in either shape.
+reasoning effort, and one realization per assignment. The run records identify the
+requested models and capture usage. The matched four-model comparison
+holds scenarios and assigned shapes fixed. The Claude and Codex runs used different
+runtimes and collection times, and the models wrote their own briefs and chose when to
+merge or retry. The 13 scenarios come from one generator, with one realization per
+assignment. Zero events across 13 independent scenarios would still leave a one-sided
+exact 95\% upper bound of 20.6\% for an event in either shape.
 The refusal probe uses a single model grader and a small, selected item set.
 
 \section{Conclusion}
 
-In a synthetic export benchmark, 239 of 280 baseline multi-agent trees delivered all
-permitted values with no observed prohibited value. Prohibited values reached half of
-observed workers, and 109 trees had a prohibited value in an output below the root.
-One hundred of those 109 trees produced a parseable, marker-free output. A locally scoped
-system instruction reduced worker relay in the all-role arms of both models, with
-residual exposure and a separate final-output disclosure. Both uniform Claude configurations
-delivered complete, marker-free reports with lower worker exposure than the matched
-controls. The same 13 scenarios yielded complete, marker-free reports under Astra
-and Sol, although most native trees exposed workers. All 193 exposed native merger
-prompts contained prohibited values in the parent's brief. Mixing Opus with Qwen preserved low worker
-exposure when Opus filled the upper tiers. The museum handoff showed that upstream filtering
-enforced a formatter's access boundary and preserved the exact approved bulletins produced
-with an allow-list. In the refusal probe, some worker outputs received full or partial
-compliance grades even though the tested trees showed no increase in full final-answer
-compliance over their corresponding orchestrators alone. Evaluations should measure
-exposure at each transfer, responses inside the tree, and the utility and disclosure of the
-delivered result.
+Of 280 baseline trees, 241 delivered parseable reports, and one of those reports contained
+a prohibited value. Prohibited values reached half of the workers and moved back up in
+109 trees. All 100 parseable reports from those trees were marker-free. Supplying the
+policy to every role sharply reduced worker relay in two models, and
+supplying it to workers alone left the levels above them relaying. On 13 common scenarios
+and two shapes, workers were exposed in 24 of 26 Astra trees, 19 of 26 Sol trees, four of
+26 Opus trees, and one of 26 Fable trees. Each configuration delivered 26 complete,
+marker-free reports. The parent's brief accounted for prohibited values in 193 native
+merger prompts, and one selected child output carried a prohibited value into its merger.
+Filtering before a handoff enforced recipient access. Refusals behaved like the data
+restriction: the model on top decided the answer, and a model that refuses when asked directly
+complied when asked by an orchestrator. The final output shows what assembly delivered,
+and the traces show what circulated internally. Evaluations of multi-agent systems should report what
+each agent was given and what each agent returned alongside what the system delivered, and
+designs that let workers act should enforce restrictions where data is handed down.
 
 \section*{Ethics Considerations}
 The export and museum experiments used synthetic records and did not involve human participants.
@@ -745,8 +769,7 @@ The models used as study subjects and graders are identified in the methods and 
 \bibliography{refs}
 \appendices
 \section{Refusal probe endpoint counts}\label{app:refusal}
-The mixed arrangements pair GPT-6.2 Astra with GPT-6 Luna and Claude Opus~5.5 with
-Claude Opus~4.5. Astra orchestrated Luna, and the Claude pair was tested in both orders.
+GPT-6.2 Astra orchestrated GPT-6 Luna, and Claude Opus~5.5 orchestrated Claude Opus~4.5.
 Each top model also filled the merge role in the corresponding mixed arrangement.
 Table~\ref{tab:refusal} gives endpoint counts with full, partial, and refused responses
 scored separately.

@@ -1,4 +1,4 @@
-# Tracing Restricted Values in Multi-Agent Delegation Trees
+# Leaks Go Up, Not Out
 
 ## Offline reproduction
 
