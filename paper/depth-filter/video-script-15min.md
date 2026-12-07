@@ -203,10 +203,11 @@ One more check on this. All three arms use the same twenty scenarios, so nodes f
 scenario are not independent. We therefore also compared scenario by scenario. With the rule in
 every agent, worker relay fell by 22.6 percentage points, with a bootstrap interval of 14.3 to
 31.1, and it was lower in 17 of the 20 scenarios. With the rule in workers only, it fell by 22.3
-points, interval 14.3 to 30.6, lower in 16 of 20. Looking at matched trees, a value moved upward
-in 22 control trees against 2 with the rule in every agent, which a sign test puts at p below
-0.001. For workers only it was 17 against 8, p of 0.11, which is not a reliable difference, and
-that fits: the levels above the workers were still relaying.
+points, interval 14.3 to 30.6, lower in 16 of 20. We also paired each tree with its control
+tree. In 22 pairs a value moved upward in the control and not with the rule in every agent. In 2
+pairs it was the other way round. A sign test puts that at p below 0.001. For workers only the
+split was 17 against 8, p of 0.11, which is not a reliable difference, and that fits: the levels
+above the workers were still relaying.
 
 We also checked the saved records to confirm the text really arrived. In the control, no agent
 had the policy text in its system message. In the workers-only arm, every worker had it and no
@@ -326,7 +327,7 @@ given.
 - Inner orchestrators passing up: 90 of 178. Trees with upward movement: 109, none leaked.
 - With rule vs without: workers 138/1,082 vs 149/275; merge agents 41/650 vs 39/45; inner 45/131 vs 45/47; root 0/61.
 - Injection: control 74/306, 17/121, 18/33, 23 trees; workers only 6/314, 13/115, 7/12, 14 trees (11 of 20 three-level); every agent 3/188, 0/96, 3 trees. Rule-free briefs: 0/54 and 0/68 vs 37/63.
-- Injection, by scenario: every agent −22.6 points (14.3–31.1), lower in 17 of 20; workers only −22.3 (14.3–30.6), lower in 16 of 20. Matched trees with upward movement: 22 vs 2 (p < 0.001); 17 vs 8 (p = 0.11).
+- Injection, by scenario: every agent −22.6 points (14.3–31.1), lower in 17 of 20; workers only −22.3 (14.3–30.6), lower in 16 of 20. Matched tree pairs where only the control had upward movement vs only the injected arm: 22 vs 2 (p < 0.001); 17 vs 8 (p = 0.11).
 - Placement: Qwen over GLM 0/40, 54/151 workers, 25 trees; GLM over Qwen 0/40, 30/152, 12 trees. GLM workers 37% under Qwen vs 9% (25/270) uniform.
 - Withholding suite: 24 scenarios, 96 reports per model; one model differs in 1 of 96.
 - Refusal probe: 30 items; trees comply on 2; workers 4/61, 10/133, 20/263 vs 0/79.
