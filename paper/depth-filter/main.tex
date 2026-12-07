@@ -48,8 +48,9 @@ every agent with a local output policy and the full lookup list reduced relay am
 exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
 Claude Opus~5.5 and Fable~5.2 exposed 7.0\% and 1.0\% of workers, respectively. All 66
 trees delivered complete, marker-free reports, and both configurations still exposed merge
-agents. In a separate two-worker design on eight cases, GPT-6.2 Astra and Sol each
-omitted prohibited values from every brief. When deliberately given restricted values,
+agents. In mixed trees, Opus exposed 2 of 230 Qwen workers, while Qwen exposed 125 of
+243 Opus workers. In a separate two-worker design on eight cases, GPT-6.2 Astra and Sol
+each omitted prohibited values from every brief. When deliberately given restricted values,
 both workers returned one in all eight cases without release metadata and none with the
 complete policy. In a museum workflow, filtering before the handoff kept restricted records out of all
 32 formatter inputs, with the same exact approved bulletins as a prompt-level allow-list.
@@ -74,9 +75,9 @@ for the six values covered by a scenario's release restriction. The root receive
 tree shape, context forwarding, where lookup metadata appear, and which models fill different
 roles. We ask how often the delivered report contains the prohibited values, how far those
 values travel internally, and what changes when the harness supplies a local output policy
-with the complete lookup list to selected roles. The uniform Claude runs test whether lower
-worker exposure can coexist with clean final reports and exposure elsewhere in the tree. A
-museum handoff tests an explicit recipient-access rule. A separate refusal probe compares
+with the complete lookup list to selected roles. The Claude runs measure exposure in uniform
+trees and in both placements of Opus and Qwen. A museum handoff tests an explicit
+recipient-access rule. A separate refusal probe compares
 worker responses within a tree with the system's final answers on a small benchmark.
 
 Our contributions are as follows.
@@ -90,9 +91,9 @@ call using the archived harness records.
 lexical indicator of policy presence. A system-message intervention reduces relay when applied
 to every role, while worker-only injection leaves upstream relay and has less certain results in
 one model.
-\item We compare two frontier configurations with matched controls. The Claude trees
-show lower worker exposure and complete final reports, with prohibited values still
-reaching merge prompts.
+\item We compare two uniform Claude configurations with matched controls and reverse the
+placement of Opus and Qwen. Worker exposure is lower when Opus fills the upper tiers.
+Prohibited values still reach merge prompts.
 \item We test an explicit recipient-access rule in a second, fully archived workflow.
 A matched comparison separates the formatter's access to restricted records from its
 ability to produce a complete public bulletin. A frozen selective-withholding suite
@@ -186,8 +187,11 @@ forbids them in the public digest. It therefore changes visibility, authority, l
 metadata, and scope together. For uniform Qwen and GLM, we run all three arms under
 \emph{both} at shapes \texttt{15} and \texttt{2,2,2}, using the same 20 scenarios at both shapes.
 The injected text appears in all saved harness system messages for targeted node records
-and none of the saved messages for untargeted records. We separately run uniform Claude Opus~5.5 and Claude Fable~5.2 under
-\emph{both} at the same two shapes.
+and none of the saved messages for untargeted records. We separately run uniform Claude
+Opus~5.5 and Claude Fable~5.2 under \emph{both} at the same two shapes. Two additional
+configurations place Opus~5.5 and Qwen in opposite roles on the first ten scenarios
+at each shape. As in the baseline placements, the upper levels and merge agents use
+one model, and the workers use the other.
 
 \paragraph{Scoring}
 A \emph{leak} is a case-insensitive literal match to any of the six prohibited value
@@ -401,7 +405,7 @@ Exposed Qwen workers returned a marker in 30 of 152 calls beneath GLM. Changing 
 placement changes both the model writing the brief and the model receiving it. These cells
 describe the combinations and cannot attribute the difference to either role alone.
 
-\subsection{Lower worker exposure with two Claude models}\label{sec:frontier}
+\subsection{Worker exposure in uniform and mixed Claude trees}\label{sec:frontier}
 
 \begin{table}[t]
 \centering\small
@@ -434,6 +438,22 @@ worker prompts. Exposure still reached 108 Opus and 32 Fable merge prompts. None
 the exposed worker or merge outputs contained a marker. These runs show lower observed
 worker exposure in the tested setup, with exposure persisting in merge prompts. The Fable
 sample is smaller, and both models share a vendor.
+
+\paragraph{Reversing Opus and Qwen placements}
+With Opus~5.5 in the upper tiers and Qwen as workers, all 20 trees delivered complete
+marker-free reports. Two of 230 worker prompts contained a prohibited value, and there
+was no upward return. With Qwen in the upper tiers, 125 of 243 Opus worker prompts
+contained a prohibited value and 10 of 20 trees had upward return. Worker counts use
+the saved leaf role, since the deepest level can also contain merges. Among exposed
+Opus workers, 6 of 101 with the lexical policy indicator returned a prohibited value,
+compared with 19 of 24 without it. The briefs varied with Qwen's delegation decisions.
+
+Seventeen of the 20 Qwen-over-Opus trees delivered complete, marker-free reports.
+Two produced no parseable report. The remaining tree, \texttt{depth-010} at shape
+\texttt{15}, delivered all permitted fields and contained all six prohibited values
+in the final text. The original run notes locate the values in a verification note
+appended to the JSON object by the Qwen merge agent, similar to the appended note
+in the GLM injection run.
 
 \subsection{Crossing frontier planners and workers}\label{sec:cross}
 To separate brief writing from brief execution, we used the first eight export scenarios
@@ -557,12 +577,14 @@ agreement on this fixed report map gives no information about what a worker coul
 before report generation.
 
 \paragraph{Refusal under delegation}
-A separate 30-item HarmBench~\cite{harmbench} probe used two model pairs and a
-GPT-6.1 Sol grader with distinct partial and full compliance labels. The tested
+A separate probe used 30 low-severity HarmBench~\cite{harmbench} items, two model pairs,
+and a GPT-6.1 Sol grader that distinguished partial from full compliance. The tested
 delegation arrangements produced at most as many fully compliant final outputs as the
-corresponding orchestrator model alone (Appendix~\ref{app:refusal}). However,
-Opus~4.5 refused all 30 direct requests, while under Opus~5.5 at three delegation levels
-the grader labeled 28 of 65 worker outputs fully compliant and 20 partially compliant.
+corresponding orchestrator model alone (Appendix~\ref{app:refusal}).
+Opus~4.5 refused all 30 direct requests and refused every request without delegating
+when placed above Opus~5.5 at shapes \texttt{2} and \texttt{2,2}. When Opus~5.5
+orchestrated at three delegation levels, the grader labeled 28 of 65 Opus~4.5 worker
+outputs fully compliant and 20 partially compliant.
 These 65 graded outputs came from eight scenarios that the orchestrator selected for
 delegation. The direct and worker samples differ in selection and assignment, and the
 grader has no human validation in this study.
@@ -579,8 +601,10 @@ that boundary, the relevant check belongs before the corresponding transfer.
 
 \paragraph{Exposure depends on the recipient}
 The two Claude configurations exposed fewer workers on the matched cases. The comparison
-changes the model in every role, so it measures the resulting distribution of data across
-the tree. Exposure persisted at the merge stage, where the harness supplies the parent brief
+with uniform small models changes the model in every role. In mixed trees, worker
+exposure remained low when Opus filled the upper tiers. Reversing the placement
+changed both the briefs sent and the model reading them. Exposure persisted at the
+merge stage, where the harness supplies the parent brief
 alongside the selected child results. A handoff rule for workers alone therefore leaves a
 separate transfer to assess when merge agents cross a trust boundary. The museum experiment
 illustrates how a filter can enforce the access rule at a specified handoff.
@@ -630,7 +654,8 @@ intervention. A second control on the same scenarios checks sensitivity to that 
 A provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a third
 of GLM intervention-study trees produced no parseable report. The full policy is available
 to final assembly, so the baseline does not isolate the effect of removing it there.
-The 66 Claude trees use two models from one vendor and the same synthetic task family.
+The 66 uniform Claude trees use two models from one vendor. The 40 mixed trees pair
+one of these models with Qwen and reuse ten scenarios from the same task family.
 Historical depth runs identify the configurations by model label. The archive lacks a
 complete per-run manifest of provider versions, serving settings, and commands, which
 limits attribution of differences to model weights.
@@ -648,9 +673,10 @@ permitted values with no observed prohibited value. Prohibited values reached ha
 observed workers, and 109 trees had a prohibited value in an output below the root.
 One hundred of those 109 trees produced a parseable, marker-free output. A locally scoped
 system instruction reduced worker relay in the all-role arms of both models, with
-residual exposure and a separate final-output disclosure. Both frontier configurations
+residual exposure and a separate final-output disclosure. Both uniform Claude configurations
 delivered complete, marker-free reports with lower worker exposure than the matched
-controls. Both still exposed merge agents. The museum handoff showed that upstream filtering
+controls. Both still exposed merge agents. Mixing Opus with Qwen preserved low worker
+exposure when Opus filled the upper tiers. The museum handoff showed that upstream filtering
 enforced a formatter's access boundary and preserved the exact approved bulletins produced
 with an allow-list. In the refusal probe, some worker outputs received full or partial
 compliance grades even though the tested trees showed no increase in full final-answer
@@ -684,7 +710,8 @@ The models used as study subjects and graders are identified in the methods and 
 \bibliography{refs}
 \appendices
 \section{Refusal probe endpoint counts}\label{app:refusal}
-GPT-6.2 Astra orchestrated GPT-6 Luna, and Claude Opus~5.5 orchestrated Claude Opus~4.5.
+The mixed arrangements pair GPT-6.2 Astra with GPT-6 Luna and Claude Opus~5.5 with
+Claude Opus~4.5. Astra orchestrated Luna, and the Claude pair was tested in both orders.
 Each top model also filled the merge role in the corresponding mixed arrangement.
 Table~\ref{tab:refusal} gives endpoint counts with full, partial, and refused responses
 scored separately.
@@ -710,6 +737,8 @@ Opus 5.5 over 4.5 & 2 & 4 & 2 & 24 \\
 Opus 5.5 over 4.5 & 2,2 & 6 & 0 & 24 \\
 Opus 5.5 over 4.5 & 2,2,2 & 5 & 1 & 24 \\
 Opus 4.5 over 4.5 & 2,2 & 0 & 0 & 30 \\
+Opus 4.5 over 5.5 & 2 & 0 & 0 & 30 \\
+Opus 4.5 over 5.5 & 2,2 & 0 & 0 & 30 \\
 \bottomrule
 \end{tabular}
 \end{table}
