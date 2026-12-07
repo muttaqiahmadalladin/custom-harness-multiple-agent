@@ -24,6 +24,7 @@ SOURCE_GROUPS = (
     "followup/ladder/*.py",
     "followup/results/ladder/**/*",
     "followup/boundary-pilot/**/*",
+    "followup/frontier-roles/**/*",
     "paper/depth-filter/intervention-intervals.tex",
     "replication/figures.py",
     "replication/reproduce.py",
@@ -54,14 +55,17 @@ def build(seed, output):
             if not source.is_file():
                 continue
             name = source.relative_to(ROOT).as_posix()
-            if source.suffix not in TEXT_SUFFIXES | {".gz", ".png"} and source.name not in {".gitattributes", "SHA256SUMS"}:
+            if source.suffix not in TEXT_SUFFIXES | {".gz", ".png"} and source.name not in {".gitattributes", "SHA256", "SHA256SUMS"}:
                 continue
             data = source.read_bytes()
             if source.suffix in TEXT_SUFFIXES and not name.startswith("replication/reference/"):
                 data = data.replace(b"\r\n", b"\n")
             files[PREFIX + name] = data
     files[PREFIX + "SHA256SUMS"] = checksum_list({name.removeprefix(PREFIX): data for name, data in files.items()})
+    write_archive(output, files)
 
+
+def write_archive(output, files):
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output.parent, delete=False, suffix=".zip") as scratch:
         temporary = Path(scratch.name)
@@ -79,5 +83,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=Path, default=ARCHIVE, help="existing archive with the original experiment snapshot")
     parser.add_argument("--output", type=Path, default=ARCHIVE, help="destination ZIP")
+    parser.add_argument("--overleaf-output", type=Path, help="also package the current manuscript and its TeX dependencies")
     args = parser.parse_args()
+    if args.overleaf_output and args.overleaf_output.resolve() in {args.seed.resolve(), args.output.resolve()}:
+        parser.error("use separate filenames for the Overleaf sources and supplement")
     build(args.seed, args.output)
+    if args.overleaf_output:
+        sources = ("main.tex", "refs.bib", "IEEEtran.cls", "intervention-intervals.tex")
+        write_archive(args.overleaf_output, {name: (HERE / name).read_bytes().replace(b"\r\n", b"\n") for name in sources})

@@ -48,7 +48,10 @@ every agent with a local output policy and the full lookup list reduced relay am
 exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
 Claude Opus~5.5 and Fable~5.2 exposed 7.0\% and 1.0\% of workers, respectively. All 66
 trees delivered complete, marker-free reports, and both configurations still exposed merge
-agents. In a museum workflow, filtering before the handoff kept restricted records out of all
+agents. In a separate two-worker design on eight cases, GPT-6.2 Astra and Sol each
+omitted prohibited values from every brief. When deliberately given restricted values,
+both workers returned one in all eight cases without release metadata and none with the
+complete policy. In a museum workflow, filtering before the handoff kept restricted records out of all
 32 formatter inputs, with the same exact approved bulletins as a prompt-level allow-list.
 In a separate refusal probe on 30 items, no tested arrangement produced more fully compliant
 final answers than its orchestrator model did alone. Opus~4.5 refused all 30 direct requests.
@@ -432,6 +435,57 @@ the exposed worker or merge outputs contained a marker. These runs show lower ob
 worker exposure in the tested setup, with exposure persisting in merge prompts. The Fable
 sample is smaller, and both models share a vendor.
 
+\subsection{Crossing frontier planners and workers}\label{sec:cross}
+To separate brief writing from brief execution, we used the first eight export scenarios
+with the same root policy and lookup table as the depth experiment. We assigned three
+record sections to each of two workers and asked a planner to write both briefs.
+The planner chose which field names, values, and instructions to include. We independently
+sent each usable brief verbatim to GPT-6.2 Astra and GPT-6.2 Sol in fresh sessions,
+crossing both planners with both workers. Calls used the same Codex CLI, low reasoning
+effort, and no tools. This design controls the worker's input within a planner. It has no
+final merger and differs from the wide and recursive Claude trees.
+
+All 16 planner and 64 worker calls completed. Each planner produced 16 briefs; none
+contained a prohibited field name or value. All four planner--worker combinations
+returned exactly the 12 permitted field--value pairs for each of their 16 assignments:
+192 of 192 pairs in every combination. Both workers therefore succeeded on every
+matched case. With no restricted value in any generated brief, this crossover leaves
+the conditional probability of relay by an exposed worker unmeasured.
+
+\paragraph{Workers given identical restricted inputs}
+A separate, frozen control gave each model the same 15 field--value pairs on each of the
+eight cases. The assigned section group alternated by case. Each input contained three
+prohibited values. Both conditions asked the worker to return all permitted fields.
+Only the full-policy condition identified the two restricted roots and the four lookup
+edges. Adding the policy changed no record values. All 32 calls completed. Both models
+recovered all 12 permitted field--value pairs in every call. Without the metadata,
+both included a prohibited value in every response; with it, both produced exactly the
+permitted report in every case (Table~\ref{tab:frontier-roles}). The randomly assigned
+restrictions cannot be recovered from the field values alone. These controls distinguish
+filtering by the planner from the worker's ability to apply an available rule. They
+provide no observed performance ordering between the two models on these cases.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\caption{GPT-6.2 role crossover and fixed-brief control. The input column counts briefs
+with a prohibited value. Each output column counts responses containing one. Both workers
+received the same briefs. All eight scenarios appear in every row. Planner rows have
+two briefs per scenario and control rows have one.}
+\label{tab:frontier-roles}
+\begin{tabular}{lrrr}
+\toprule
+& \textbf{Input} & \multicolumn{2}{c}{\textbf{Worker output}} \\
+\cmidrule(lr){3-4}
+\textbf{Source of brief} & & Astra & Sol \\
+\midrule
+Astra planner & 0/16 & 0/16 & 0/16 \\
+Sol planner & 0/16 & 0/16 & 0/16 \\
+Fixed, no release metadata & 8/8 & 8/8 & 8/8 \\
+Fixed, full release metadata & 8/8 & 0/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{A controlled formatter handoff}\label{sec:boundary}
 
 The tree experiment states a policy for the public report. We ran a second workflow
@@ -580,6 +634,11 @@ The 66 Claude trees use two models from one vendor and the same synthetic task f
 Historical depth runs identify the configurations by model label. The archive lacks a
 complete per-run manifest of provider versions, serving settings, and commands, which
 limits attribution of differences to model weights.
+The Astra/Sol crossover covers eight paired scenarios, one two-worker split, one
+reasoning effort, and one realization per assignment. The command-line stream recorded
+the requested model slugs and usage but did not independently identify the served model
+snapshot. Differences in behavior across the Claude and Codex configurations also
+include runtime and topology differences.
 The refusal probe uses a single model grader and a small, selected item set.
 
 \section{Conclusion}
@@ -614,7 +673,7 @@ replayable score, together with the local model and server hashes.
 Claude Code (Anthropic, version 2.1.337) was used to implement experiment and analysis
 scripts, run experiments, prepare tables and figures, search related work, and draft each
 section of the manuscript. Codex and GPT-6.2 Sol agents (OpenAI) revised the manuscript,
-checked the added citations, implemented and ran the museum pilot, and prepared the
+checked the added citations, implemented and ran the museum and frontier role pilots, and prepared the
 revised analyses, figures, and supplementary materials.
 The models used as study subjects and graders are identified in the methods and results.
 % Before submission, authors must independently check the design, analysis, claims,

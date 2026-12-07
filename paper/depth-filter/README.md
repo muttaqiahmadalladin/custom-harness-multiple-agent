@@ -22,6 +22,7 @@ tectonic paper/depth-filter/main.tex
 - `node followup/depth/scenario-analysis.mjs` reproduces the scenario-level comparisons. `node followup/depth/figure.mjs` then regenerates the two-panel intervention figure for the manuscript.
 - The rule-injection results use `stress-qwen-hardest`, `inject-qwen-leaf`, `inject-qwen-all`, the repeat `inject2-qwen-control`, and the three `inject2-glm-*` arms. `inject-check.json` records the marker counts from the saved harness system messages. `mechanism-trees.jsonl` is the source for paired-scenario analyses.
 - The frontier rows are `frontier-opus55-both.rows.jsonl` and `frontier-fable52-both.rows.jsonl`. The selective-withholding ladder uses `followup/results/ladder/*/analysis/summary.md` and `followup/lineage/RESULTS.md`.
+- The Astra/Sol planner--worker crossover and fixed-exposure control are under [frontier-roles](../../followup/frontier-roles/). Their two frozen protocols distinguish what planners shared from how workers answered when they saw a restricted value.
 - The museum handoff experiment is in `followup/boundary-pilot/`. The folder contains the frozen protocol, all 96 model requests and responses, case-level scores, and the offline replay command.
 - The refusal probe score files are `followup/results/refusal/rows.jsonl` and `rows.claude.jsonl`.
 
@@ -30,7 +31,7 @@ tectonic paper/depth-filter/main.tex
 Run from the repository root with Python 3.10 or newer.
 
 ```sh
-python paper/depth-filter/build-supplement.py
+python paper/depth-filter/build-supplement.py --overleaf-output paper/depth-filter/overleaf-source.zip
 ```
 
 The builder takes `supplementary.zip` as its seed and refreshes the reviewer guide, analysis code, and archived study data from the working tree. The seed preserves the historical harness and its example messages byte for byte. `--seed` selects an earlier copy of the archive and `--output` writes a separate archive. The file order and timestamps are fixed, and the build writes a SHA-256 manifest. Use the reviewer guide for commands that work from a clean extraction.
