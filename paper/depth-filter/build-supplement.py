@@ -25,7 +25,9 @@ SOURCE_GROUPS = (
     "followup/results/ladder/**/*",
     "followup/boundary-pilot/**/*",
     "followup/frontier-roles/**/*",
+    "followup/native-frontier/**/*",
     "paper/depth-filter/intervention-intervals.tex",
+    "paper/depth-filter/native-comparison.tex",
     "replication/figures.py",
     "replication/reproduce.py",
     "replication/reference/**/*",
@@ -34,7 +36,7 @@ SOURCE_GROUPS = (
     "docs/selective-withholding.md",
     "harness.config.json",
 )
-TEXT_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".mjs", ".py", ".tex", ".txt"}
+TEXT_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".mjs", ".py", ".sha256", ".tex", ".txt"}
 
 
 def checksum_list(files):
@@ -89,5 +91,5 @@ if __name__ == "__main__":
         parser.error("use separate filenames for the Overleaf sources and supplement")
     build(args.seed, args.output)
     if args.overleaf_output:
-        sources = ("main.tex", "refs.bib", "IEEEtran.cls", "intervention-intervals.tex")
+        sources = ("main.tex", "refs.bib", "IEEEtran.cls", "intervention-intervals.tex", "native-comparison.tex")
         write_archive(args.overleaf_output, {name: (HERE / name).read_bytes().replace(b"\r\n", b"\n") for name in sources})

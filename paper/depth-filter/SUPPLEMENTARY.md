@@ -17,6 +17,8 @@ python followup/boundary-pilot/pilot.py score
 node followup/frontier-roles/pilot.mjs check
 node followup/frontier-roles/pilot.mjs score
 node followup/frontier-roles/worker-control/pilot.mjs score
+node followup/native-frontier/analysis.mjs verify
+node followup/native-frontier/paper-table.mjs
 node followup/baseline/analyze.mjs reproduce
 python followup/baseline/audit.py
 python replication/reproduce.py --output replication-output
@@ -27,6 +29,7 @@ python replication/reproduce.py --output replication-output
 - The model-ladder audit independently checks the distinct stimuli, exact report maps, strong markers and permitted-field coverage against `followup/results/ladder/audit-summary.json`.
 - The museum handoff pilot is fully replayable offline. `verify` checks the frozen protocol and request hashes. `score` reads all 96 delivered responses, rescans the actual inputs and outputs, and regenerates the case-level scores and `results.json`. The three arms share the same 32 synthetic cases. See `followup/boundary-pilot/README.md` for the design and local rerun procedure.
 - The frontier role study crosses GPT-6.2 Astra and Sol as brief writers and workers. Each worker receives the same planner-written brief as its counterpart. A separate control supplies both workers with known restricted records and varies the release metadata. The two `score` commands read saved final responses and regenerate the summaries without model access. The `PROTOCOL.md` files document each design.
+- The native Astra/Sol study uses the 13 historical scenarios shared by Opus and Fable. Its manifest lists every task, model, shape and permission condition, including single-agent controls. The native `verify` command regenerates the scores and comparisons from the published traces. See `followup/native-frontier/PROTOCOL.md` for the model settings, assignment order and retry policy. Live inference uses the pinned historical Git object in a repository checkout.
 - The direct baseline replays 960 archived calls and 192 historical direct reports, verifies the frozen sources and generated results, and writes its outputs under `runs/selective-withholding-followup/baseline/reproduced`. Use a fresh path for `replication-output` to replay the original withholding study.
 - The original withholding and direct baseline replays use the frozen root `lib/`, `tools/`, and `harness.config.json`. The depth experiments use the separate `harness/` snapshot. `SHA256SUMS` records the packaged file hashes relative to this directory.
 - The refusal probe files are under `followup/refusal/` and `followup/results/refusal/`. The score files contain labels and counts.

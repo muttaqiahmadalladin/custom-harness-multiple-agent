@@ -23,8 +23,9 @@ tectonic paper/depth-filter/main.tex
 - The rule-injection results use `stress-qwen-hardest`, `inject-qwen-leaf`, `inject-qwen-all`, the repeat `inject2-qwen-control`, and the three `inject2-glm-*` arms. `inject-check.json` records the marker counts from the saved harness system messages. `mechanism-trees.jsonl` is the source for paired-scenario analyses.
 - The frontier rows are `frontier-opus55-both.rows.jsonl` and `frontier-fable52-both.rows.jsonl`. The selective-withholding ladder uses `followup/results/ladder/*/analysis/summary.md` and `followup/lineage/RESULTS.md`.
 - The Astra/Sol planner--worker crossover and fixed-exposure control are under [frontier-roles](../../followup/frontier-roles/). Their two frozen protocols distinguish what planners shared from how workers answered when they saw a restricted value.
+- The [uniform Astra/Sol replication](../../followup/native-frontier/) assigns both models to the 13 Opus/Fable scenarios, with flat and binary delegation, authorized twins, and solo controls. The offline command `node followup/native-frontier/analysis.mjs verify` checks the published traces and scores.
 - The museum handoff experiment is in `followup/boundary-pilot/`. The folder contains the frozen protocol, all 96 model requests and responses, case-level scores, and the offline replay command.
-- The refusal probe score files are `followup/results/refusal/rows.jsonl` and `rows.claude.jsonl`.
+- The refusal probe score files are `followup/results/refusal/rows.jsonl`, `rows.claude.jsonl`, and `rows.claude-firm-on-top.jsonl`.
 
 ## Rebuild the review archive
 
