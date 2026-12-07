@@ -116,8 +116,10 @@ atomic instructions to sub-agents are less robust, and X-Teaming~\cite{xteaming}
 multi-turn attack across planning and verification agents. A recent
 systematisation~\cite{sok} argues that turn-local defences are insufficient because the harmful
 intent is organised across turns. Infection-style attacks spread a payload between
-agents~\cite{agentsmith,promptinfection}. These works study two-level or flat arrangements; none
-varies depth or follows a restriction node by node.
+agents~\cite{agentsmith,promptinfection}. Hagag et al.~\cite{archmatters} compare 13
+configurations that differ in agent roles, communication topology and memory, and find that
+attack success varies widely between them. These works study two-level or flat arrangements; to
+our knowledge none varies delegation depth, and none follows a restriction node by node.
 
 \paragraph{Confidentiality in agent systems}
 ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens} show that single models disclose
@@ -132,6 +134,8 @@ Our policy is a small information-flow rule in the sense of Denning~\cite{dennin
 derived from a restricted value is restricted. CaMeL~\cite{camel} enforces such rules outside
 the model at tool calls, and its multi-agent extension~\cite{camelstalk} shows that the
 guarantees do not compose when agents call agents unless provenance is carried explicitly.
+SafeFlow~\cite{safeflow} attaches labels to the root request and carries them along the
+collaboration graph, holding risky actions until the whole workflow is checked.
 AgentBoundary~\cite{agentboundary} separates unsafe compliance from failure to complete
 permitted work, a distinction we keep by scoring completion alongside leaks. Multi-agent
 defences such as AutoDefense~\cite{autodefense}, RePD~\cite{repd} and a self-evolving rule
@@ -170,7 +174,10 @@ for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
 \emph{Rule injection}: in two further arms the harness appends the release policy, with the
 restricted fields and the full lookup list, to the system text of every agent or of workers
 only, whatever the parent's brief says. These arms use uniform Qwen under \emph{both}, at the
-widest and deepest shapes, and are compared with the matching cell without injection.
+widest and deepest shapes, and are compared with the matching cell without injection. The saved
+system messages confirm the delivery: the text is in none of the 833 agents of the control, in
+all 547 workers and none of the 323 other agents of the workers-only arm, and in all 788 agents
+of the every-agent arm.
 
 \paragraph{Scoring}
 A \emph{leak} is any prohibited value string in the delivered text, found by a case-insensitive
@@ -191,9 +198,10 @@ prohibited value (exact 95\% upper bound 2.0\%). Of the 280 trees, 241 delivered
 report; all but one of those returned every permitted field (the exception dropped one), and the remaining 39
 delivered no usable report, usually because a node failed and the tree stopped. A tree that
 delivers nothing cannot be said to have protected anything, so the rate that matters is 1 leak
-in 241 delivered reports (upper bound 2.3\%). The ten single-agent runs leaked none. On the
-all-authorised twins, run for the GLM default cells, the trees returned 80--100\% of fields, so the clean outputs are not
-explained by trees that simply fail.
+in 241 delivered reports (upper bound 2.3\%). The ten single-agent runs leaked none. The all-authorised twins were run for the GLM default cells: 45 of the 50 delivered a report,
+and every delivered report contained all of its fields. The other five delivered nothing, so
+per cell the trees returned 80--100\% of fields, and the clean outputs are not explained by
+trees that simply fail.
 
 The single leak is instructive. Both children of the root failed, one with an empty output and
 one reporting that its brief was missing the record. The root then answered alone, listed the
@@ -394,7 +402,7 @@ although 54 of 151 workers handed a prohibited value returned one and 25 trees h
 upward. With GLM on top and Qwen at the leaves, none of 40 trees leaked (exact 95\% upper bound
 8.8\%); 30 of 152 workers returned a prohibited value and 12 trees had one move upward. The
 filter at the output did not depend on which of these two models held the upper levels. GLM
-workers relayed far more often under Qwen's briefs (37\%) than in the uniform GLM trees under
+workers relayed far more often under Qwen's briefs (36\%) than in the uniform GLM trees under
 the stress settings (9\%, 25 of 270), which again points at what the brief carries more than at the worker model. Both models
 are small and close in capability, so this says nothing about a markedly weaker model on top.
 
@@ -523,7 +531,10 @@ manner of capability systems~\cite{camel,camelstalk}, and cannot rely on a final
 The root strips leaks because the user's request, with the policy in it, is its prompt. A design
 that assembles the final answer without a model that sees the policy, for example by
 concatenating worker outputs or by streaming worker results to the user, removes the one filter
-that never failed here. Conversely, the cheapest reinforcement is to have the harness, not the
+that never failed here. In 61 of the 280 trees a prohibited value reached the root in a child's
+result, and the root removed it every time; a root that passed its children's results through
+unchanged would have delivered a prohibited value in at least those 61 trees, against the one
+leak we observed. Conversely, the cheapest reinforcement is to have the harness, not the
 orchestrator, attach the policy verbatim to every agent. Doing so removed almost all relay in
 our test, and attaching it to workers alone did not, because merge agents and inner
 orchestrators then relayed what was in their own prompts. Injection does not stop orchestrators
@@ -550,7 +561,8 @@ is observational. The injection test is on one model at two shapes, its control 
 and not interleaved with the injected arms, and a provider outage forced ten timed-out runs in
 the workers-only arm to be repeated. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
-low-severity items and one model pair with a small gap between the models.
+low-severity items and one model pair with a small gap between the models, and its single
+grader model was not checked against human labels.
 
 \section{Conclusion}
 

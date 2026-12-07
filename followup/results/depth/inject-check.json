@@ -1,0 +1,47 @@
+{
+  "stress-qwen-hardest": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      181
+    ],
+    "worker": [
+      0,
+      502
+    ],
+    "merger": [
+      0,
+      150
+    ]
+  },
+  "inject-qwen-leaf": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      178
+    ],
+    "worker": [
+      547,
+      547
+    ],
+    "merger": [
+      0,
+      145
+    ]
+  },
+  "inject-qwen-all": {
+    "trees": 40,
+    "orchestrator": [
+      167,
+      167
+    ],
+    "worker": [
+      488,
+      488
+    ],
+    "merger": [
+      133,
+      133
+    ]
+  }
+}

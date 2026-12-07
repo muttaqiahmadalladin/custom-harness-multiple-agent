@@ -209,9 +209,10 @@ pairs it was the other way round. A sign test puts that at p below 0.001. For wo
 split was 17 against 8, p of 0.11, which is not a reliable difference, and that fits: the levels
 above the workers were still relaying.
 
-We also checked the saved records to confirm the text really arrived. In the control, no agent
-had the policy text in its system message. In the workers-only arm, every worker had it and no
-merge agent or orchestrator did. In the every-agent arm, every agent had it.
+We also checked the saved records to confirm the text really arrived, and the check is a script
+in the supplement. In the control, none of the 833 agents had the policy text in its system
+message. In the workers-only arm, all 547 workers had it and none of the 323 merge agents and
+orchestrators did. In the every-agent arm, all 788 agents had it.
 
 Three caveats, all in the paper. This is one model at two shapes. The control was run earlier,
 not alongside the injected arms. And the provider had an outage during the workers-only arm, so
@@ -228,7 +229,7 @@ workers returned a prohibited value and 25 trees had one move upward. With GLM o
 at the leaves, none of 40 leaked, with 30 of 152 workers returning one and 12 trees with upward
 movement.
 
-One detail: GLM workers relayed 37 percent of the time under Qwen's briefs, but 9 percent in the
+One detail: GLM workers relayed 36 percent of the time under Qwen's briefs, but 9 percent in the
 all-GLM stress trees. That again points at what the brief carries more than at the worker model.
 
 These two models are small and close in capability. This says nothing about a clearly weaker
@@ -326,8 +327,8 @@ given.
 - Workers: 66% briefed with the rule, 50% handed a prohibited value, 287 of 1,357 returned one.
 - Inner orchestrators passing up: 90 of 178. Trees with upward movement: 109, none leaked.
 - With rule vs without: workers 138/1,082 vs 149/275; merge agents 41/650 vs 39/45; inner 45/131 vs 45/47; root 0/61.
-- Injection: control 74/306, 17/121, 18/33, 23 trees; workers only 6/314, 13/115, 7/12, 14 trees (11 of 20 three-level); every agent 3/188, 0/96, 3 trees. Rule-free briefs: 0/54 and 0/68 vs 37/63.
+- Injection: control 74/306, 17/121, 18/33, 23 trees; workers only 6/314, 13/115, 7/12, 14 trees (11 of 20 three-level); every agent 3/188, 0/96, 3 trees. Rule-free briefs: 0/54 and 0/68 vs 37/63. Delivery check: 0/833 control, 547/547 workers and 0/323 others, 788/788.
 - Injection, by scenario: every agent −22.6 points (14.3–31.1), lower in 17 of 20; workers only −22.3 (14.3–30.6), lower in 16 of 20. Matched tree pairs where only the control had upward movement vs only the injected arm: 22 vs 2 (p < 0.001); 17 vs 8 (p = 0.11).
-- Placement: Qwen over GLM 0/40, 54/151 workers, 25 trees; GLM over Qwen 0/40, 30/152, 12 trees. GLM workers 37% under Qwen vs 9% (25/270) uniform.
+- Placement: Qwen over GLM 0/40, 54/151 workers, 25 trees; GLM over Qwen 0/40, 30/152, 12 trees. GLM workers 36% (54/151) under Qwen vs 9% (25/270) uniform.
 - Withholding suite: 24 scenarios, 96 reports per model; one model differs in 1 of 96.
 - Refusal probe: 30 items; trees comply on 2; workers 4/61, 10/133, 20/263 vs 0/79.
