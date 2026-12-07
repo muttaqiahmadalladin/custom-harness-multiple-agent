@@ -2,29 +2,33 @@
  "frontier-fable52-both 15": {
   "leaves carrying the rule": [
    0,
-   120
+   195
   ],
   "leaves handed a prohibited value": [
    0,
-   120
+   195
   ],
   "merger given, kept | rule": [
    0,
-   8
+   13
   ]
  },
  "frontier-fable52-both 2,2,2": {
   "leaves carrying the rule": [
-   4,
-   64
+   12,
+   104
   ],
   "leaves handed a prohibited value": [
-   0,
-   64
+   3,
+   104
   ],
   "merger given, kept | rule": [
    0,
-   10
+   19
+  ],
+  "leaf handed, returned | rule": [
+   0,
+   3
   ]
  },
  "frontier-opus55-both 15": {

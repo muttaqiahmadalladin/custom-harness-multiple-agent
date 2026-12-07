@@ -121,7 +121,7 @@ differently.
 
 **SAY:**
 We also swapped which model sits on top. The answer stayed clean both ways. And we ran two
-frontier models, Claude Opus 5.5 and Fable 5.2, in every role: 56 trees, no leaks, and they
+frontier models, Claude Opus 5.5 and Fable 5.2, in every role: 66 trees, no leaks, and they
 handled it differently, by almost never handing the restricted values to workers at all. But
 everything here is one kind of task, and the main data are two small models. So the claim is
 narrow, and it is this: in a delegation

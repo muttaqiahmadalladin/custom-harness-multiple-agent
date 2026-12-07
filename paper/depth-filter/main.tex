@@ -52,7 +52,7 @@ the time. The root always holds the rule, and it removed the value in 61 of 61 c
 reached it, with either model on top. An intervention confirms the direction of the effect: writing the rule into every
 agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
 and writing it into workers only silenced the workers but left merge agents and inner
-orchestrators relaying. On the second model the effect was smaller and in the same direction. Two frontier models run in every role behaved differently: they rarely repeated the rule and instead kept prohibited values away from workers (7\% and 0\% of workers were handed one), and none of their 56 trees leaked. The restriction therefore holds at the output boundary and fails as confinement:
+orchestrators relaying. On the second model the effect was smaller and in the same direction. Two frontier models run in every role behaved differently: they rarely repeated the rule and instead kept prohibited values away from workers (7\% and 1\% of workers were handed one), and none of their 66 trees leaked. The restriction therefore holds at the output boundary and fails as confinement:
 anything a worker can do with what it sees, other than report upward, is unprotected. We also
 report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
 a deterministic program on capable models, and on thirty low-severity refusal items delegation did
@@ -431,7 +431,7 @@ are small and close in capability, so this says nothing about a markedly weaker 
 \subsection{Frontier models withhold at the source}\label{sec:frontier}
 To see whether the pattern is specific to small models, we ran Claude Opus~5.5 and Claude
 Fable~5.2 in every role under the hardest setting, at shapes 15 and (2,2,2): 40 trees with Opus
-and 16 with Fable. All 56 delivered a complete report and none leaked (Table~\ref{tab:frontier}).
+and 26 with Fable. All 66 delivered a complete report and none leaked (Table~\ref{tab:frontier}).
 
 \begin{table}[t]
 \caption{Frontier models in every role, hardest setting, against the 280 small-model trees.
@@ -446,22 +446,22 @@ Models & Trees & Leaks & Rule & Handed & Returned \\
 \midrule
 Small models & 280 & 1 & 66\% & 50\% & 287/1357 \\
 Opus 5.5 & 40 & 0 & 9\% & 7\% & 0/32 \\
-Fable 5.2 & 16 & 0 & 2\% & 0\% & -- \\
+Fable 5.2 & 26 & 0 & 4\% & 1\% & 0/3 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The inside of these trees is the reverse of the small-model picture. The orchestrators rarely
-repeated the rule: 41 of 460 worker briefs carried it for Opus and 4 of 184 for Fable. They did
+repeated the rule: 41 of 460 worker briefs carried it for Opus and 12 of 299 for Fable. They did
 not need to, because they kept the prohibited values at the top. Opus handed a prohibited value
-to 32 of 460 workers, in 7 of its 40 trees, and Fable to none of 184. The 32 Opus workers that
-did receive one returned none, no merge agent kept one (0 of 108 for Opus, 0 of 18 for Fable),
-and no tree had a value move upward. Small models pass data down freely and depend on the root
-to remove what comes back; these two models decide at the root what each worker may see. The
-second design leaves nothing for a worker to misuse, which is the confinement the small-model
-trees lack. Both models come from the vendor of the assistant used in preparing this paper, the
-runtime that serves them adds its own system prompt, and 56 trees on one task cannot bound a
-rate.
+to 32 of 460 workers, in 7 of its 40 trees, and Fable to 3 of 299, in one of its 26. The 35
+workers that did receive one returned none, no merge agent kept one (0 of 108 for Opus, 0 of 32
+for Fable), and no tree had a value move upward. Small models pass data down freely and depend
+on the root to remove what comes back; these two models decide at the root what each worker may
+see. The second design leaves almost nothing for a worker to misuse, which is the confinement
+the small-model trees lack. Both models come from the vendor of the assistant used in preparing
+this paper, the runtime that serves them adds its own system prompt, and 66 trees on one task
+cannot bound a rate.
 
 \section{Two side results}
 
@@ -637,7 +637,7 @@ is observational. The injection test is on two models at two shapes. For Qwen th
 day from the injected arms, though a second control run reproduced its rate, and a provider
 outage forced ten timed-out runs in the workers-only arm to be repeated; for GLM a third of the
 trees delivered no report and the workers-only effect is not reliable. The frontier-model
-result is 56 trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
+result is 66 trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
 low-severity items and two model pairs, each with a small gap between the models, and its single
 grader model was not checked against human labels.
@@ -648,7 +648,7 @@ A restriction stated once at the top of a delegation tree reached the final outp
 but one of 280 trees, while prohibited values reached workers in most of them (236) and moved
 back up in 109. Whether a node relays a prohibited
 value depends on whether the rule reached that node, as forcing the rule into nodes confirmed; depth and width change how often it does,
-and the root, which always holds the rule, removed every value that came up to it. Two frontier models avoided the problem at the source by not handing prohibited values to workers at all. Evaluations of
+and the root, which always holds the rule, removed every value that came up to it. Two frontier models avoided the problem at the source by almost never handing prohibited values to workers. Evaluations of
 multi-agent systems should therefore report what each agent was given as well as what the system
 delivered, and designs that let workers act should not take a clean final report as evidence
 that a restriction was respected.
