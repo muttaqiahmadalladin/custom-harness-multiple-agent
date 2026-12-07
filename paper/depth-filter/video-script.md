@@ -1,7 +1,7 @@
 # Video script: Leaks Go Up, Not Out
 
 Target length: about five minutes at a normal speaking pace (roughly 700 words of narration).
-Every number below is taken from `main.tex`; if the paper changes, change it here too.
+This rehearsal script accompanies the historical manuscript at commit `375b0c8`. The [revised paper](main.pdf) updates the completion denominators and attribution of filtering during assembly.
 "SAY" is narration. "SHOW" is what is on screen.
 
 ---

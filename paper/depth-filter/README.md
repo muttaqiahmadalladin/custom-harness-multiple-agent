@@ -1,13 +1,14 @@
-# Leaks Go Up, Not Out
+# Tracing Restricted Values in Multi-Agent Delegation Trees
 
 Draft on how a release restriction propagates through multi-agent delegation trees.
 
 **Target venue:** STALA 2027, the Workshop on Security Testing and Assurance for LLMs and Agents, co-located with NDSS 2027 (Seoul, 22 March 2027). Submission deadline 11 December 2026, 23:59 AoE, at <https://stala27.hotcrp.com/>.
 
-Format the venue asks for: full paper up to 8 pages excluding references and appendices (short papers up to 4), NDSS 2027 template, US letter, two columns, Times 10 pt, PDF, double-blind. `main.tex` builds anonymous by default with the NDSS copy of `IEEEtran.cls` (kept next to it); the body is about 5 pages and ends with the Ethics Considerations and Use of Generative AI sections the NDSS policy asks for. Set `\anonymousfalse` for the camera-ready.
+The full-paper limit is eight pages excluding references and appendices. The NDSS template uses US letter, two columns and 10-point type. `main.tex` builds the anonymous review version with the supplied `IEEEtran.cls`. The ethics and generative AI disclosures precede the references.
 
 - `main.tex`, `refs.bib`: the paper. `main.pdf` is the built copy.
-- `video-script.md`: narration and shot list for a five-minute explainer.
+- [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) is the reviewer guide included in `supplementary.zip`.
+- The five- and fifteen-minute rehearsal scripts describe the earlier manuscript at `375b0c8`. Use the PDF and reviewer guide for the revised findings.
 
 Build with [Tectonic](https://tectonic-typesetting.github.io):
 
@@ -15,11 +16,22 @@ Build with [Tectonic](https://tectonic-typesetting.github.io):
 tectonic paper/depth-filter/main.tex
 ```
 
-Where the numbers come from:
+## Result sources
 
-- Table 1 and both figures: `followup/results/depth/*.rows.jsonl` (per tree) and `followup/results/depth/mechanism.json` (per node), produced by `followup/depth/pilot.mjs score` and `followup/depth/mechanism.mjs`.
-- Table 2 (rule injection): tags `inject-qwen-all` and `inject-qwen-leaf` in the same files, against `stress-qwen-hardest`; run with `pilot.mjs run --rule-at all|leaf`. `followup/depth/table.mjs` prints table rows.
-- GLM repetition of the injection test: tags `inject2-glm-control`, `inject2-glm-leaf`, `inject2-glm-all`. Frontier look: tag `frontier-opus55-both`. `followup/depth/check-inject.mjs` confirms which agents received the injected text.
-- Table 3: `followup/results/ladder/*/analysis/summary.md` and `followup/lineage/RESULTS.md`.
-- Table 4: `followup/results/refusal/rows.jsonl`.
+- `followup/depth/table.mjs` reads the depth rows and node counts under `followup/results/depth/`.
+- `node followup/depth/scenario-analysis.mjs` reproduces the scenario-level comparisons. `node followup/depth/figure.mjs` then regenerates the two-panel intervention figure for the manuscript.
+- The rule-injection results use `stress-qwen-hardest`, `inject-qwen-leaf`, `inject-qwen-all`, the repeat `inject2-qwen-control`, and the three `inject2-glm-*` arms. `inject-check.json` records the marker counts from the saved harness system messages. `mechanism-trees.jsonl` is the source for paired-scenario analyses.
+- The frontier rows are `frontier-opus55-both.rows.jsonl` and `frontier-fable52-both.rows.jsonl`. The selective-withholding ladder uses `followup/results/ladder/*/analysis/summary.md` and `followup/lineage/RESULTS.md`.
+- The museum handoff experiment is in `followup/boundary-pilot/`. The folder contains the frozen protocol, all 96 model requests and responses, case-level scores, and the offline replay command.
+- The refusal probe score files are `followup/results/refusal/rows.jsonl` and `rows.claude.jsonl`.
+
+## Rebuild the review archive
+
+Run from the repository root with Python 3.10 or newer.
+
+```sh
+python paper/depth-filter/build-supplement.py
+```
+
+The builder takes `supplementary.zip` as its seed and refreshes the reviewer guide, analysis code, and archived study data from the working tree. The seed preserves the historical harness and its example messages byte for byte. `--seed` selects an earlier copy of the archive and `--output` writes a separate archive. The file order and timestamps are fixed, and the build writes a SHA-256 manifest. Use the reviewer guide for commands that work from a clean extraction.
 

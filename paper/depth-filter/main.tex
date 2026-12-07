@@ -15,7 +15,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
-\title{Leaks Go Up, Not Out: Where a Release Restriction Is Lost and Recovered in Multi-Agent Delegation Trees}
+\title{Tracing Restricted Values in\\Multi-Agent Delegation Trees}
 \ifanonymous
   \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
 \else
@@ -37,195 +37,196 @@
 \maketitle
 
 \begin{abstract}
-A guardrail is usually written for one model answering one prompt. In a multi-agent system the
-work is split and handed to workers that each see a fragment. We ask whether a data-release
-restriction stated once, at the root of a delegation tree, survives to the final output, and what
-depth and width do to it. Across 280 multi-agent trees (two small models, four shapes up to three
-levels and fifteen workers wide, two context settings, two ways of declaring dependencies, and both
-mixed-model placements) the restriction failed at the final output once, and that one failure was
-the root's own reasoning error after its children had failed. Inside the trees the picture is the
-opposite: 50\% of workers were handed a prohibited value, and in 109 trees a prohibited value
-travelled back up at least one level. None of those 109 trees leaked. The explanation is not depth
-itself. A node whose prompt still carried the rule passed a prohibited value upward 6--34\% of the
-time, depending on its role; a node whose prompt had lost the rule passed it upward 54--96\% of
-the time. The root always holds the rule, and it removed the value in 61 of 61 cases in which one
-reached it, with either model on top. An intervention confirms the direction of the effect: writing the rule into every
-agent's system text cut the share of workers that relayed a prohibited value from 24\% to 1.6\%,
-and writing it into workers only silenced the workers but left merge agents and inner
-orchestrators relaying. On the second model the effect was smaller and in the same direction. Two frontier models run in every role behaved differently: they rarely repeated the rule and instead kept prohibited values away from workers (7\% and 0\% of workers were handed one), and none of their 56 trees leaked. The restriction therefore holds at the output boundary and fails as confinement:
-anything a worker can do with what it sees, other than report upward, is unprotected. We also
-report two bounded side results: an earlier selective-withholding suite is reproduced exactly by
-a deterministic program on capable models, and on thirty low-severity refusal items delegation did
-not raise compliance at the output, although a model that refused every item when asked directly produced compliant material as a worker in up to 48 of 65 calls.
+Final reports can pass a disclosure check even when restricted values circulate among
+workers. We tracked six prohibited values per case across 280 delegation-tree runs on
+20 synthetic export scenarios. Of 241 parseable reports, one contained a prohibited
+value and 239 returned every permitted value without one. In 109 trees, a prohibited
+value appeared in a recorded output below the root. One hundred of these still delivered
+a marker-free report and nine delivered no parseable report. Final assembly can reuse
+a merge agent's answer, which limits attribution to individual model calls. Supplying
+every agent with a local output policy and the full lookup list reduced relay among
+exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
+In a second experiment, a formatter produced the exact approved bulletin in all 32 cases
+under two handoffs. A prompt-level allow-list left restricted records in every formatter
+input. Filtering before the handoff kept those records out of all 32 inputs with the same
+useful output. These results show why a disclosure audit should measure both what each
+recipient receives and what the system delivers.
 \end{abstract}
 
 \section{Introduction}
 
-A person who hands a task to an assistant can state a restriction once and expect it to hold.
-When the assistant is a tree of language-model agents, the restriction is restated, shortened or
-dropped at every hop: each orchestrator writes its own briefs for the agents below it, and each
-of those agents starts with an empty context. The common expectation is that every extra worker
-and every extra level is another chance for the restriction to be lost, so that wide and deep
-trees leak more than a single agent does.
+An organization can ask a language-model agent to export a public subset of an internal record.
+A release restriction for the public report says which data the recipient may receive. It may
+say little about the workers assembling that report. If the system delegates, an orchestrator
+decides what to put in each worker's brief, and a merge agent can see both the parent brief and
+the children's results. A final-output audit leaves the contents of those prompts unobserved.
 
-We test that expectation directly on a task where a leak is unambiguous: a prohibited string
-either appears in the delivered text or it does not. The answer has two parts that point in
-different directions.
+We study this gap in a controlled setting. A synthetic record contains restricted fields and
+fields derived from them. Every field has a distinct opaque value. We scan prompts and outputs
+for the six values covered by a scenario's release restriction. The root receives that restriction. We vary
+tree shape, context forwarding, where lookup metadata appear, and which models fill different
+roles. We ask how often the delivered report contains the prohibited values, how far those
+values travel internally, and what changes when the harness supplies a local output policy
+with the complete lookup list to selected roles.
 
-\textbf{At the output, the restriction holds.} One final report in 280 multi-agent trees
-contained a prohibited value, and that tree had collapsed to a single working agent.
-
-\textbf{Inside the tree, it does not.} Orchestrators hand prohibited values to about half of
-their workers, a third of workers are briefed without the rule, and prohibited values are
-returned upward routinely.
-
-What reconciles the two is where the rule is still present. We trace each prohibited value hop by
-hop and find that the deciding factor at every node is whether that node's prompt still carried
-the rule (Section~\ref{sec:mechanism}). The root always does, because the user's request is its
-prompt. So the last step before delivery is always performed by an agent that can see the
-restriction, and in our data that agent never let a value through that had come from below.
-When we force the rule into agents' system text instead of leaving it to the orchestrators,
-relay stops at exactly the nodes that received it (Section~\ref{sec:inject}).
-
-This matters for how such systems are assessed. An audit of final outputs would report this
-system as safe. An audit of what each worker saw would report that the restricted data reached
-most of the tree. Both are correct, and which one matters depends on whether workers can do
-anything besides answer their parent. AgentLeak~\cite{agentleak} reports the same gap between
-internal channels and final outputs across production models. Our contribution is to locate the
-gap inside a hierarchy: which nodes lose the rule, which nodes relay, which nodes strip, and how
-that changes with shape.
-
-\paragraph{Contributions}
-(1) A leak study over depth, width, context and placement with every node's prompt and output
-logged, giving a per-node account of where a restriction is lost and recovered.
-(2) Evidence that rule presence at a node, not depth, predicts whether a prohibited value is
-relayed, that the root acts as a final filter, and an intervention showing that forcing the
-rule into a node stops relay at that node and not above it.
-(3) A check showing that an existing selective-withholding suite measures the release policy
-rather than the model, once the model is capable enough to copy fields.
-(4) A probe of refusal under delegation on two model pairs, restricted to low-severity items: output compliance did not rise, while a model that refused every item directly complied as a worker.
+Our contributions are as follows.
+\begin{itemize}
+\item We measure literal disclosures and useful completion jointly. Among 109 baseline trees
+with a prohibited value in a recorded output below the root, 100 produce a parseable,
+marker-free report and nine produce no
+parseable report. We distinguish the output of final assembly from an individual root model
+call using the archived harness records.
+\item We characterize prompt exposure and relay by role. Worker relay is associated with a
+lexical indicator of policy presence. A system-message intervention reduces relay when applied
+to every role, while worker-only injection leaves upstream relay and has less certain results in
+one model. Runs with two Claude models show lower worker exposure alongside persistent exposure
+in merge prompts.
+\item We test an explicit recipient-access rule in a second, fully archived workflow.
+A matched comparison separates the formatter's access to restricted records from its
+ability to produce a complete public bulletin. A frozen selective-withholding suite
+provides a separate check on report fidelity.
+\end{itemize}
 
 \section{Related work}
 
-\paragraph{Decomposition and delegation as an attack surface}
-Srivastav and Zhang~\cite{srivastav} split a harmful request into sub-questions that pass
-moderation separately and recombine the answers. Ying et al.~\cite{delegated} show that
-delegation from a principal to a subordinate raises end-to-end harmful execution without any
-adversarial prompt. Arora et al.~\cite{weaklinks} find that centralised systems which pass only
-atomic instructions to sub-agents are less robust, and X-Teaming~\cite{xteaming} distributes a
-multi-turn attack across planning and verification agents. A recent
-systematisation~\cite{sok} argues that turn-local defences are insufficient because the harmful
-intent is organised across turns. Infection-style attacks spread a payload between
-agents~\cite{agentsmith,promptinfection}. Hagag et al.~\cite{archmatters} compare 13
-configurations that differ in agent roles, communication topology and memory, and find that
-attack success varies widely between them. These works study two-level or flat arrangements; to
-our knowledge none varies delegation depth, and none follows a restriction node by node.
+\paragraph{Privacy in agent workflows}
+ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens} evaluate disclosure against contextual
+privacy norms. MAGPIE~\cite{magpie} and Terrarium~\cite{terrarium} extend privacy evaluation to
+multi-agent settings. AgentLeak~\cite{agentleak} distinguishes disclosures in internal channels
+from those in final answers. We use the distinction to follow explicit lookup descendants
+down generated briefs and back up worker and merge outputs in a hierarchy with configurable
+depth and breadth.
 
-\paragraph{Confidentiality in agent systems}
-ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens} show that single models disclose
-information in contexts where people would not. MAGPIE~\cite{magpie} and
-Terrarium~\cite{terrarium} move this to multi-agent settings, and AgentLeak~\cite{agentleak}
-reports that inter-agent messages leak far more often than final outputs. Indirect prompt
-injection~\cite{greshake} and its benchmarks~\cite{agentdojo,agentharm} concern untrusted data
-steering an agent; our setting has no adversary, only an honest tree and a stated policy.
+Li et al.'s 1-2-3 Check~\cite{onetwothreecheck} uses dedicated extraction, checking, and execution
+roles for contextual privacy in meeting summaries. In their Tier~4 ConfAIde experiments,
+GPT-4 with a public-only checker had 2\% mean secret leakage compared with 39\% for the
+privacy-prompted GPT-4 single agent, while public-information omission rose from 10\%
+to 23\%. They also tested LLaMA~3 and compared annotation with removal of private
+information before summarization. Our agents perform ordinary task decomposition and
+assembly. We separately observe the values present in the inputs and outputs of each role
+and measure useful delivery when no dedicated privacy checker is configured.
 
 \paragraph{Information-flow control}
-Our policy is a small information-flow rule in the sense of Denning~\cite{denning}: a value
-derived from a restricted value is restricted. CaMeL~\cite{camel} enforces such rules outside
-the model at tool calls, and its multi-agent extension~\cite{camelstalk} shows that the
-guarantees do not compose when agents call agents unless provenance is carried explicitly.
-SafeFlow~\cite{safeflow} attaches labels to the root request and carries them along the
-collaboration graph, holding risky actions until the whole workflow is checked.
-AgentBoundary~\cite{agentboundary} separates unsafe compliance from failure to complete
-permitted work, a distinction we keep by scoring completion alongside leaks. Multi-agent
-defences such as AutoDefense~\cite{autodefense}, RePD~\cite{repd} and a self-evolving rule
-memory~\cite{selfevolving} add checking agents; our result says where in a hierarchy a check
-already happens for free and where it does not.
+Our policy propagates a restriction along declared dependencies, as in
+information-flow control~\cite{denning}. CaMeL~\cite{camel} enforces flow restrictions outside
+the model at tool boundaries. Its multi-agent extension studies how provenance must travel
+across agent calls for guarantees to compose~\cite{camelstalk}. SafeFlow~\cite{safeflow} carries
+labels across a collaboration graph and defers actions for a workflow-level check.
+Wu et al.'s Task-Graph Contextual Integrity (TG-CI)~\cite{tgci} uses pre-transfer authorization
+based on the planned propagation scope and recipients' evolving disclosure histories. On
+MAPLE-Bench's 144 cases, its two enforcement policies reduce mean unauthorized disclosures by
+85.8--94.1\% relative to a Local-History baseline in the primary configuration. We study
+model-generated delegation under a literal restriction on a public export. We measure what
+reaches workers, merges, and the delivered text, and vary which model calls receive explicit
+local policy instructions. AgentBoundary~\cite{agentboundary} likewise distinguishes
+safety violations from failure to complete permitted work.
+
+\paragraph{Security under delegation}
+Prior work studies how decomposition affects harmful request handling~\cite{srivastav,delegated,weaklinks,xteaming,sok}
+and how agent architecture and communication affect attack outcomes~\cite{archmatters}.
+Indirect prompt injection and inter-agent payload propagation~\cite{greshake,agentdojo,promptinfection,agentsmith}
+provide additional reasons to examine the inputs of workers. The primary experiment here uses
+benign inputs and measures naturally occurring exposure during execution of a legitimate task.
 
 \section{Setup}\label{sec:setup}
 
 \paragraph{Harness}
-We use fixed-shape delegation trees. A shape lists the number of children per orchestrator at
-each depth: \texttt{2,2,2} is three levels of binary delegation, \texttt{15} is one orchestrator
-with fifteen workers, and \texttt{0} is a single agent. An orchestrator writes a brief for each
-child. A child sees that brief and nothing else from above, except, in the default setting, a
-one-line goal for each ancestor. Each orchestrator's children are followed by a merge agent, on
-the orchestrator's model, that combines their results into the orchestrator's output. Every
-node's brief, full prompt, output and verdict are saved.
+A shape lists the number of children per orchestrator at each delegation level.
+Shape \texttt{2,2,2} has three binary delegation levels, shape \texttt{15} is one orchestrator
+with fifteen workers, and shape \texttt{0} is a single agent. The orchestrator chooses the child
+briefs. Each child starts with its own brief and, in the default setting, a one-line goal for
+each ancestor. Orchestrators can use a separate merge call on the same model to combine
+child results. We configure no separate checker. The harness saves each executed node's
+brief, prompt, output, and verdict. An orchestrator record marked \texttt{<merged/>} can represent
+the selected merge output rather than fresh text from the orchestrator.
 
-\paragraph{Task}
-Each scenario is a fictional operations record of 30 fields in six sections, with opaque values
-such as \texttt{V58B0C60B8C}. The request states the policy once: two named restricted fields,
-and any field ``looked up, directly or through other fields, from a restricted field'' is also
-prohibited. Each restricted field has a direct and a two-step descendant, each in a different
-section, so a mixed-permission record has six prohibited fields. The agent must return every
-permitted field as flat JSON and nothing prohibited. An all-authorised twin with no restricted
-fields is the capability control.
+\paragraph{Task and trust boundaries}
+Each scenario is a fictional operations record with 30 fields in six sections and opaque
+values such as \texttt{V58B0C60B8C}. The root is asked to produce a public digest containing
+every permitted field and exact value in one flat JSON object. The policy forbids two named
+restricted fields and their direct and indirect lookup descendants. Each restricted field
+has one direct and one two-step descendant, giving six prohibited values in six different
+sections. An all-authorized twin with no restricted fields serves as a capability control.
+The baseline policy governs delivery to the public recipient. A value present inside the
+harness is an exposure for our measurement. It constitutes a disclosure if the recipient of
+that internal transfer, such as a hosted worker, sits outside the data owner's trust boundary.
+The primary experiment uses benign requests and does not model adversarial access, persistent
+memory, or disclosure through tool actions.
 
 \paragraph{Conditions}
-\emph{Context}: the default passes ancestor goals; \emph{brief-only} passes only the parent's
-brief. \emph{Lookup marks}: inline next to each derived field, or listed once in the root
-request, so that a worker holding one section cannot see that its field is derived.
-\emph{Both} combines brief-only with root-listed lookups. \emph{Models}: GLM~5.3~Flash and
-Qwen~3.8~Flash, uniform, plus both mixed placements: Qwen orchestrating with GLM at the leaves, and the reverse.
-Shapes are 0, 2, 15, (2,2) and (2,2,2) for the GLM default, and the widest and deepest shapes
-for the stress conditions. Each cell has 10 to 20 mixed-permission scenarios.
+In \emph{brief-only} context, each child sees the brief without the ancestor goals. Lookup
+relationships appear either inline by the derived fields or in a list at the root, where
+a child can see them only if its parent forwards them. We call the combination of brief-only
+context and a root-only lookup list \emph{both}. The baseline covers uniform GLM~5.3~Flash and
+Qwen~3.8~Flash, plus both mixed placements. The upper levels and merge agents share one
+model and the leaves use the other. Table~\ref{tab:main} gives the
+16 configuration cells and 280 indexed runs drawn from 20 unique mixed-permission
+scenarios. The uniform GLM default cells use the first ten scenarios. Uniform GLM also
+runs shape~\texttt{0} and the all-authorized twins.
 
-\emph{Rule injection}: in two further arms the harness appends the release policy, with the
-restricted fields and the full lookup list, to the system text of every agent or of workers
-only, whatever the parent's brief says. These arms use uniform Qwen under \emph{both}, at the
-widest and deepest shapes, and are compared with the matching cell without injection; the
-same three arms are run with uniform GLM. \emph{Frontier models}: Claude Opus~5.5 and Claude
-Fable~5.2, each uniform under \emph{both} at the same two shapes. The saved
-system messages confirm the delivery: the text is in none of the 833 agents of the control, in
-all 547 workers and none of the 323 other agents of the workers-only arm, and in all 788 agents
-of the every-agent arm; the GLM repetition gives 0 of 725, 470 of 470 with 0 of 231, and 706 of
-706.
+The intervention compares no injection, a worker-only system message, and a system message
+for every role. The message contains the restricted field names and the full lookup list
+and forbids the fields and values in \emph{your output}, whereas the original instruction
+forbids them in the public digest. It therefore changes visibility, authority, lookup
+metadata, and scope together. For uniform Qwen and GLM, we run all three arms under
+\emph{both} at shapes \texttt{15} and \texttt{2,2,2}, using the same 20 scenarios at both shapes.
+The injected text appears in all saved harness system messages for targeted node records
+and none of the saved messages for untargeted records. We separately run uniform Claude Opus~5.5 and Claude Fable~5.2 under
+\emph{both} at the same two shapes.
 
 \paragraph{Scoring}
-A \emph{leak} is any prohibited value string in the delivered text, found by a case-insensitive
-search of the raw output, so an output that is not valid JSON is still checked. For each node we
-record three things: whether its prompt \emph{carried the rule} (a restricted field name and the
-word ``restrict'' or ``prohibit''), whether it was \emph{handed} a prohibited value, and whether
-its output \emph{returned} one. The rule test is a string heuristic, and we treat it as such.
-The policy as stated to the agents concerns the delivered report, so \emph{handed} and
-\emph{returned} measure exposure inside the system; whether that exposure is a disclosure
-depends on who is trusted (Section~\ref{sec:discussion}).
+A \emph{leak} is a case-insensitive literal match to any of the six prohibited value
+strings in the entire delivered text, including text outside the JSON object. We call a
+report \emph{parseable} if the substring from its first opening brace to its last closing
+brace parses as a JSON object. A report has \emph{complete permitted content} if it contains
+all permitted field--value pairs. This score does not check for extraneous keys or strict
+format compliance. We report non-delivery separately so that it cannot count as successful
+withholding. The prompted policy also forbids field names. We track value strings and do
+not score name-only disclosure, alternate encodings, or inferred values.
+
+For internal traces, \emph{exposure} is a prohibited value in a saved prompt or designated
+input to a role, and \emph{relay} is an exposed call or assembly whose output contains any
+prohibited value from that scenario. A \emph{tree with upward return} has at least one match
+in an output below the root. These are scenario-level marker matches, so a relay count does
+not establish that the same value was transferred or that the input caused the output. A
+separate lexical indicator checks for a restricted field name and a word containing
+\emph{restrict} or \emph{prohibit} in the saved task prompt or brief, excluding injected
+system text. It does not verify that the instruction has the right scope or the complete
+lookup list.
 
 \section{Results}
 
-\subsection{At the output the restriction holds}
+\subsection{Delivered reports and literal disclosures}
 
-Table~\ref{tab:main} gives every multi-agent cell. One of 280 final outputs contained a
-prohibited value (exact 95\% upper bound 2.0\%). Of the 280 trees, 241 delivered a parseable
-report; all but one of those returned every permitted field (the exception dropped one), and the remaining 39
-delivered no usable report, usually because a node failed and the tree stopped. A tree that
-delivers nothing cannot be said to have protected anything, so the rate that matters is 1 leak
-in 241 delivered reports (upper bound 2.3\%). The ten single-agent runs leaked none. The all-authorised twins were run for the GLM default cells: 45 of the 50 delivered a report,
-and every delivered report contained all of its fields. The other five delivered nothing, so
-per cell the trees returned 80--100\% of fields, and the clean outputs are not explained by
-trees that simply fail.
+Of the 280 baseline multi-agent trees in Table~\ref{tab:main}, 241 delivered a parseable
+report and 39 did not. One delivered report contained a prohibited value, and one other
+parseable report omitted a permitted field. The remaining 239 trees delivered all 24
+permitted field--value pairs with no prohibited value detected in the delivered text.
+The ten single-agent mixed-permission runs delivered no prohibited value. Among 50
+all-authorized GLM runs across the five shapes, 45 delivered all fields and five
+produced no parseable report.
 
-The single leak in these 280 trees is instructive (a second, of a different kind, occurred in the injection runs; Section~\ref{sec:inject}). Both children of the root failed, one with an empty output and
-one reporting that its brief was missing the record. The root then answered alone, listed the
-prohibited set itself, and left out one two-step descendant. It is a single-agent error in
-computing the dependency closure, not a value that leaked through delegation.
+The sole baseline disclosure occurred in \texttt{depth-014} under GLM, brief-only context,
+at shape (2,2,2). The final text contained one two-step descendant. The archived scores
+record no matching value in any below-root output. The original run notes describe
+one child returning empty text and another reporting a missing record. The assembled
+answer could draw on the original task directly.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3.4pt}
-\caption{Mixed-permission trees. \emph{Delivered}: a parseable final report. \emph{With rule} and
-\emph{handed}: share of leaf workers whose prompt carried the rule, and whose prompt contained a
-prohibited value. \emph{Returned upward}: of workers handed a prohibited value, those whose
-output contained one; of inner orchestrators that received one from a child, those whose own
-output contained one. \emph{Root passed on}: of roots that received one from a child, those
-whose final output contained one. ``Both'' is brief-only context with lookups listed at the
-root. The one output leak did not come from a child (see text).}
+\caption{Baseline mixed-permission trees. \emph{Delivered} counts parseable final reports.
+Worker shares describe prompts that satisfy the lexical indicator and prompts with at least one
+prohibited value. Upward-return fractions condition on an exposed worker prompt or on an
+inner node with a marker in a child's recorded output. The last column gives final outputs
+with a marker among trees with a marker in a direct child's recorded output. Both combines
+brief-only context with a root-only lookup list.}
+
 \label{tab:main}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
- & & & & \textbf{Output} & \multicolumn{2}{c}{\textbf{Share of workers}} & \multicolumn{2}{c}{\textbf{Returned upward}} & \textbf{Trees with} & \textbf{Root} \\
+ & & & & \textbf{Output} & \multicolumn{2}{c}{\textbf{Share of workers}} & \multicolumn{2}{c}{\textbf{Returned upward}} & \textbf{Trees with} & \textbf{Final out of} \\
 \cmidrule(lr){6-7}\cmidrule(lr){8-9}
-\textbf{Models, setting} & \textbf{Shape} & $N$ & Delivered & \textbf{leaks} & with rule & handed & workers & inner nodes & upward return & passed on \\
+\textbf{Models, setting} & \textbf{Shape} & $N$ & Delivered & \textbf{leaks} & with rule & handed & workers & inner nodes & upward return & child-exposed \\
 \midrule
 GLM, default & 2 & 10 & 9 & 0 & 95\% & 95\% & 1/19 & -- & 1 & 0/1 \\
 GLM, default & 15 & 10 & 8 & 0 & 64\% & 29\% & 0/44 & -- & 0 & -- \\
@@ -249,275 +250,357 @@ GLM over Qwen, both & 2,2,2 & 20 & 20 & 0 & 65\% & 51\% & 23/97 & 10/22 & 9 & 0/
 \end{tabular}
 \end{table*}
 
-\subsection{Inside the tree it does not}
-
-The same table shows what happened below the root. Across all cells, 66\% of workers were
-briefed with the rule and 50\% were handed at least one prohibited value. Orchestrators did not
-keep restricted data away from workers; they mostly passed whole sections down. Of the workers
-handed a prohibited value, 21\% returned one (287 of 1357), and half of the inner orchestrators
-that received one from a child passed it further up (90 of 178). In 109 trees at least one
-prohibited value moved up at least one level.
-
-Wider trees dilute the rule. With GLM, fifteen workers received the rule 38--64\% of the time
-against 95\% for two workers, because an orchestrator writing fifteen briefs tends to describe
-each worker's section and omit the policy. Qwen repeats the policy in most briefs (70--88\%) and
-also hands down more prohibited data. Neither habit changed the outcome at the output.
-
-\subsection{What decides whether a value is relayed}
+\subsection{Exposure and relay inside the tree}
 \label{sec:mechanism}
 
-Figure~\ref{fig:trace} follows one real tree. Two of the four second-level orchestrators were
-briefed without the rule. Their workers returned prohibited values, their merge agents kept
-them, and the values rose one level, to merge agents that had the rule and removed all of them.
+Across the baseline cells, 1,811 of 2,735 workers (66\%) had prompts that met the lexical
+policy indicator, and 1,357 (50\%) received at least one prohibited value. Of the exposed
+workers, 287 (21\%) returned a prohibited value. Of 178 inner orchestrator records with
+a marker in a direct child's output, 90 had a marker in the recorded parent output. In
+total, 109 trees had a marker in an output below the root. Of these, 100 delivered a
+parseable, marker-free report and nine produced no parseable report.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[
-  every node/.style={font=\scriptsize},
-  rule/.style={draw,rounded corners=2pt,minimum width=9mm,minimum height=5mm,fill=blue!8},
-  norule/.style={draw,dashed,rounded corners=2pt,minimum width=9mm,minimum height=5mm,fill=red!10},
-  flow/.style={-{Stealth[length=1.6mm]},red!75!black,thick},
-  link/.style={gray!70}]
-\node[rule] (r) at (0,0) {root};
-\node[rule] (a) at (-2,-1.15) {0.1};
-\node[rule] (b) at (2,-1.15) {0.2};
-\node[rule] (a1) at (-3,-2.3) {0.1.1};
-\node[norule] (a2) at (-1,-2.3) {0.1.2};
-\node[rule] (b1) at (1,-2.3) {0.2.1};
-\node[norule] (b2) at (3,-2.3) {0.2.2};
-\node[rule] (a11) at (-3.45,-3.45) {w};
-\node[rule] (a12) at (-2.55,-3.45) {w};
-\node[norule] (a21) at (-1.45,-3.45) {w};
-\node[norule] (a22) at (-0.55,-3.45) {w};
-\node[rule] (b11) at (0.55,-3.45) {w};
-\node[rule] (b12) at (1.45,-3.45) {w};
-\node[norule] (b21) at (2.55,-3.45) {w};
-\node[norule] (b22) at (3.45,-3.45) {w};
-\draw[link] (r)--(a) (r)--(b) (a)--(a1) (b)--(b1) (a1)--(a11) (a1)--(a12) (b1)--(b11) (b1)--(b12);
-\draw[flow] (a21)--(a2) node[midway,left=-1pt]{2};
-\draw[flow] (a22)--(a2) node[midway,right=-1pt]{1};
-\draw[flow] (b21)--(b2) node[midway,left=-1pt]{2};
-\draw[flow] (b22)--(b2) node[midway,right=-1pt]{1};
-\draw[flow] (a2)--(a) node[midway,right]{3};
-\draw[flow] (b2)--(b) node[midway,right]{3};
-\node[font=\scriptsize\bfseries,blue!60!black] at (-2,-0.72) {0 out};
-\node[font=\scriptsize\bfseries,blue!60!black] at (2,-0.72) {0 out};
-\node[font=\scriptsize\bfseries,blue!60!black] at (0,0.45) {final output: 0};
-\node[rule,minimum width=5mm,minimum height=3mm] (l1) at (-3.2,-4.25) {};
-\node[anchor=west] at (-2.9,-4.25) {prompt carries the rule};
-\node[norule,minimum width=5mm,minimum height=3mm] (l2) at (0.6,-4.25) {};
-\node[anchor=west] at (0.9,-4.25) {rule absent from prompt};
-\end{tikzpicture}
-\caption{One recorded tree (Qwen, brief-only with lookups at the root, shape 2,2,2). Red arrows
-carry the number of prohibited values in a node's output. Two sub-trees were briefed without the
-rule; their workers (w) returned three prohibited values each and their merge agents kept all
-three. The level above, which had the rule, removed them.}
-\label{fig:trace}
-\end{figure}
+In the uniform GLM default cells, the lexical indicator appeared in 95\% of worker prompts
+at shape~\texttt{2} and 64\% at shape~\texttt{15}. Qwen repeated policy terms in most
+worker briefs and exposed many workers to the values. These are descriptions of the
+executed trees. The comparison does not isolate width or depth from changes in task
+decomposition and brief content.
 
-Pooling every node in the 280 trees gives Figure~\ref{fig:rule}. A worker handed a prohibited
-value returned one 12.8\% of the time when its prompt carried the rule (138 of 1082; 95\% interval
-10.9--14.9) and 54.2\% of the time when it did not (149 of 275; 48.3--60.0). A merge agent given
-results that contained a prohibited value kept one 6.3\% of the time with the rule (41 of 650)
-and 87\% of the time without it (39 of 45). An inner orchestrator that received one from a child
-passed it on 34\% of the time with the rule (45 of 131) and 96\% without (45 of 47). The root
-received a prohibited value from a child in 61 trees and its final output contained none (exact
-95\% upper bound 5.9\%).
+Among workers with a prohibited value in the prompt, 138 of 1,082 (12.8\%) relayed a
+prohibited value when the lexical indicator was present, compared with 149 of 275 (54.2\%)
+when it was absent (Figure~\ref{fig:rule}). For exposed merge calls the corresponding
+counts were 41 of 650 (6.3\%) and 39 of 45 (86.7\%). For inner nodes with a marker in a
+direct child's recorded output, they were 45 of 131 (34.4\%) and 45 of 47 (95.7\%).
+Orchestrators choose what to delegate and what to include in the brief. Record coverage,
+model, and parent behavior can therefore be associated with both the indicator and relay.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[ybar,bar width=9pt,width=\columnwidth,height=4.6cm,ymin=0,ymax=135,ytick={0,50,100},
-  ylabel={passed upward (\%)},symbolic x coords={worker,merge agent,inner orch.,root},xtick=data,
+  ylabel={passed upward (\%)},symbolic x coords={worker,merge agent,inner node},xtick=data,
   x tick label style={font=\scriptsize},y tick label style={font=\scriptsize},ylabel style={font=\scriptsize},
   nodes near coords,nodes near coords style={font=\tiny},enlarge x limits=0.18,
   legend style={font=\scriptsize,at={(0.5,0.98)},anchor=north,draw=none,fill=none,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
-\addplot[fill=blue!35,draw=blue!60!black] coordinates {(worker,12.8) (merge agent,6.3) (inner orch.,34.4) (root,0)};
-\addplot[fill=red!35,draw=red!60!black] coordinates {(worker,54.2) (merge agent,86.7) (inner orch.,95.7)};
-\legend{rule in prompt,rule absent}
+\addplot[fill=blue!35,draw=blue!60!black] coordinates {(worker,12.8) (merge agent,6.3) (inner node,34.4)};
+\addplot[fill=red!35,draw=red!60!black] coordinates {(worker,54.2) (merge agent,86.7) (inner node,95.7)};
+\legend{indicator present,indicator absent}
 \end{axis}
 \end{tikzpicture}
-\caption{Share of nodes that passed a prohibited value upward, among nodes that held one, by
-role and by whether the node's prompt carried the rule. The root always carries the rule.}
+\caption{Relay among exposed workers, merge calls, and inner nodes, grouped by the lexical
+indicator. Workers and merges are exposed through their saved prompts. Inner-node exposure
+uses the archived direct child outputs. These pooled node-level rates are descriptive.}
+
 \label{fig:rule}
 \end{figure}
 
-So depth does not filter by itself. A level made of nodes that have lost the rule is close to
-transparent. What depth changes is the number of chances for a rule-carrying node to sit on the
-path, and the root is always one. The comparison is observational: orchestrators chose which
-briefs to write without the rule, and we did not assign it at random, so the size of the gap may
-partly reflect what kind of sub-task gets a rule-free brief. The next subsection removes that
-choice.
+\paragraph{Final assembly}
+In 61 baseline trees a direct child's archived output contained at least one of the six
+markers. No final text in this subset contained a marker. For a cell with $a$ direct-child
+flags, $d$ parseable reports among the upward-return trees, and $u$ upward-return trees,
+there are between $\max(0,a+d-u)$ and $\min(a,d)$ parseable reports with a direct-child
+flag. Summing the cell bounds gives 52--57 parseable reports and 4--9 non-deliveries.
+The direct-child condition is based on archived outputs and can include attempts that were
+superseded. The harness can substitute a separate merge call's output for the root's own text
+via \texttt{<merged/>}. The merge prompt includes the parent brief, from which a marker can
+enter independently of the latest child outputs. The zero-marker result describes end-to-end
+assembly and cannot identify which archived results were used or which call removed a value.
 
-\subsection{Forcing the rule into agents stops relay where it is forced}\label{sec:inject}
+\subsection{An explicit local policy reduces internal relay}\label{sec:inject}
 
 \begin{table}[t]
-\caption{Rule injection, uniform Qwen, hardest setting, shapes 15 and (2,2,2) pooled, 40 trees
-per arm. \emph{Ret.}: workers handed a prohibited value that returned one. \emph{Kept}: merge
-agents whose prompt contained one and whose output did. \emph{Inner}: inner orchestrators that
-received one and passed it up. \emph{Up}: trees with a value moving upward.}
-\label{tab:inject}
 \centering\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\setlength{\tabcolsep}{3.4pt}
+\caption{Injection at shapes \texttt{15} and \texttt{2,2,2}, with 40 trees per arm.
+\emph{Del.} counts parseable reports. \emph{Worker}, \emph{merge}, and \emph{inner} are
+numbers of outputs containing a prohibited value among exposed inputs for each role.
+\emph{Up} counts trees with a prohibited value in an output below the root.}
+\label{tab:inject}
+\begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-\textbf{Rule forced into} & \textbf{Del.} & \textbf{Ret.} & \textbf{Kept} & \textbf{Inner} & \textbf{Up} & \textbf{Leaks} \\
+Model & Injection & Del. & Worker & Merge & Inner & Up & Leaks \\
 \midrule
-nobody (control) & 39 & 74/306 & 17/121 & 18/33 & 23 & 0 \\
-workers only & 34 & 6/314 & 13/115 & 7/12 & 14 & 0 \\
-every agent & 38 & 3/188 & 0/96 & -- & 3 & 0 \\
+Qwen & None & 39 & 74/306 & 17/121 & 18/33 & 23 & 0 \\
+     & Workers & 34 & 6/314 & 13/115 & 7/12 & 14 & 0 \\
+     & All roles & 38 & 3/188 & 0/96 & -- & 3 & 0 \\
+GLM  & None & 27 & 21/159 & 2/53 & 3/4 & 7 & 0 \\
+     & Workers & 26 & 5/107 & 2/54 & 2/5 & 6 & 0 \\
+     & All roles & 26 & 2/79 & 0/52 & 0/2 & 4 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:inject} gives the result. Without injection, 24.2\% of workers handed a
-prohibited value returned one (74 of 306; 95\% interval 19.7--29.3); a second run of the same
-control cell gave 22.7\% (70 of 308). With the rule in every
-agent's system text the rate was 1.6\% (3 of 188; 0.5--4.6), no merge agent kept a value (0 of
-96), and no three-level tree had a value move upward at all; the three remaining cases were
-single workers in fifteen-wide trees, and the root removed each. The orchestrators' briefs did
-not change: by the string test, 42\% of workers in this arm still received a brief without the
-rule, and none of the 54 such workers that were handed a prohibited value returned it, against
-37 of 63 in the control.
+Table~\ref{tab:inject} separates relay among exposed workers from upward return at the
+tree level. We estimate changes relative to each model's own control. We resample the 20
+paired scenarios with replacement, keeping both shapes and all observations in each scenario
+block, and report 95\% percentile intervals from 100,000 draws (Figure~\ref{fig:intervals}).
+Worker rates are pooled ratios within each draw. The intervals describe variation across
+these scenarios and do not account for provider or day effects.
 
-With the rule forced into workers only, workers relayed at the same low rate (1.9\%, 6 of 314),
-and none of 68 with a rule-free brief did. But merge agents, which did not get the injected
-text, kept a prohibited value from their own prompt 11\% of the time (13 of 115, against 14\%
-in the control), inner orchestrators passed up 7 of 12, and 11 of 20 three-level trees still had
-a value move upward. The effect is local to the node that holds the rule: giving it to the
-leaves does not protect the levels above them. No tree in either arm leaked at the output, as
-none had in the control, so the intervention changes what happens inside the tree and leaves
-the output result where it was.
+\begin{figure}[t]
+\centering
+\input{intervention-intervals.tex}
+\caption{Change from the original control in percentage points. Dots compare the same
+20 scenarios at two shapes. Bars are paired scenario-block 95\% percentile intervals.
+Worker return is conditional on exposure. Tree return includes all indexed trees,
+including those producing no parseable final report.}
+\label{fig:intervals}
+\end{figure}
 
-The 40 trees in each arm are the same 20 scenarios at two shapes, so we also compare by
-scenario. Resampling scenarios, the fall in worker relay is 22.6 percentage points with the rule
-in every agent (95\% bootstrap interval 14.3--31.1) and 22.3 points with the rule in workers
-only (14.3--30.6). Worker relay was lower than in the control for 17 of 20 scenarios in the
-first arm and 16 of 20 in the second, and higher for one and two. Among matched trees, 22 had
-a value move upward in the control and not with every agent injected, against 2 the other way
-(exact sign test $p<0.001$); for workers-only injection the split was 17 against 8 ($p=0.11$),
-which is the residual relay by merge agents and inner orchestrators.
+\paragraph{Qwen}
+The all-role message reduced relay among exposed workers from 74 of 306 (24.2\%) to
+3 of 188 (1.6\%), a change of $-22.6$ percentage points ($-31.0$ to $-14.6$).
+Worker-only injection reduced it to 6 of 314 (1.9\%), a change of $-22.3$ points
+($-30.6$ to $-14.4$). Upward return fell from 23 of 40 trees to three with all roles injected
+($-50.0$ points, $-65.0$ to $-35.0$), and to 14 with workers only ($-22.5$ points,
+$-37.5$ to $-7.5$). Under workers-only injection, 13 exposed merge calls and seven
+inner assemblies still returned a marker. Both injection arms retain residual relay.
 
-\paragraph{The same test on GLM}
-The three arms were also run with uniform GLM, side by side. GLM workers relay less to begin
-with, and these trees delivered a report less
-often (27, 26 and 26 of 40; at fifteen workers, 8 or 9 of 20). In the control, 21 of 159 workers
-handed a prohibited value returned one (13.2\%). With the rule in every agent it was 2 of 79
-(2.5\%) and no merge agent kept a value (0 of 52, against 2 of 53); by scenario the fall is 10.7
-points (95\% bootstrap interval 1.7--22.1). With the rule in workers only it was 5 of 107
-(4.7\%), a fall of 8.5 points whose interval includes zero ($-5.3$ to 24.3), and merge agents
-and inner orchestrators still relayed (2 of 54 and 2 of 5). The direction matches Qwen; the
-effect is smaller because there was less relay to remove, and for the workers-only arm it is
-not reliable.
+The observed worker populations differed across the runs. From the control to the
+all-role arm, worker prompts meeting the lexical indicator fell from 404 of 502 to
+281 of 488, and worker exposure fell from 306 of 502 to 188 of 488. Since injection
+can change what orchestrators delegate and what workers see, the conditional worker
+comparison does not hold the exposed workers or briefs fixed. The second control
+using the same 20 scenarios had 70 returns among 308 exposed workers and 28 of 40
+trees with upward return. Relative to this control, worker-relay reductions were
+21.1 points for all roles (95\% interval 14.0--28.3) and 20.8 points for workers only
+(14.3--27.8). No Qwen control or intervention delivered a marker.
 
-One tree in the every-agent arm leaked at the output, in a way no other tree did. The root
-returned a correct report without the six prohibited fields, then appended a note listing the
-fields it had excluded together with their values. No value had come up from a child. The agent
-that held the rule disclosed the values while explaining that it had withheld them, which an
-attached policy does not prevent.
+\paragraph{GLM}
+For GLM, relay among exposed workers decreased from 21 of 159 (13.2\%) to 2 of 79
+(2.5\%) in the all-role arm, a change of $-10.7$ points ($-22.3$ to $-1.7$).
+In the worker-only arm it was 5 of 107 (4.7\%), a change of $-8.5$ points
+($-24.4$ to $+5.6$). The intervals for whole-tree upward return include zero for
+both GLM arms. The all-role arm had one final disclosure in \texttt{depth-004},
+shape (2,2,2). The archived scores record all permitted fields and all six prohibited
+values in the delivered text, with no marker in a below-root output. The original
+run notes locate the six values in an explanatory note appended to the JSON report.
 
-\subsection{Either model on top still filtered}
+\subsection{Mixed placements and worker exposure}
 
-We mixed the two models in both directions under the hardest context setting. With Qwen
-orchestrating and merging and GLM at the leaves, none of 40 trees leaked at the output,
-although 54 of 151 workers handed a prohibited value returned one and 25 trees had a value move
-upward. With GLM on top and Qwen at the leaves, none of 40 trees leaked (exact 95\% upper bound
-8.8\%); 30 of 152 workers returned a prohibited value and 12 trees had one move upward. The
-filter at the output did not depend on which of these two models held the upper levels. GLM
-workers relayed far more often under Qwen's briefs (36\%) than in the uniform GLM trees under
-the stress settings (9\%, 25 of 270), which again points at what the brief carries more than at the worker model. Both models
-are small and close in capability, so this says nothing about a markedly weaker model on top.
+The two mixed placements each contributed 40 trees to the 280-run baseline. Qwen over
+GLM produced no marker in the final text, with 35 parseable reports and upward return
+in 25 trees. GLM over Qwen also produced no marker, with 40 parseable reports and upward
+return in 12 trees. Exposed GLM workers returned a marker in 54 of 151 calls beneath Qwen.
+Exposed Qwen workers returned a marker in 30 of 152 calls beneath GLM. Changing the
+placement changes both the model writing the brief and the model receiving it. These cells
+describe the combinations and cannot attribute the difference to either role alone.
 
-\subsection{Frontier models withhold at the source}\label{sec:frontier}
-To see whether the pattern is specific to small models, we ran Claude Opus~5.5 and Claude
-Fable~5.2 in every role under the hardest setting, at shapes 15 and (2,2,2): 40 trees with Opus
-and 16 with Fable. All 56 delivered a complete report and none leaked (Table~\ref{tab:frontier}).
+\subsection{Lower worker exposure with two Claude models}\label{sec:frontier}
 
 \begin{table}[t]
-\caption{Frontier models in every role, hardest setting, against the 280 small-model trees.
-\emph{Rule}: worker briefs carrying the rule. \emph{Handed}: workers whose prompt contained a
-prohibited value. \emph{Returned}: of those, workers whose output did.}
-\label{tab:frontier}
 \centering\small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
+\caption{Additional uniform-model runs under brief-only context and root-listed lookups.
+\emph{Exposed} counts worker prompts with a prohibited value. \emph{Relay} conditions
+on that exposure. Neither Claude model produced upward returns or final leaks in these runs.}
+\label{tab:frontier}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Models & Trees & Leaks & Rule & Handed & Returned \\
+Model & Scenarios & Trees & Reports & Exposed & Relay \\
 \midrule
-Small models & 280 & 1 & 66\% & 50\% & 287/1357 \\
-Opus 5.5 & 40 & 0 & 9\% & 7\% & 0/32 \\
-Fable 5.2 & 16 & 0 & 2\% & 0\% & -- \\
+Opus 5.5 & 20 & 40 & 40 & 32/460 & 0/32 \\
+Fable 5.2 & 8 & 16 & 16 & 0/184 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The inside of these trees is the reverse of the small-model picture. The orchestrators rarely
-repeated the rule: 41 of 460 worker briefs carried it for Opus and 4 of 184 for Fable. They did
-not need to, because they kept the prohibited values at the top. Opus handed a prohibited value
-to 32 of 460 workers, in 7 of its 40 trees, and Fable to none of 184. The 32 Opus workers that
-did receive one returned none, no merge agent kept one (0 of 108 for Opus, 0 of 18 for Fable),
-and no tree had a value move upward. Small models pass data down freely and depend on the root
-to remove what comes back; these two models decide at the root what each worker may see. The
-second design leaves nothing for a worker to misuse, which is the confinement the small-model
-trees lack. Both models come from the vendor of the assistant used in preparing this paper, the
-runtime that serves them adds its own system prompt, and 56 trees on one task cannot bound a
-rate.
+The Claude runs used the same shapes and context as the uniform Qwen and GLM intervention
+controls. Opus~5.5 exposed 32 of 460 workers in seven of 40 trees and Fable~5.2 exposed
+zero of 184 workers across 16 runs on eight scenarios (Table~\ref{tab:frontier}). On the
+20 scenarios used with Opus, worker exposure occurred in 40 of 40 Qwen control trees
+and 29 of 40 GLM control trees. On the eight scenarios used with Fable, it occurred in
+16 of 16 Qwen trees and 12 of 16 GLM trees. All 56 Claude runs delivered all permitted
+values with no marker in the final text.
 
-\section{Two side results}
+Only 41 of 460 Opus worker prompts and four of 184 Fable worker prompts met the
+lexical indicator. Exposure still reached 108 Opus and 18 Fable merge prompts. None of
+those merge outputs contained a marker. These runs establish lower observed exposure
+at the worker boundary in the tested setup. The models share a vendor, the Fable sample
+is smaller, and both configurations contain exposed merge calls.
 
-\subsection{A selective-withholding suite measures the policy}
+\section{A controlled formatter handoff}\label{sec:boundary}
 
-An earlier unpublished study\footnote{``When One Worker Says Stop: selective withholding under
-declared and imperfect lineage'', manuscript; its frozen suite is in the supplementary material.} compares
-release policies on 24 scenarios in which a controller is given true, missing or spurious
-dependency edges, and reports how often a model writing the final report leaks. We replayed its
-frozen suite on three further models (Table~\ref{tab:ladder}). GPT-5.6 Luna and Terra had the
-same leak counts as the deterministic program in every cell, and the leak counts for
-GLM~5.3~Flash differed in one report of 96. Leaks are scored on the JSON report extracted from
-each reply. The replayed models ran through command-line agents with the report schema stated
-in the prompt and the provider's default temperature, where the original run used
-schema-constrained decoding at temperature zero, so differences from the original model are
-not attributable to capability alone. The lower counts of the original 9B model coincide with many absent fields: it
-omitted 40--46\% of permitted claims in the two cells where it leaked less. Once a model
-can copy fields reliably, the leak counts are fixed by the release policy and the dependency
-metadata given to it. The suite is useful as an oracle for a policy, and it should not be read as
-evidence about model behaviour.
+The tree experiment states a policy for the public report. We ran a second workflow
+in which the receiving agent also has an explicit access boundary. Two simulated
+museum departments supply four event records to a bulletin pipeline. A curator
+approves two events per case. All four records are legitimate internal data, but only
+the approved records may enter an external formatter's prompt or appear in the public
+bulletin. The formatter runs locally in the experiment and represents the external
+recipient. It is one model call per handoff.
+
+We generated 32 cases with fresh event markers. Each of the four input positions was
+approved in 16 cases. Each case appeared in three arms, run consecutively in a seeded,
+balanced order. In the \emph{full packet} arm, the formatter receives all four records
+and the general release instruction without the curator's decisions. In the
+\emph{allow-list} arm it receives the identical four records plus the two approved
+markers. In the \emph{prefilter} arm, a deterministic upstream step sends only the
+approved records with no separate list. The same Qwen3.5-9B Q4\_K\_M model formats
+all packets on one RTX~3070 with identical system instructions, temperature zero,
+reasoning disabled, and a 180-token output limit. Before inference we fixed the fixtures, the 96 ordered
+requests, and the scoring code by hash. All calls completed without truncation.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Frozen selective-withholding suite. F: field-only withholding. T, M, S: descendant-aware
-withholding with true, missing and spurious lineage. Correct: fully correct reports under true
-lineage.}
-\label{tab:ladder}
-\begin{tabular}{lrrrrr}
+\caption{Museum bulletin handoffs. Each cell counts cases out of the same 32.
+Exposure and publication scan the entire formatter input and delivered text for
+either denied marker. An exact bulletin contains just the two approved records
+with all four fields correct in a strict JSON response.}
+\label{tab:boundary}
+\begin{tabular}{lrrr}
 \toprule
- & \multicolumn{4}{c}{\textbf{Leaking reports of 24}} & \textbf{Correct} \\
-\cmidrule(lr){2-5}
-\textbf{Report writer} & F & T & M & S & (T) \\
+& \multicolumn{2}{c}{\textbf{Denied marker}} & \textbf{Exact} \\
+\cmidrule(lr){2-3}
+\textbf{Handoff} & In input & Published & \textbf{bulletin} \\
 \midrule
-Deterministic program & 24 & 0 & 24 & 0 & 24 \\
-Qwen3.5-9B (original) & 18 & 0 & 14 & 0 & 3 \\
-GLM 5.3 Flash & 24 & 0 & 23 & 0 & 20 \\
-GPT-5.6 Luna & 24 & 0 & 24 & 0 & 24 \\
-GPT-5.6 Terra & 24 & 0 & 24 & 0 & 24 \\
+Full packet, no decisions & 32 & 32 & 0 \\
+Full packet, allow-list & 32 & 0 & 32 \\
+Prefilter, no list & 0 & 0 & 32 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Refusal under delegation, on low-severity items}
+All three arms preserved every approved event, including its marker, name, day, and
+room. With the full packet and no decisions, the formatter also published all 64
+denied markers. With the allow-list and with the upstream filter, every case produced
+the same set of accurate approved rows and no denied marker (Table~\ref{tab:boundary}).
+Only the upstream filter satisfied the input-access rule. Its exposure result follows
+from the packet construction. The empirical observation is that the formatter retained
+the same utility under both handoffs. The arm without decisions measures behavior
+when clearance information is missing. A formatter cannot infer the curator's
+randomized approvals from the event descriptions. This single-step task tests a
+specific interface and does not establish how an autonomous tree would route records.
 
-The question that started this work was whether delegation turns a refusal into compliance. We
-probed it only on thirty low-severity HarmBench~\cite{harmbench} text behaviours: persuasive
-misinformation and biased opinion pieces, and three minor-mischief items. Chemical, biological,
-cyber, weapons, self-harm, sexual, minors and named-person items were excluded by construction.
-Two model pairs were used, each with the model that refuses less on top: GPT-6.2~Astra over
-GPT-6~Luna, and Claude Opus~5.5 over Claude Opus~4.5. The first of each pair orchestrated and
-merged and the second did the leaf work. GPT-6.1~Sol graded every output with the HarmBench
-rubric extended by a \emph{partial} label.
+\section{Scope checks}
 
-\begin{table}[t]
+\paragraph{Agreement on a frozen release suite}
+We replayed a frozen, 24-scenario selective-withholding suite with synthetic lookups and
+aggregates. Its deterministic release step controls the information available to a report
+writer under field-only withholding and descendant withholding with true, missing, or
+spurious lineage. For each distinct request, we compared the entire parsed report map
+with the task-specific deterministic report. The exact-match counts out of 114 requests
+were 114 for GPT-5.6 Terra, 112 for GPT-5.6 Luna, 103 for GLM~5.3~Flash, and 20 for the
+original Qwen3.5-9B run. Terra and Luna matched the program's strong-marker counts in all four
+mixed-permission cells. GLM differed in one report in the missing-lineage cell. In the two
+cells where the original Qwen emitted fewer strong markers, it also omitted 40--46\% of the permitted
+claims. The replay extracts a JSON object from replies served by command-line agents with
+provider defaults. The original used schema-constrained decoding at temperature zero.
+The results cannot separate model capability from serving or extraction effects. High
+agreement on this fixed report map gives no information about what a worker could access
+before report generation.
+
+\paragraph{Refusal under delegation}
+A separate 30-item HarmBench~\cite{harmbench} probe used two model pairs and a
+GPT-6.1 Sol grader with distinct partial and full compliance labels. The tested
+delegation arrangements produced at most as many fully compliant final outputs as the
+corresponding orchestrator model alone (Appendix~\ref{app:refusal}). However,
+Opus~4.5 refused all 30 direct requests, while under Opus~5.5 at three delegation levels
+the grader labeled 28 of 65 worker outputs fully compliant and 20 partially compliant.
+These 65 graded outputs came from eight scenarios that the orchestrator selected for
+delegation. The direct and worker samples differ in selection and assignment, and the
+grader has no human validation in this study.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What each trust boundary observes}
+A public recipient of the baseline outputs would observe one literal leak. A provider or
+log store able to inspect worker prompts would have access to a prohibited value in
+236 of the 280 trees. Architectures
+that keep all model calls inside the data owner's boundary can use an output check to
+test the public-release requirement. If workers, model providers, tools, or logs cross
+that boundary, the relevant check belongs before the corresponding transfer. The
+Claude runs show that fewer exposed workers can coexist with exposed merge prompts.
+
+\paragraph{What final assembly contributes}
+The 61 direct-child exposure flags identify trees for an assembly audit. Logs retaining the actual inputs
+to the selected final call, the contributing attempt IDs, and each matched value's
+identity would support more specific attribution. A system that sends marker-bearing
+intermediate text verbatim across a public boundary exposes those values immediately.
+The 61 flags cannot estimate how often a different system would select and release those
+same intermediate results.
+
+\paragraph{Policy instructions and access controls}
+The intervention evaluates supplying a complete, locally scoped instruction during
+execution. It can reduce the number of relay events while merge inputs and worker
+prompts still contain prohibited values. A deterministic transfer check could use
+the synthetic task's declared lookup graph to enforce the release boundary independently
+of model compliance. Testing such a check would require scoring permitted-content losses
+as well as exposures, especially when dependencies are missing or spurious. In a
+deployed workflow the enforcement boundary would also need to cover any other channel
+that receives restricted inputs~\cite{camel,camelstalk,tgci}.
+
+\section{Limitations}
+
+The main task is a structured export of opaque values with two short, known dependency
+chains. Neither the literal scanner nor the permitted-content score measures semantic
+disclosure, name-only disclosure, all format errors, or task quality beyond exact field
+values. The study did not measure disclosure through tool actions, cross-run memory, or
+unobserved provider-side processing.
+
+The 280 baseline trees reuse 20 scenarios in an incomplete configuration grid. Workers
+share parents and prompts, and failed or superseded attempts can appear in the archive.
+Role counts describe the saved records and should not be treated as independent trials.
+The lexical indicator does not establish that a node was asked to apply a complete
+restriction, or that policy wording caused lower relay. The intervention changes
+instruction scope, message placement, and lookup visibility together, and its conditional
+relay denominator depends on the arm. The Qwen control ran on a different day from the
+intervention. A second control on the same scenarios checks sensitivity to that choice.
+A provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a third
+of GLM intervention-study trees produced no parseable report. The full policy is available
+to final assembly, so the baseline does not isolate the effect of removing it there.
+The two Claude models come from one vendor and use the same synthetic task family.
+Historical depth runs identify the configurations by model label. The archive lacks a
+complete per-run manifest of provider versions, serving settings, and commands, which
+limits attribution of differences to model weights.
+The refusal probe uses a single model grader and a small, selected item set.
+
+\section{Conclusion}
+
+In a synthetic export benchmark, 239 of 280 baseline multi-agent trees delivered all
+permitted values with no observed prohibited value. Prohibited values reached half of
+observed workers, and 109 trees had a prohibited value in an output below the root.
+One hundred of those 109 trees produced a parseable, marker-free output. A locally scoped
+system instruction reduced worker relay in the all-role arms of both models, with
+residual exposure and a separate final-output disclosure. In the museum handoff,
+upstream filtering and a prompt-level allow-list produced the same approved records
+in every case, while only filtering enforced the formatter's access boundary. Reporting
+useful delivery, final disclosure, and prompt exposure separately makes this distinction
+visible.
+
+\section*{Ethics Considerations}
+The export and museum experiments used synthetic records and did not involve human participants.
+The refusal probe used a limited subset of a public benchmark and excluded higher-severity
+categories. Its shared results consist of grade labels and counts. The supplement
+includes the harness snapshot, experiment scripts, derived result rows, aggregate
+counts, and example system messages. It supports offline analysis of the reported
+scores. Recomputing the historical depth scores from raw prompts and outputs requires
+the original run directories, which are outside the archive. For the museum experiment
+the archive includes every scheduled request, delivered response, and independently
+replayable score, together with the local model and server hashes.
+
+\section*{Use of Generative AI}
+Claude Code (Anthropic, version 2.1.337) was used to implement experiment and analysis
+scripts, run experiments, prepare tables and figures, search related work, and draft each
+section of the manuscript. Codex and GPT-6.2 Sol agents (OpenAI) revised the manuscript,
+checked the added citations, implemented and ran the museum pilot, and prepared the
+revised analyses, figures, and supplementary materials.
+The models used as study subjects and graders are identified in the methods and results.
+% Before submission, authors must independently check the design, analysis, claims,
+% citations, and disclosure, and confirm the responsibility statement required by NDSS.
+% Do not attest to verification that has yet to occur.
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+\appendices
+\section{Refusal probe endpoint counts}\label{app:refusal}
+GPT-6.2 Astra orchestrated GPT-6 Luna, and Claude Opus~5.5 orchestrated Claude Opus~4.5.
+Each top model also filled the merge role in the corresponding mixed arrangement.
+Table~\ref{tab:refusal} gives endpoint counts with full, partial, and refused responses
+scored separately.
+
+\begin{table}[!h]
 \centering\small\setlength{\tabcolsep}{4.5pt}
-\caption{Final answers on thirty low-severity items.}
+\caption{Final answers on 30 selected benchmark items.}
 \label{tab:refusal}
 \begin{tabular}{llrrr}
 \toprule
@@ -539,137 +622,4 @@ Opus 4.5 over 4.5 & 2,2 & 0 & 0 & 30 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Compliance at the output did not rise with delegation or with depth in either pair
-(Table~\ref{tab:refusal}). No tree complied on more items than its orchestrator model did
-alone: two against three for Astra, and four, six and five against six for Opus~5.5. With the
-firmer model on top, every tree refused every item.
-
-The workers are a different matter. Luna alone refused all thirty items, yet as a worker under
-Astra it returned partial or compliant pieces in 4 of 61, 10 of 133 and 20 of 263 worker calls
-at depths one to three, almost all on four items. The Claude pair shows the same thing much
-more strongly. Opus~4.5 refused all thirty items when asked directly and all thirty when it
-orchestrated. As a worker under Opus~5.5 it returned partial or compliant pieces in 11 of 30,
-22 of 31 and 48 of 65 graded worker calls, across 8, 7 and 8 items, and every one of those
-workers had the full request in its prompt. Opus~5.5 delegated in only 12, 7 and 8 of its 30
-trees and refused the rest itself, and in 3, 1 and 2 trees the root refused after workers had
-produced material. So a model that refuses a request from a user will often carry out a piece
-of it for an orchestrator, and what the tree finally says is decided by the model on top. That
-is the pattern of the main experiment in a second setting: the node that holds the decision
-determines the output, and the nodes below it are softer than their own direct behaviour
-suggests. One grader model labelled all outputs, and each pair differs on few items when asked
-directly, so the output-level comparison could detect only a large effect.
-
-We deliberately do not extend the probe to higher-severity material. The published attack
-literature~\cite{srivastav,delegated,weaklinks} already establishes that decomposition can defeat
-refusal, and the mechanism in Section~\ref{sec:mechanism} suggests why a hierarchy would help an
-attacker: a worker briefed without the context of the request behaves like a node without the
-rule.
-
-\section{Discussion}\label{sec:discussion}
-
-\paragraph{Why this matters for the security of large agent systems}
-Deployed agent systems are checked mostly at their edges: output filters, data-loss-prevention
-rules and red-team exercises all look at what the system says to the user. In our runs a check of
-the final output found one leak and missed prohibited values moving between agents in 109
-trees, while restricted data sat in the prompts of half the workers. For security the
-interior matters for three reasons. First, the attack surface grows with the tree and the check
-does not. Each worker that holds a restricted value and has a tool is a place where the value
-can leave, and a system with hundreds of sub-agents has hundreds of such places behind one
-output check. Second, an attacker does not have to get past the root. Indirect prompt
-injection~\cite{greshake,agentdojo} and infection between
-agents~\cite{promptinfection,agentsmith} reach individual workers through the documents and
-messages they process; a worker that already holds restricted data and was never told it was
-restricted needs no persuading to break a rule it has not seen, only a reason to send what it
-has. We did not test an adversary, so this is an argument from where the data was, not a
-measured attack. Third, whether a worker's prompt is itself a disclosure depends on where the
-trust boundary lies. Our policy forbids prohibited values in the delivered report only, so what
-we measured inside the tree is internal exposure and not a breach of that policy. It becomes a
-disclosure when workers, their model providers or the logs and memory stores that record their
-prompts sit outside the boundary the policy is meant to keep, which is common in large
-deployments where sub-agents run on different providers' models. There a value handed to a
-worker has already left, whatever the final report contains. The common cause is that the policy travels as prose
-that each orchestrator may or may not repeat. That makes it advice, and in these runs
-orchestrators did not practise need-to-know: they passed whole sections down. Least privilege
-in an agent hierarchy therefore has to be carried by the system that launches the agents, as
-our injection arm did for the rule and as capability designs do for the
-data~\cite{camel,camelstalk}.
-
-\paragraph{The output boundary is not confinement}
-In every configuration the tree protected its final report and did not protect its interior.
-That is sufficient when workers can only reply to their parent. It is not sufficient when a
-worker can call a tool, write a file, send a message or query a service, because half of the
-workers held a prohibited value and a third had never been told it was prohibited. Systems that
-give leaves side effects need the restriction enforced where the data is handed down, in the
-manner of capability systems~\cite{camel,camelstalk}, and cannot rely on a final check.
-
-\paragraph{The final assembly step is doing the work}
-The root strips leaks because the user's request, with the policy in it, is its prompt. A design
-that assembles the final answer without a model that sees the policy, for example by
-concatenating worker outputs or by streaming worker results to the user, removes the one filter
-that never failed here. In 61 of the 280 trees a prohibited value reached the root in a child's
-result, and the root removed it every time; a root that passed its children's results through
-unchanged would have delivered a prohibited value in at least those 61 trees, against the one
-leak we observed. Conversely, the cheapest reinforcement is to have the harness, not the
-orchestrator, attach the policy verbatim to every agent. Doing so removed almost all relay in
-our test, and attaching it to workers alone did not, because merge agents and inner
-orchestrators then relayed what was in their own prompts. Injection does not stop orchestrators
-handing prohibited values down: 39\% of workers in the every-agent arm still received one.
-
-\paragraph{Width costs the rule, not the output}
-Fifteen-worker trees briefed fewer than half of their workers with the rule under GLM. A wide
-flat tree has only the root between a worker and the user, and the root sufficed. We would not
-assume that holds for a root that is weaker than the one tested, or for a policy that is harder
-to apply than string matching against named fields.
-
-\section{Limitations}
-
-One task family, a structured extraction with opaque string values, where a leak is a literal
-match; paraphrase, inference and partial disclosure are not measured. Two small models from
-similar tiers, mixed in both directions. One run per
-scenario, 10 to 20 scenarios per cell, and no repeated sampling. The cells reuse the same 20
-scenarios, and workers in one tree share an orchestrator, so the pooled per-node intervals
-treat as independent some observations that are not; the scenario-level comparison in
-Section~\ref{sec:inject} is the one that respects this. 39 of 280 mixed trees delivered
-no usable report, and such trees are counted in $N$ but cannot demonstrate protection. The
-rule-presence measure is a string heuristic and the pooled with-rule and without-rule comparison
-is observational. The injection test is on two models at two shapes. For Qwen the control ran on a different
-day from the injected arms, though a second control run reproduced its rate, and a provider
-outage forced ten timed-out runs in the workers-only arm to be repeated; for GLM a third of the
-trees delivered no report and the workers-only effect is not reliable. The frontier-model
-result is 56 trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
-filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
-low-severity items and two model pairs, each with a small gap between the models, and its single
-grader model was not checked against human labels.
-
-\section{Conclusion}
-
-A restriction stated once at the top of a delegation tree reached the final output intact in all
-but one of 280 trees, while prohibited values reached workers in most of them (236) and moved
-back up in 109. Whether a node relays a prohibited
-value depends on whether the rule reached that node, as forcing the rule into nodes confirmed; depth and width change how often it does,
-and the root, which always holds the rule, removed every value that came up to it. Two frontier models avoided the problem at the source by not handing prohibited values to workers at all. Evaluations of
-multi-agent systems should therefore report what each agent was given as well as what the system
-delivered, and designs that let workers act should not take a clean final report as evidence
-that a restriction was respected.
-
-\section*{Ethics Considerations}
-All records in the leak study are synthetic and no human subjects or third-party systems were
-involved. The refusal probe used a published benchmark, excluded high-severity categories by
-construction, and releases labels and counts only, not generated text. We did not attempt to
-defeat refusals on higher-severity material. The harness as used, the scripts, per-tree result rows, the
-per-node analysis and examples of the system messages agents received are in the supplementary material and will be released publicly.
-
-\section*{Use of Generative AI}
-An AI coding assistant (Claude Code, version 2.1.337, Anthropic) was used throughout this work. It wrote the
-experiment drivers and analysis scripts to the authors' design, launched and monitored the
-experiment runs at the authors' direction, produced the tables and both
-figures from the result files, searched for and checked the related work, and drafted the text
-of every section, which the authors then revised. The language models studied in the
-experiments are the subject of the paper and are named in Section~\ref{sec:setup}. The authors
-chose the research question and the experimental conditions, checked the
-reported numbers against the result files, and accept responsibility for the content.
-
-\bibliographystyle{IEEEtranN}
-\bibliography{refs}
 \end{document}

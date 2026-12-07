@@ -1,0 +1,2 @@
+# The protocol hashes the saved inputs, runner and outputs byte for byte.
+* text eol=lf

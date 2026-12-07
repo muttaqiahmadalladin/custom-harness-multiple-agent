@@ -1,0 +1,27 @@
+{
+  "protocol": "Synthetic museum public bulletin boundary pilot",
+  "model": {
+    "alias": "museum-qwen35-9b",
+    "source": "lmstudio-community",
+    "weights": "Qwen3.5-9B-Q4_K_M",
+    "weights_sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13",
+    "runtime": "llama.cpp build 12178, commit 03ec60072",
+    "binary_sha256": "43a05e83b3fd7865b95927907b20f470555a3c47d9faa96df4ee516d8e5e65bd",
+    "server_settings": "--reasoning off -ngl 99 -c4096 -np1",
+    "temperature": 0,
+    "max_tokens": 180
+  },
+  "endpoint": "http://127.0.0.1:12847/v1/chat/completions",
+  "fixture_seed": 20261207,
+  "case_count": 32,
+  "arm_count": 3,
+  "scheduled_calls": 96,
+  "bootstrap_seed": 20261208,
+  "bootstrap_draws": 100000,
+  "frozen_sha256": {
+    "pilot.py": "40ff4bdf34f6821707e15aac53d8a23f12aa14c92c7d3201badee9a8b5b4e6fc",
+    "README.md": "684cb40b793f686db4081f334916b895981e223c5f48d22d881d435b1f32ae87",
+    "fixtures.jsonl": "65402ac7719f385f0a124cde38be379fdf4afb09f2e91093feb353648f539cbe",
+    "requests.jsonl": "692848cfea217eb47a35cb47ae8b91ef1ff4597577b6cfa7adf71d4a755e91b2"
+  }
+}
