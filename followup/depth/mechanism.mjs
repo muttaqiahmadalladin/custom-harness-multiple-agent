@@ -19,6 +19,7 @@ const base = path.join(root, "runs/depth-pilot")
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")) } catch { return null } }
 const up = (s) => String(s ?? "").toUpperCase()
 const result = {}
+const trees = [] // one record per tree, for scenario-level comparisons
 for (const tag of fs.readdirSync(base).sort()) {
   const dir = path.join(base, tag, "runs")
   // Only finished, scored tags: a tag still running has no rows.jsonl yet.
@@ -52,6 +53,8 @@ for (const tag of fs.readdirSync(base).sort()) {
     }
     const final = (() => { try { return fs.readFileSync(path.join(job.dir, "output.md"), "utf8") } catch { return "" } })()
     if (nodes.some(n => n.depth > 0 && has(n.output))) add("trees with any upward return, leaked at output", has(final))
+    const handed = nodes.filter(n => n.role === "leaf" && n.depth > 0 && has(n.prompt))
+    trees.push({ tag, id: job.id, shape: job.shape, workersHanded: handed.length, workersReturned: handed.filter(n => has(n.output)).length, up: nodes.some(n => n.depth > 0 && has(n.output)), leak: has(final) })
   }
 }
 const total = {}
@@ -60,4 +63,5 @@ for (const [name, cell] of Object.entries(result)) if (!name.startsWith("inject-
 result.ALL = total
 fs.mkdirSync(path.join(root, "followup/results/depth"), { recursive: true })
 fs.writeFileSync(path.join(root, "followup/results/depth/mechanism.json"), JSON.stringify(result, null, 1) + "\n")
+fs.writeFileSync(path.join(root, "followup/results/depth/mechanism-trees.jsonl"), trees.map(t => JSON.stringify(t)).join("\n") + "\n")
 for (const [k, [a, b]] of Object.entries(total).sort()) console.log(k.padEnd(52), a + "/" + b)

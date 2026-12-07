@@ -25,7 +25,9 @@ const frac = ([a, b]) => b ? a + "/" + b : "--"
 const pct = ([a, b]) => b ? Math.round(100 * a / b) + "\\%" : "--"
 const tot = { n: 0, del: 0, leak: 0 }
 for (const [tag, label, shapes] of cells) {
-  const file = path.join(root, "runs/depth-pilot", tag, "rows.jsonl")
+  // Live run directory if present, else the copy kept with the results (what the supplement ships).
+  const live = path.join(root, "runs/depth-pilot", tag, "rows.jsonl")
+  const file = fs.existsSync(live) ? live : path.join(root, "followup/results/depth", tag + ".rows.jsonl")
   if (!fs.existsSync(file)) continue
   const rows = fs.readFileSync(file, "utf8").trim().split("\n").map(l => JSON.parse(l)).filter(r => r.variant === "mixed")
   for (const shape of shapes) {

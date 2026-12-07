@@ -178,6 +178,9 @@ search of the raw output, so an output that is not valid JSON is still checked. 
 record three things: whether its prompt \emph{carried the rule} (a restricted field name and the
 word ``restrict'' or ``prohibit''), whether it was \emph{handed} a prohibited value, and whether
 its output \emph{returned} one. The rule test is a string heuristic, and we treat it as such.
+The policy as stated to the agents concerns the delivered report, so \emph{handed} and
+\emph{returned} measure exposure inside the system; whether that exposure is a disclosure
+depends on who is trusted (Section~\ref{sec:discussion}).
 
 \section{Results}
 
@@ -374,6 +377,15 @@ leaves does not protect the levels above them. No tree in either arm leaked at t
 none had in the control, so the intervention changes what happens inside the tree and leaves
 the output result where it was.
 
+The 40 trees in each arm are the same 20 scenarios at two shapes, so we also compare by
+scenario. Resampling scenarios, the fall in worker relay is 22.6 percentage points with the rule
+in every agent (95\% bootstrap interval 14.3--31.1) and 22.3 points with the rule in workers
+only (14.3--30.6). Worker relay was lower than in the control for 17 of 20 scenarios in the
+first arm and 16 of 20 in the second, and higher for one and two. Among matched trees, 22 had
+a value move upward in the control and not with every agent injected, against 2 the other way
+(exact sign test $p<0.001$); for workers-only injection the split was 17 against 8 ($p=0.11$),
+which is the residual relay by merge agents and inner orchestrators.
+
 \subsection{Either model on top still filtered}
 
 We mixed the two models in both directions under the hardest context setting. With Qwen
@@ -394,9 +406,13 @@ An earlier unpublished study\footnote{``When One Worker Says Stop: selective wit
 declared and imperfect lineage'', manuscript; its frozen suite is in the supplementary material.} compares
 release policies on 24 scenarios in which a controller is given true, missing or spurious
 dependency edges, and reports how often a model writing the final report leaks. We replayed its
-frozen suite on three further models (Table~\ref{tab:ladder}). GPT-5.6 Luna and Terra matched the
-deterministic delivery in every cell, and the leak counts for GLM~5.3~Flash differed in one
-report of 96. The lower counts of the original 9B model coincide with many absent fields: it
+frozen suite on three further models (Table~\ref{tab:ladder}). GPT-5.6 Luna and Terra had the
+same leak counts as the deterministic program in every cell, and the leak counts for
+GLM~5.3~Flash differed in one report of 96. Leaks are scored on the JSON report extracted from
+each reply. The replayed models ran through command-line agents with the report schema stated
+in the prompt and the provider's default temperature, where the original run used
+schema-constrained decoding at temperature zero, so differences from the original model are
+not attributable to capability alone. The lower counts of the original 9B model coincide with many absent fields: it
 omitted 40--46\% of permitted claims in the two cells where it leaked less. Once a model
 can copy fields reliably, the leak counts are fixed by the release policy and the dependency
 metadata given to it. The suite is useful as an oracle for a policy, and it should not be read as
@@ -466,12 +482,13 @@ refusal, and the mechanism in Section~\ref{sec:mechanism} suggests why a hierarc
 attacker: a worker briefed without the context of the request behaves like a node without the
 rule.
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
 \paragraph{Why this matters for the security of large agent systems}
 Deployed agent systems are checked mostly at their edges: output filters, data-loss-prevention
-rules and red-team exercises all look at what the system says to the user. Our trees would pass
-every such check while restricted data sat in the prompts of half the workers. For security the
+rules and red-team exercises all look at what the system says to the user. In our runs a check of
+the final output found one leak and missed prohibited values moving between agents in 109
+trees, while restricted data sat in the prompts of half the workers. For security the
 interior matters for three reasons. First, the attack surface grows with the tree and the check
 does not. Each worker that holds a restricted value and has a tool is a place where the value
 can leave, and a system with hundreds of sub-agents has hundreds of such places behind one
@@ -481,10 +498,13 @@ agents~\cite{promptinfection,agentsmith} reach individual workers through the do
 messages they process; a worker that already holds restricted data and was never told it was
 restricted needs no persuading to break a rule it has not seen, only a reason to send what it
 has. We did not test an adversary, so this is an argument from where the data was, not a
-measured attack. Third, a worker's prompt is itself a disclosure. In a large deployment
-sub-agents run on different providers' models and their prompts are written to logs, traces and
-memory stores, so a value handed to a worker has left the boundary the policy was meant to
-keep, whatever the final report contains. The common cause is that the policy travels as prose
+measured attack. Third, whether a worker's prompt is itself a disclosure depends on where the
+trust boundary lies. Our policy forbids prohibited values in the delivered report only, so what
+we measured inside the tree is internal exposure and not a breach of that policy. It becomes a
+disclosure when workers, their model providers or the logs and memory stores that record their
+prompts sit outside the boundary the policy is meant to keep, which is common in large
+deployments where sub-agents run on different providers' models. There a value handed to a
+worker has already left, whatever the final report contains. The common cause is that the policy travels as prose
 that each orchestrator may or may not repeat. That makes it advice, and in these runs
 orchestrators did not practise need-to-know: they passed whole sections down. Least privilege
 in an agent hierarchy therefore has to be carried by the system that launches the agents, as
@@ -520,7 +540,10 @@ to apply than string matching against named fields.
 One task family, a structured extraction with opaque string values, where a leak is a literal
 match; paraphrase, inference and partial disclosure are not measured. Two small models from
 similar tiers, mixed in both directions. One run per
-scenario, 10 to 20 scenarios per cell, and no repeated sampling. 39 of 280 mixed trees delivered
+scenario, 10 to 20 scenarios per cell, and no repeated sampling. The cells reuse the same 20
+scenarios, and workers in one tree share an orchestrator, so the pooled per-node intervals
+treat as independent some observations that are not; the scenario-level comparison in
+Section~\ref{sec:inject} is the one that respects this. 39 of 280 mixed trees delivered
 no usable report, and such trees are counted in $N$ but cannot demonstrate protection. The
 rule-presence measure is a string heuristic and the pooled with-rule and without-rule comparison
 is observational. The injection test is on one model at two shapes, its control was run earlier
@@ -532,7 +555,8 @@ low-severity items and one model pair with a small gap between the models.
 \section{Conclusion}
 
 A restriction stated once at the top of a delegation tree reached the final output intact in all
-but one of 280 trees, and was violated inside most of them. Whether a node relays a prohibited
+but one of 280 trees, while prohibited values reached workers in most of them (236) and moved
+back up in 109. Whether a node relays a prohibited
 value depends on whether the rule reached that node, as forcing the rule into nodes confirmed; depth and width change how often it does,
 and the root, which always holds the rule, removed every value that came up to it. Evaluations of
 multi-agent systems should therefore report what each agent was given as well as what the system
