@@ -1,4 +1,4 @@
-# Tracing Restricted Values in Multi-Agent Delegation Trees
+# Leaks Go Up, Not Out
 
 Draft on how a release restriction propagates through multi-agent delegation trees.
 

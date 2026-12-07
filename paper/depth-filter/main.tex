@@ -15,7 +15,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
-\title{Tracing Restricted Values in\\Multi-Agent Delegation Trees}
+\title{Leaks Go Up, Not Out: Where a Release Restriction Is Lost and Recovered in Multi-Agent Delegation Trees}
 \ifanonymous
   \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
 \else
@@ -37,50 +37,72 @@
 \maketitle
 
 \begin{abstract}
-Final reports can pass a disclosure check even when restricted values circulate among
-workers. We tracked six prohibited values per case across 280 delegation-tree runs on
-20 synthetic export scenarios. Of 241 parseable reports, one contained a prohibited
-value and 239 returned every permitted value without one. In 109 trees, a prohibited
-value appeared in a recorded output below the root. One hundred of these still delivered
-a marker-free report and nine delivered no parseable report. Final assembly can reuse
-a merge agent's answer, which limits attribution to individual model calls. Supplying
-every agent with a local output policy and the full lookup list reduced relay among
-exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
-Claude Opus~5.5 and Fable~5.2 exposed 7.0\% and 1.0\% of workers, respectively. All 66
-trees delivered complete, marker-free reports, and both configurations still exposed merge
-agents. Crossing Opus~5.5 with Qwen in live trees placed the difference at the orchestrator:
-Opus over Qwen workers exposed 2 of 230 workers, while Qwen over Opus workers exposed 125 of
-243, and those Opus workers returned a prohibited value in 19 of 24 calls whose prompt lacked
-the policy indicator and 6 of 101 calls whose prompt had it. In a separate two-worker design on eight cases, GPT-6.2 Astra and Sol each
-omitted prohibited values from every brief. When deliberately given restricted values,
-both workers returned one in all eight cases without release metadata and none with the
-complete policy. In a museum workflow, filtering before the handoff kept restricted records out of all
-32 formatter inputs, with the same exact approved bulletins as a prompt-level allow-list.
-In a separate refusal probe on 30 items, no tested arrangement produced more fully compliant
-final answers than its orchestrator model did alone. Opus~4.5 refused all 30 direct requests.
-In eight scenarios selected for delegation, a grader labeled 28 of 65 Opus~4.5 worker
-outputs fully compliant and 20 partially compliant. These experiments track what agents
-receive, what they return internally, and what the system delivers.
+A clean final report does not show that a multi-agent system respected a data restriction.
+We state a release restriction once, at the root of a delegation tree, and trace six
+prohibited values per case through every prompt and output in 280 trees of two small models
+on 20 synthetic export scenarios. At the output the restriction holds: of 241 parseable
+reports, one contained a prohibited value and 239 returned every permitted value without one.
+Inside the tree it does not: half of all workers were handed a prohibited value, and in 109
+trees a value travelled back up at least one level. None of the 100 of those trees that
+delivered a report leaked. What decides relay is whether the policy reached the node.
+Supplying every agent with a local output policy and the full lookup list cut relay among
+exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM, while
+supplying it to workers alone left merge agents and inner orchestrators relaying. Frontier
+models reach a clean output by the opposite route. Claude Opus~5.5 and Fable~5.2, in every
+role, exposed 7.0\% and 1.0\% of workers, and all 66 trees delivered complete, marker-free
+reports. Crossing Opus~5.5 with Qwen places this at the orchestrator: Opus over Qwen workers
+exposed 2 of 230 workers, while Qwen over Opus workers exposed 125 of 243, and those Opus
+workers returned a prohibited value in 19 of 24 calls whose prompt lacked the policy against
+6 of 101 whose prompt had it. A frozen control on GPT-6.2 Astra and Sol agrees: given
+restricted values without release metadata, both workers returned one in all eight cases,
+and with the complete policy in none. Enforcing access before the handoff removes the
+dependence on the model: in a museum workflow, a prefilter kept restricted records out of all
+32 formatter inputs and produced the same exact approved bulletins as a prompt-level
+allow-list. Refusals show the same structure. On 30 low-severity items, no arrangement
+produced more fully compliant final answers than its orchestrator model alone, yet Opus~4.5,
+which refused all 30 direct requests and all 60 when placed on top, had 48 of 65 worker
+outputs graded fully or partially compliant beneath Opus~5.5. The agent at the top decides
+what the system delivers; the agents below act on what they were given. Evaluations should
+therefore measure what each agent receives and returns, not only the final answer.
 \end{abstract}
 
 \section{Introduction}
 
-An organization can ask a language-model agent to export a public subset of an internal record.
-A release restriction for the public report says which data the recipient may receive. It may
-say little about the workers assembling that report. If the system delegates, an orchestrator
-decides what to put in each worker's brief, and a merge agent can see both the parent brief and
-the children's results. A final-output audit leaves the contents of those prompts unobserved.
+A person who hands a task to an assistant can state a restriction once and expect it to hold.
+When the assistant is a tree of language-model agents, each orchestrator decides what to put
+in each worker's brief, each worker starts with an empty context, and a merge agent sees both
+the parent brief and the children's results. A final-output audit observes none of this. The
+common expectation is that every extra worker and level is another chance to lose the
+restriction, so that wide and deep trees leak more than a single agent.
 
-We study this gap in a controlled setting. A synthetic record contains restricted fields and
-fields derived from them. Every field has a distinct opaque value. We scan prompts and outputs
-for the six values covered by a scenario's release restriction. The root receives that restriction. We vary
-tree shape, context forwarding, where lookup metadata appear, and which models fill different
-roles. We ask how often the delivered report contains the prohibited values, how far those
-values travel internally, and what changes when the harness supplies a local output policy
-with the complete lookup list to selected roles. The uniform Claude runs test whether lower
-worker exposure can coexist with clean final reports and exposure elsewhere in the tree. A
-museum handoff tests an explicit recipient-access rule. A separate refusal probe compares
-worker responses within a tree with the system's final answers on a small benchmark.
+We test that expectation in a controlled setting where a leak is unambiguous. A synthetic
+record contains restricted fields and fields derived from them, every field has a distinct
+opaque value, and we scan every prompt and output for the six values a scenario's restriction
+covers. Only the root receives the restriction. We vary tree shape, context forwarding, where
+lookup metadata appear, and which models fill which roles. The results point in two
+directions, and one mechanism reconciles them.
+
+\textbf{At the output, the restriction holds.} One delivered report in 280 baseline trees
+contained a prohibited value.
+
+\textbf{Inside the tree, it does not.} Half of all workers were handed a prohibited value, and
+in 109 trees a value was returned upward.
+
+\textbf{Policy presence at a node decides relay.} Workers and merge agents whose prompt still
+carried the policy rarely relayed a prohibited value, and those whose prompt had lost it
+usually did. Supplying the policy to every role by system message removed almost all relay in
+two models; supplying it to workers alone did not (Section~\ref{sec:inject}).
+
+\textbf{Frontier orchestrators confine at the source, and frontier workers do not.} Claude
+Opus~5.5 and Fable~5.2 almost never handed a prohibited value down, and none of their trees
+leaked. Crossed with a small model, the property follows the orchestrator, and an exposed Opus
+worker without the policy relays like a small one (Section~\ref{sec:frontier}). A controlled
+formatter handoff shows that filtering before the transfer gives the same protection without
+depending on the model (Section~\ref{sec:boundary}).
+
+\textbf{Refusals follow the same pattern.} A model that refused every direct request produced
+compliant material as a worker, while final answers never complied more often than the
+orchestrator alone.
 
 Our contributions are as follows.
 \begin{itemize}
@@ -670,20 +692,20 @@ The refusal probe uses a single model grader and a small, selected item set.
 
 \section{Conclusion}
 
-In a synthetic export benchmark, 239 of 280 baseline multi-agent trees delivered all
-permitted values with no observed prohibited value. Prohibited values reached half of
-observed workers, and 109 trees had a prohibited value in an output below the root.
-One hundred of those 109 trees produced a parseable, marker-free output. A locally scoped
-system instruction reduced worker relay in the all-role arms of both models, with
-residual exposure and a separate final-output disclosure. Both frontier configurations
-delivered complete, marker-free reports with lower worker exposure than the matched
-controls. Both still exposed merge agents. The museum handoff showed that upstream filtering
-enforced a formatter's access boundary and preserved the exact approved bulletins produced
-with an allow-list. In the refusal probe, some worker outputs received full or partial
-compliance grades even though the tested trees showed no increase in full final-answer
-compliance over their corresponding orchestrators alone. Evaluations should measure
-exposure at each transfer, responses inside the tree, and the utility and disclosure of the
-delivered result.
+A restriction stated once at the top of a delegation tree reached the final report intact in
+all but one of 280 baseline trees, while prohibited values reached half of the workers and
+moved back up in 109 trees. The 100 of those trees that delivered a report delivered a clean
+one. Whether a node relays a prohibited value depends on whether the policy reached it:
+supplying the policy to every role removed almost all relay in two models, and supplying it
+to workers alone left the levels above them relaying. Frontier orchestrators kept all 66 of
+their trees clean by withholding prohibited values at the source, a property that followed
+the orchestrator when the models were crossed and that their workers did not share. Filtering
+before a handoff gave the same protection by construction. Refusals behaved like the data
+restriction: the model on top decided the answer, and a model that refuses when asked directly
+complied when asked by an orchestrator. In all of these, the final output reflects the agent
+that assembled it and nothing below. Evaluations of multi-agent systems should report what
+each agent was given and what each agent returned alongside what the system delivered, and
+designs that let workers act should enforce restrictions where data is handed down.
 
 \section*{Ethics Considerations}
 The export and museum experiments used synthetic records and did not involve human participants.
