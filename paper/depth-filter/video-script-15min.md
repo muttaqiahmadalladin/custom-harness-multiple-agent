@@ -214,9 +214,22 @@ in the supplement. In the control, none of the 833 agents had the policy text in
 message. In the workers-only arm, all 547 workers had it and none of the 323 merge agents and
 orchestrators did. In the every-agent arm, all 788 agents had it.
 
-Three caveats, all in the paper. This is one model at two shapes. The control was run earlier,
-not alongside the injected arms. And the provider had an outage during the workers-only arm, so
-ten timed-out runs had to be repeated, and that arm delivered a report in 34 of 40 trees.
+We ran the control cell a second time and got 22.7 percent, 70 of 308, against 24.2 the first
+time. So the baseline is stable.
+
+Then the same three arms with GLM in every role. GLM workers relay less to begin with: 13.2
+percent in the control, 21 of 159. With the text in every agent it was 2.5 percent, 2 of 79, and
+no merge agent kept a value. By scenario that is a drop of 10.7 points, with an interval from
+1.7 to 22.1. Smaller than Qwen, same direction. The workers-only arm on GLM is not reliable, and
+a third of the GLM trees delivered no report.
+
+One GLM tree in the every-agent arm leaked, and it is worth describing. The root left the six
+fields out of its JSON, then added a note listing the fields it had excluded, with their values.
+That is a second kind of output failure, and it happened at the root.
+
+The caveats. Two models at two shapes. On Qwen the provider had an outage during the
+workers-only arm, so ten timed-out runs had to be repeated, and that arm delivered a report in
+34 of 40 trees.
 
 ## 9. Result five: either model on top (10:20 – 11:10)
 
@@ -234,6 +247,16 @@ all-GLM stress trees. That again points at what the brief carries more than at t
 
 These two models are small and close in capability. This says nothing about a clearly weaker
 model on top.
+
+So we also ran frontier models in every role, under the hardest setting: 40 trees with Claude
+Opus 5.5 and 16 with Claude Fable 5.2. All 56 delivered a complete report and none leaked. And
+the inside looks different. These orchestrators rarely repeated the rule: 41 of 460 worker
+briefs for Opus, 4 of 184 for Fable. They did not need to, because they kept the prohibited
+values at the top. Opus handed one to 32 of 460 workers, Fable to none of 184. The 32 that got
+one returned none, and no value moved upward in any tree. The small models pass data down and
+rely on the root to clean up. These two decide at the root what each worker may see, which is
+the confinement the small-model trees lack. It is 56 trees, two models, one vendor, so it is an
+observation and not a rate.
 
 ## 10. Two side results (11:10 – 12:30)
 
@@ -295,7 +318,8 @@ where data is handed down.
 
 **SAY:**
 What this does not show. It is one kind of task, where a leak is an exact string. Paraphrase,
-inference and partial disclosure are not measured. It is two small models of similar strength.
+inference and partial disclosure are not measured. The main data are two small models of similar
+strength, and the frontier result is 56 trees from one vendor.
 Each scenario ran once, with ten to twenty scenarios per cell. The same twenty scenarios are
 reused across all cells, so the pooled per-node intervals overstate how independent the data
 are. 39 of 280 trees delivered no
@@ -332,3 +356,6 @@ given.
 - Placement: Qwen over GLM 0/40, 54/151 workers, 25 trees; GLM over Qwen 0/40, 30/152, 12 trees. GLM workers 36% (54/151) under Qwen vs 9% (25/270) uniform.
 - Withholding suite: 24 scenarios, 96 reports per model; one model differs in 1 of 96.
 - Refusal probe: 30 items; trees comply on 2; workers 4/61, 10/133, 20/263 vs 0/79.
+- Second Qwen control: 70/308 (22.7%), 28 trees with upward movement, 39 of 40 delivered, 0 leaks.
+- GLM injection: control 21/159 (13.2%), mergers 2/53, 27 delivered; every agent 2/79 (2.5%), mergers 0/52, 26 delivered, 1 leak (root note); workers only 5/107 (4.7%), 26 delivered. By scenario: −10.7 points (1.7–22.1) every agent; −8.5 (−5.3 to 24.3) workers only. Delivery check: 0/725, 470/470 and 0/231, 706/706.
+- Frontier: Opus 5.5, 40 trees, 0 leaks, rule 41/460, handed 32/460 in 7 trees, returned 0/32, mergers 0/108. Fable 5.2, 16 trees, 0 leaks, rule 4/184, handed 0/184, mergers 0/18.

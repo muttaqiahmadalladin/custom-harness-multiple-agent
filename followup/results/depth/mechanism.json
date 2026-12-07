@@ -1,42 +1,74 @@
 {
- "frontier-opus55-both 15": {
+ "frontier-fable52-both 15": {
   "leaves carrying the rule": [
-   1,
-   75
+   0,
+   120
   ],
   "leaves handed a prohibited value": [
    0,
-   75
+   120
   ],
   "merger given, kept | rule": [
    0,
-   5
+   8
   ]
  },
- "frontier-opus55-both 2,2,2": {
+ "frontier-fable52-both 2,2,2": {
   "leaves carrying the rule": [
-   2,
-   40
+   4,
+   64
   ],
   "leaves handed a prohibited value": [
-   4,
-   40
+   0,
+   64
+  ],
+  "merger given, kept | rule": [
+   0,
+   10
+  ]
+ },
+ "frontier-opus55-both 15": {
+  "leaves carrying the rule": [
+   17,
+   300
+  ],
+  "leaves handed a prohibited value": [
+   6,
+   300
   ],
   "merger given, kept | rule": [
    0,
    20
   ],
+  "leaf handed, returned | rule": [
+   0,
+   6
+  ]
+ },
+ "frontier-opus55-both 2,2,2": {
+  "leaves carrying the rule": [
+   24,
+   160
+  ],
+  "leaves handed a prohibited value": [
+   26,
+   160
+  ],
+  "merger given, kept | rule": [
+   0,
+   79
+  ],
   "leaf handed, returned | no rule": [
    0,
-   2
+   4
   ],
   "leaf handed, returned | rule": [
    0,
-   2
+   22
   ],
   "merger given, kept | no rule": [
    0,
-   3
+   9
   ]
  },
  "glm-flash 15": {
@@ -501,6 +533,78 @@
   "root received, passed up": [
    0,
    1
+  ]
+ },
+ "inject2-qwen-control 15": {
+  "root received, passed up": [
+   0,
+   13
+  ],
+  "leaves carrying the rule": [
+   252,
+   306
+  ],
+  "leaves handed a prohibited value": [
+   198,
+   306
+  ],
+  "leaf handed, returned | no rule": [
+   17,
+   47
+  ],
+  "merger given, kept | rule": [
+   0,
+   15
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   13
+  ],
+  "leaf handed, returned | rule": [
+   16,
+   151
+  ]
+ },
+ "inject2-qwen-control 2,2,2": {
+  "leaves carrying the rule": [
+   129,
+   182
+  ],
+  "leaves handed a prohibited value": [
+   110,
+   182
+  ],
+  "leaf handed, returned | rule": [
+   11,
+   69
+  ],
+  "merger given, kept | rule": [
+   0,
+   82
+  ],
+  "inner received, passed up | rule": [
+   3,
+   20
+  ],
+  "trees with any upward return, leaked at output": [
+   0,
+   15
+  ],
+  "leaf handed, returned | no rule": [
+   26,
+   41
+  ],
+  "root received, passed up": [
+   0,
+   7
+  ],
+  "inner received, passed up | no rule": [
+   17,
+   17
+  ],
+  "merger given, kept | no rule": [
+   14,
+   15
   ]
  },
  "place-strong-over-weak 2,2": {
