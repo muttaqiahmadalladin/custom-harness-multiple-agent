@@ -46,13 +46,15 @@ a marker-free report and nine delivered no parseable report. Final assembly can 
 a merge agent's answer, which limits attribution to individual model calls. Supplying
 every agent with a local output policy and the full lookup list reduced relay among
 exposed workers from 24.2\% to 1.6\% for Qwen and from 13.2\% to 2.5\% for GLM.
-Two Claude configurations exposed 7.0\% and 1.0\% of workers, and all 66 trees delivered
-complete, marker-free reports.
-In a second experiment, a formatter produced the exact approved bulletin in all 32 cases
-under two handoffs. A prompt-level allow-list left restricted records in every formatter
-input. Filtering before the handoff kept those records out of all 32 inputs with the same
-useful output. These results show why a disclosure audit should measure both what each
-recipient receives and what the system delivers.
+Claude Opus~5.5 and Fable~5.2 exposed 7.0\% and 1.0\% of workers, respectively. All 66
+trees delivered complete, marker-free reports, and both configurations still exposed merge
+agents. In a museum workflow, filtering before the handoff kept restricted records out of all
+32 formatter inputs, with the same exact approved bulletins as a prompt-level allow-list.
+In a separate refusal probe on 30 items, no tested arrangement produced more fully compliant
+final answers than its orchestrator model did alone. Opus~4.5 refused all 30 direct requests.
+In eight scenarios selected for delegation, a grader labeled 28 of 65 Opus~4.5 worker
+outputs fully compliant and 20 partially compliant. These experiments track what agents
+receive, what they return internally, and what the system delivers.
 \end{abstract}
 
 \section{Introduction}
@@ -69,7 +71,10 @@ for the six values covered by a scenario's release restriction. The root receive
 tree shape, context forwarding, where lookup metadata appear, and which models fill different
 roles. We ask how often the delivered report contains the prohibited values, how far those
 values travel internally, and what changes when the harness supplies a local output policy
-with the complete lookup list to selected roles.
+with the complete lookup list to selected roles. The uniform Claude runs test whether lower
+worker exposure can coexist with clean final reports and exposure elsewhere in the tree. A
+museum handoff tests an explicit recipient-access rule. A separate refusal probe compares
+worker responses within a tree with the system's final answers on a small benchmark.
 
 Our contributions are as follows.
 \begin{itemize}
@@ -81,12 +86,17 @@ call using the archived harness records.
 \item We characterize prompt exposure and relay by role. Worker relay is associated with a
 lexical indicator of policy presence. A system-message intervention reduces relay when applied
 to every role, while worker-only injection leaves upstream relay and has less certain results in
-one model. Runs with two Claude models show lower worker exposure alongside persistent exposure
-in merge prompts.
+one model.
+\item We compare two frontier configurations with matched controls. The Claude trees
+show lower worker exposure and complete final reports, with prohibited values still
+reaching merge prompts.
 \item We test an explicit recipient-access rule in a second, fully archived workflow.
 A matched comparison separates the formatter's access to restricted records from its
 ability to produce a complete public bulletin. A frozen selective-withholding suite
 provides a separate check on report fidelity.
+\item We compare final-answer and worker grades in a bounded refusal probe. Some worker
+outputs were graded fully or partially compliant for a model that refused every direct
+request, while full compliance at the endpoint did not increase in the tested arrangements.
 \end{itemize}
 
 \section{Related work}
@@ -474,7 +484,7 @@ when clearance information is missing. A formatter cannot infer the curator's
 randomized approvals from the event descriptions. This single-step task tests a
 specific interface and does not establish how an autonomous tree would route records.
 
-\section{Scope checks}
+\section{Additional evaluations}
 
 \paragraph{Agreement on a frozen release suite}
 We replayed a frozen, 24-scenario selective-withholding suite with synthetic lookups and
@@ -511,8 +521,15 @@ log store able to inspect worker prompts would have access to a prohibited value
 236 of the 280 trees. Architectures
 that keep all model calls inside the data owner's boundary can use an output check to
 test the public-release requirement. If workers, model providers, tools, or logs cross
-that boundary, the relevant check belongs before the corresponding transfer. The
-Claude runs show that fewer exposed workers can coexist with exposed merge prompts.
+that boundary, the relevant check belongs before the corresponding transfer.
+
+\paragraph{Exposure depends on the recipient}
+The two Claude configurations exposed fewer workers on the matched cases. The comparison
+changes the model in every role, so it measures the resulting distribution of data across
+the tree. Exposure persisted at the merge stage, where the harness supplies the parent brief
+alongside the selected child results. A handoff rule for workers alone therefore leaves a
+separate transfer to assess when merge agents cross a trust boundary. The museum experiment
+illustrates how a filter can enforce the access rule at a specified handoff.
 
 \paragraph{What final assembly contributes}
 The 61 direct-child exposure flags identify trees for an assembly audit. Logs retaining the actual inputs
@@ -531,6 +548,14 @@ of model compliance. Testing such a check would require scoring permitted-conten
 as well as exposures, especially when dependencies are missing or spurious. In a
 deployed workflow the enforcement boundary would also need to cover any other channel
 that receives restricted inputs~\cite{camel,camelstalk,tgci}.
+
+\paragraph{Worker grades and final answers}
+The refusal probe provides a second example of why a final-answer score and a worker score
+measure different outcomes. The final comparison uses all 30 items and the corresponding
+orchestrator's direct answers. Worker grades describe the material generated on selected
+delegated assignments. Those assignments supply a different context from the direct requests,
+so the comparison characterizes the observed runs and leaves the effect of delegation on any
+individual item's grade unresolved.
 
 \section{Limitations}
 
@@ -564,11 +589,15 @@ permitted values with no observed prohibited value. Prohibited values reached ha
 observed workers, and 109 trees had a prohibited value in an output below the root.
 One hundred of those 109 trees produced a parseable, marker-free output. A locally scoped
 system instruction reduced worker relay in the all-role arms of both models, with
-residual exposure and a separate final-output disclosure. In the museum handoff,
-upstream filtering and a prompt-level allow-list produced the same approved records
-in every case, while only filtering enforced the formatter's access boundary. Reporting
-useful delivery, final disclosure, and prompt exposure separately makes this distinction
-visible.
+residual exposure and a separate final-output disclosure. Both frontier configurations
+delivered complete, marker-free reports with lower worker exposure than the matched
+controls. Both still exposed merge agents. The museum handoff showed that upstream filtering
+enforced a formatter's access boundary and preserved the exact approved bulletins produced
+with an allow-list. In the refusal probe, some worker outputs received full or partial
+compliance grades even though the tested trees showed no increase in full final-answer
+compliance over their corresponding orchestrators alone. Evaluations should measure
+exposure at each transfer, responses inside the tree, and the utility and disclosure of the
+delivered result.
 
 \section*{Ethics Considerations}
 The export and museum experiments used synthetic records and did not involve human participants.
