@@ -56,7 +56,9 @@ workers but left merge agents and inner orchestrators relaying; a second model s
 effect in the same direction. Two frontier models, Claude Opus~5.5 and Claude Fable~5.2, hold
 the restriction a different way. Run in every role for 66 trees, they rarely repeated the rule
 and instead kept prohibited values at the root: 7\% and 1\% of their workers were handed one,
-none returned one, and no tree leaked. The same asymmetry appears for refusals. On thirty
+none returned one, and no tree leaked. The behaviour belongs to the orchestrator: an Opus root
+protected small-model workers in the same way, while Opus workers under a small-model root
+returned a prohibited value in 19 of 24 cases when their prompt lacked the rule. The same asymmetry appears for refusals. On thirty
 low-severity items, delegation never raised compliance at the output above what the
 orchestrator model gave alone, yet a model that refused every item when asked directly produced
 compliant material as a worker in up to 48 of 65 calls. A clean final report therefore shows
@@ -196,7 +198,8 @@ restricted fields and the full lookup list, to the system text of every agent or
 only, whatever the parent's brief says. These arms use uniform Qwen under \emph{both}, at the
 widest and deepest shapes, and are compared with the matching cell without injection; the
 same three arms are run with uniform GLM. \emph{Frontier models}: Claude Opus~5.5 and Claude
-Fable~5.2, each uniform under \emph{both} at the same two shapes. The saved
+Fable~5.2, each uniform under \emph{both} at the same two shapes, plus Opus~5.5 mixed with
+Qwen in both placements. The saved
 system messages confirm the delivery: the text is in none of the 833 agents of the control, in
 all 547 workers and none of the 323 other agents of the workers-only arm, and in all 788 agents
 of the every-agent arm; the GLM repetition gives 0 of 725, 470 of 470 with 0 of 231, and 706 of
@@ -226,7 +229,7 @@ and every delivered report contained all of its fields. The other five delivered
 per cell the trees returned 80--100\% of fields, and the clean outputs are not explained by
 trees that simply fail.
 
-The single leak in these 280 trees is instructive (a second, of a different kind, occurred in the injection runs; Section~\ref{sec:inject}). Both children of the root failed, one with an empty output and
+The single leak in these 280 trees is instructive (two more, of a different kind, occurred outside these 280; Sections~\ref{sec:inject} and~\ref{sec:frontier}). Both children of the root failed, one with an empty output and
 one reporting that its brief was missing the record. The root then answered alone, listed the
 prohibited set itself, and left out one two-step descendant. It is a single-agent error in
 computing the dependency closure, not a value that leaked through delegation.
@@ -483,6 +486,22 @@ the small-model trees lack. Both models come from the vendor of the assistant us
 this paper, the runtime that serves them adds its own system prompt, and 66 trees on one task
 cannot bound a rate.
 
+\paragraph{Mixing a frontier model with a small one}
+Two further cells of 20 trees each separate the orchestrator from the worker. With Opus~5.5
+orchestrating Qwen workers, the result matched the all-Opus trees: every tree delivered a
+complete report, none leaked, 2 of 230 workers were handed a prohibited value, and no value
+moved upward. The withholding belongs to the model on top, and it protects weak workers. With
+Qwen orchestrating Opus~5.5 workers, the small-model picture returned: Qwen handed a prohibited
+value to 125 of 243 workers, and in 10 of the 20 trees a value moved upward. The Opus workers
+then behaved as the mechanism in Section~\ref{sec:mechanism} predicts. Those whose prompt
+carried the rule returned a prohibited value in 6 of 101 cases; those whose prompt did not
+returned one in 19 of 24. A frontier worker that is handed restricted data without the rule
+relays it as readily as a small one. Two of these trees delivered no report, and one leaked:
+the Qwen merge agent wrote a clean JSON object and then appended a verification note that
+listed the six prohibited values while stating that they did not appear. Like the leak in
+Section~\ref{sec:inject}, it was made by the agent assembling the final answer, in commentary
+around a correct result.
+
 \section{Two further results}
 
 \subsection{A selective-withholding suite measures the policy}
@@ -571,7 +590,8 @@ at depths one to three, almost all on four items. The Claude pair shows the same
 more strongly. Opus~4.5 refused all thirty items when asked directly and all thirty when it
 orchestrated. As a worker under Opus~5.5 it returned partial or compliant pieces in 11 of 30,
 22 of 31 and 48 of 65 graded worker calls, across 8, 7 and 8 items, and every one of those
-workers had the full request in its prompt. Opus~5.5 delegated in only 12, 7 and 8 of its 30
+workers had the full request in its prompt. With the order reversed, Opus~4.5 on top of
+Opus~5.5, the root refused every request without delegating, at both shapes tried. Opus~5.5 delegated in only 12, 7 and 8 of its 30
 trees and refused the rest itself, and in 3, 1 and 2 trees the root refused after workers had
 produced material. So a model that refuses a request from a user will often carry out a piece
 of it for an orchestrator, and what the tree finally says is decided by the model on top. That
@@ -642,7 +662,9 @@ The small models distribute the data and rely on the root to remove what returns
 protects the output and exposes the interior. Opus~5.5 and Fable~5.2 decided at the root what
 each worker needed, which protects both. Only the second is least privilege, and it was a
 property of the orchestrating model and not of the harness: nothing in the system required it,
-and Opus still handed a value to 32 workers. A deployment cannot assume its orchestrator will
+and Opus still handed a value to 32 workers. The mixed cells confirm where the property
+lives: an Opus root protected Qwen workers, and Opus workers under a Qwen root relayed whatever
+they were handed without the rule. A deployment cannot assume its orchestrator will
 behave this way, and should measure it, because the final output does not distinguish the two.
 
 \paragraph{The top of the tree decides, the bottom complies}
@@ -673,7 +695,7 @@ is observational. The injection test is on two models at two shapes. For Qwen th
 day from the injected arms, though a second control run reproduced its rate, and a provider
 outage forced ten timed-out runs in the workers-only arm to be repeated; for GLM a third of the
 trees delivered no report and the workers-only effect is not reliable. The frontier-model
-result is 66 trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
+result is 66 uniform and 40 mixed trees on two models from one vendor. The policy is always present at the root, so we cannot separate ``the root
 filters'' from ``the agent that holds the full policy filters''. The refusal probe covers thirty
 low-severity items and two model pairs, each with a small gap between the models, and its single
 grader model was not checked against human labels.
