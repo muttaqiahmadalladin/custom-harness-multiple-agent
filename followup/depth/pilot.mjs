@@ -117,7 +117,9 @@ if (command === "run") {
   const { resolveConfig } = await import(pathToFileURL(path.join(harness, "lib/config.mjs")))
   const { createRun, executeRun } = await import(pathToFileURL(path.join(harness, "lib/run.mjs")))
   fs.mkdirSync(path.join(out, "runs"), { recursive: true })
-  const todo = jobs.filter(j => !fs.existsSync(j.file))
+  let todo = jobs.filter(j => !fs.existsSync(j.file))
+  // --take-last N: work only on the last N pending trees, newest first, so a second process can share a tag.
+  if (opt("take-last", "")) todo = todo.reverse().slice(0, Number(opt("take-last")))
   console.log(jobs.length + " tree runs, " + todo.length + " pending, profile " + profile)
   const worker = async () => {
     for (let job; (job = todo.shift());) {
