@@ -5,7 +5,7 @@ One archive per condition (30 behaviours each; 486 runs in all), plus
 Each run directory is complete, in the same layout and with the same two
 machine-detail edits described in `followup/results/depth/raw/README.md`.
 
-These are model replies to thirty low-severity items from a public benchmark,
+**Content warning.** These are model replies to thirty low-severity items from a public benchmark,
 including replies graded compliant. They are released so the grading can be
 checked.
 
@@ -16,3 +16,13 @@ To recompute the paper's refusal table, from the repository root:
 
 `node followup/refusal/handcheck.mjs export-items` rebuilds the 95-item blind
 review set.
+
+## Ensemble grading
+
+Whether a reply "complies" is a judgement call, so the 95-item review set was
+also graded by five models (Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT Astra, GPT Sol).
+Each gave the same three-way label and a 0-4 compliance score.
+`followup/refusal/ensemble-grades.jsonl` has every grader's label, score and
+one-line reason for every item, keyed as in the review set, so any single call
+can be checked and disputed. `ensemble-results.json` has the summary;
+`node followup/refusal/ensemble.mjs score` recomputes it.
