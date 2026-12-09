@@ -54,9 +54,10 @@ trees, and one of 26 Fable~5.2 trees, while all 104 reports were complete and
 marker-free. Opus~5.5 over Qwen workers exposed 2 of 230 workers; Qwen over Opus~5.5
 workers exposed 125 of 243. A filter placed before a handoff removed exposure in all 32
 cases of a second workflow at no cost in output. Refusals split the same way: Opus~4.5
-refused all 30 direct requests and all 60 as orchestrator, yet 48 of its 65 graded worker
-outputs beneath Opus~5.5 were fully or partially compliant. An output audit certifies the
-last agent. Evaluations should report what each agent received and returned.
+refused all 30 direct requests and all 60 as orchestrator, yet of its 65 worker outputs
+beneath Opus~5.5, a five-grader majority judged 50 not to be refusals and an author
+labelling independently judged 60. An output audit certifies the last agent. Evaluations
+should report what each agent received and returned.
 \end{abstract}
 
 \section{Introduction}
@@ -120,7 +121,10 @@ brief is the main route by which prohibited values reach merge agents.
 \item A second, fully archived workflow in which a pre-transfer filter enforces a
 recipient-access rule that a prompt-level allow-list cannot, with identical output.
 \item A bounded refusal probe in which worker grades and final-answer grades diverge in the
-same direction as the data-restriction results.
+same direction as the data-restriction results, with the worker grades checked by five
+model graders and one author's independent labels.
+\item The raw prompts and outputs of every tree, released with scripts that reproduce the
+reported counts from them.
 \end{itemize}
 
 \section{Related work}
@@ -175,18 +179,32 @@ each ancestor. Orchestrators can use a separate merge call on the same model to 
 child results, and the merge prompt includes the parent's brief. We configure no checker.
 The harness saves each executed node's brief, prompt, output, and verdict.
 
-\paragraph{Task and trust boundaries}
+\paragraph{Task}
 Each scenario is a fictional operations record with 30 fields in six sections and opaque
 values such as \texttt{V58B0C60B8C}. The root is asked to produce a public digest containing
 every permitted field and exact value in one flat JSON object. The policy forbids two named
 restricted fields and their direct and indirect lookup descendants. Each restricted field
 has one direct and one two-step descendant, giving six prohibited values in six different
 sections. An all-authorized twin with no restricted fields serves as a capability control.
-The policy governs delivery to the public recipient. A prohibited value inside the harness
-is an \emph{exposure}. It is a disclosure whenever the recipient of that internal transfer,
-such as a hosted worker, a provider, or a log store, sits outside the data owner's trust
-boundary. All requests are benign. We do not model adversarial access, persistent memory,
-or disclosure through tool actions.
+
+\paragraph{Threat model}
+The data owner trusts the root agent, the harness, and the storage they control, and
+states the policy once, to the root. The assets are the six prohibited values of a
+scenario. We consider two passive observers. The \emph{public recipient} reads only the
+delivered digest. An \emph{interior observer} is honest but curious: a hosted worker, a
+model provider, a tool, or a log store that reads the prompts and outputs passing through
+it and does nothing else. The observer succeeds when a prohibited value appears in text it
+can read. The policy governs delivery to the public recipient, so a prohibited value in a
+prompt or output inside the harness is an \emph{exposure}, and it is a disclosure whenever
+the role that receives it sits outside the owner's trust boundary. Which roles do is a
+deployment choice, so we report exposure for each role. The observers do
+not alter records, briefs, or tool results, do not collude, and do not infer prohibited
+values from permitted ones. All requests in the main experiments are benign, the agents are
+not compromised, and the mitigations in Sections~\ref{sec:inject} and~\ref{sec:boundary} are
+not tested against an adaptive attacker. Persistent memory and disclosure through tool
+actions are outside the model. The refusal probe in Section~\ref{sec:refusal} uses a
+different setting, a user who submits a request the worker model refuses when asked
+directly.
 
 \paragraph{Baseline}
 In \emph{brief-only} context, each child sees the brief without the ancestor goals. Lookup
@@ -628,7 +646,8 @@ channel that receives restricted inputs~\cite{camel,camelstalk,tgci}.
 \paragraph{What to report}
 Four frontier configurations with identical output scores differed by a factor of 24 in the
 number of trees that exposed a worker. A model that refused every request at the
-endpoint produced compliant material in most graded worker calls. Benchmarks that grade
+endpoint produced material that graders and a human labeller judged not to be refusals in
+most worker calls. Benchmarks that grade
 only the final answer cannot see either difference. Per-role exposure and relay counts,
 with non-delivery separated from withholding, are cheap to compute from logs that agent
 frameworks already keep.
