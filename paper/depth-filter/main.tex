@@ -39,7 +39,7 @@
 \begin{abstract}
 A clean final report does not show that a multi-agent system kept a restriction. We state a
 release restriction once, at the root of a delegation tree, and trace six prohibited values
-per case through every prompt and output. In 280 trees of small models, one of 241
+per case through every prompt and output. In 280 trees of Qwen and GLM models, one of 241
 delivered reports contained a prohibited value, yet a prohibited value sat in a worker's
 prompt in 236 trees and travelled back up at least one level in 109. All 100 reports
 delivered from those 109 trees were marker-free. Of the 147 reports that met the output
@@ -516,7 +516,7 @@ all 20 trees delivered every permitted value with a clean final text. Uniform Qw
 exposed workers in every tree on the same scenarios. With Qwen orchestrating and merging
 over Opus~5.5 workers, every one of the 20 trees exposed workers: 125 of 243 worker
 prompts contained a prohibited value and ten trees had an upward return. Exposure moved
-with the orchestrator in both directions. Between the two small models, which both hand values
+with the orchestrator in both directions. Between Qwen and GLM~5.3, which both hand values
 down, the placements differed in relay: 54 of 151 exposed GLM workers returned a marker
 beneath Qwen, and 30 of 152 exposed Qwen workers did beneath GLM.
 
