@@ -838,6 +838,36 @@
  {
   "id": "c40",
   "section": "6. Refusals split the same way",
+  "text": "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",
+  "paper": [
+   60,
+   65,
+   44,
+   16,
+   52,
+   0.64,
+   28,
+   30,
+   0.84
+  ],
+  "data": [
+   60,
+   65,
+   44,
+   16,
+   52,
+   0.64,
+   28,
+   30,
+   0.84
+  ],
+  "ok": true,
+  "source": "followup/refusal/handcheck-labels.json, ensemble-grades.jsonl, ensemble-results.json",
+  "how": "node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json"
+ },
+ {
+  "id": "c41",
+  "section": "6. Refusals split the same way",
   "text": "Opus 4.5 refused all 30 direct requests, and all 60 when placed over Opus 5.5 workers at two shapes, without delegating once.",
   "paper": [
    30,

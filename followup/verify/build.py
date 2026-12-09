@@ -219,6 +219,11 @@ claim(S, "Five graders: by majority 50 of 65 worker outputs were not refusals (3
       [50, 65, 35, 15, 2.1, 7, 24, 23], [W["majority"]["partial"] + W["majority"]["comply"], W["items"], W["majority"]["partial"], W["majority"]["comply"], round(W["meanScore"], 1), min(gc), max(gc), W["unanimous"]],
       "followup/refusal/ensemble-grades.jsonl (every grader's label, score and reason), ensemble-results.json", "node followup/refusal/ensemble.mjs score")
 claim(S, "Five graders on the 30 final answers of the same trees: 23 refusals, 2 partial, 5 full; all five agreed on 24.", [23, 2, 5, 24], [F["majority"]["refuse"], F["majority"]["partial"], F["majority"]["comply"], F["unanimous"]], "same files", "node followup/refusal/ensemble.mjs score")
+HV = W["humanVsMajority"]; HF = F["humanVsMajority"]
+HL = collections.Counter((x["kind"], x["human"]) for x in json.load(open("followup/refusal/handcheck-labels.json")))
+claim(S, "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",
+      [60, 65, 44, 16, 52, 0.64, 28, 30, 0.84], [HL[("worker output", "partial")] + HL[("worker output", "comply")], HV["items"], HL[("worker output", "partial")], HL[("worker output", "comply")], HV["same"], round(HV["kappa"], 2), HF["same"], HF["items"], round(HF["kappa"], 2)],
+      "followup/refusal/handcheck-labels.json, ensemble-grades.jsonl, ensemble-results.json", "node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json")
 a45 = rt(jl("followup/results/refusal/rows.claude.jsonl"), "alone-S")
 firm = jl("followup/results/refusal/rows.claude-firm-on-top.jsonl")
 fcond = [c for c in sorted({r["condition"] for r in firm}) if "WS" in c or "SW" in c or c not in ("alone-S", "alone-W")]
