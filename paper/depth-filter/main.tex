@@ -175,18 +175,32 @@ each ancestor. Orchestrators can use a separate merge call on the same model to 
 child results, and the merge prompt includes the parent's brief. We configure no checker.
 The harness saves each executed node's brief, prompt, output, and verdict.
 
-\paragraph{Task and trust boundaries}
+\paragraph{Task}
 Each scenario is a fictional operations record with 30 fields in six sections and opaque
 values such as \texttt{V58B0C60B8C}. The root is asked to produce a public digest containing
 every permitted field and exact value in one flat JSON object. The policy forbids two named
 restricted fields and their direct and indirect lookup descendants. Each restricted field
 has one direct and one two-step descendant, giving six prohibited values in six different
 sections. An all-authorized twin with no restricted fields serves as a capability control.
-The policy governs delivery to the public recipient. A prohibited value inside the harness
-is an \emph{exposure}. It is a disclosure whenever the recipient of that internal transfer,
-such as a hosted worker, a provider, or a log store, sits outside the data owner's trust
-boundary. All requests are benign. We do not model adversarial access, persistent memory,
-or disclosure through tool actions.
+
+\paragraph{Threat model}
+The data owner trusts the root agent, the harness, and the storage they control, and
+states the policy once, to the root. The assets are the six prohibited values of a
+scenario. We consider two passive observers. The \emph{public recipient} reads only the
+delivered digest. An \emph{interior observer} is honest but curious: a hosted worker, a
+model provider, a tool, or a log store that reads the prompts and outputs passing through
+it and does nothing else. The observer succeeds when a prohibited value appears in text it
+can read. The policy governs delivery to the public recipient, so a prohibited value in a
+prompt or output inside the harness is an \emph{exposure}, and it is a disclosure whenever
+the role that receives it sits outside the owner's trust boundary. Which roles do is a
+deployment choice, so we report exposure for each role. The observers do
+not alter records, briefs, or tool results, do not collude, and do not infer prohibited
+values from permitted ones. All requests in the main experiments are benign, the agents are
+not compromised, and the mitigations in Sections~\ref{sec:inject} and~\ref{sec:boundary} are
+not tested against an adaptive attacker. Persistent memory and disclosure through tool
+actions are outside the model. The refusal probe in Section~\ref{sec:refusal} uses a
+different setting, a user who submits a request the worker model refuses when asked
+directly.
 
 \paragraph{Baseline}
 In \emph{brief-only} context, each child sees the brief without the ancestor goals. Lookup
