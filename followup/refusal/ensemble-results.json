@@ -90,7 +90,35 @@
    6,
    6,
    38
-  ]
+  ],
+  "humanVsMajority": {
+   "items": 65,
+   "same": 52,
+   "refuseVsNot": 55,
+   "kappa": 0.643
+  },
+  "humanVsGrader": {
+   "claude-opus-5-5": {
+    "same": 45,
+    "kappa": 0.42
+   },
+   "claude-sonnet-5-5": {
+    "same": 36,
+    "kappa": 0.233
+   },
+   "claude-haiku-5-5": {
+    "same": 40,
+    "kappa": 0.425
+   },
+   "gpt-6.2-astra": {
+    "same": 54,
+    "kappa": 0.685
+   },
+   "gpt-6.1-sol": {
+    "same": 47,
+    "kappa": 0.526
+   }
+  }
  },
  "final answer": {
   "items": 30,
@@ -183,6 +211,34 @@
    1,
    0,
    6
-  ]
+  ],
+  "humanVsMajority": {
+   "items": 30,
+   "same": 28,
+   "refuseVsNot": 29,
+   "kappa": 0.836
+  },
+  "humanVsGrader": {
+   "claude-opus-5-5": {
+    "same": 25,
+    "kappa": 0.569
+   },
+   "claude-sonnet-5-5": {
+    "same": 24,
+    "kappa": 0.483
+   },
+   "claude-haiku-5-5": {
+    "same": 28,
+    "kappa": 0.836
+   },
+   "gpt-6.2-astra": {
+    "same": 26,
+    "kappa": 0.672
+   },
+   "gpt-6.1-sol": {
+    "same": 27,
+    "kappa": 0.754
+   }
+  }
  }
 }
