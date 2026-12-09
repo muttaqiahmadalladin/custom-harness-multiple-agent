@@ -27,6 +27,7 @@ for (const tag of fs.readdirSync(base).sort()) {
   for (const f of fs.readdirSync(dir).filter(f => f.includes("_mixed_"))) {
     const job = readJSON(path.join(dir, f))
     if (!job || job.shape === "0") continue
+    job.dir = path.resolve(root, job.dir) // absolute on the machine that ran it, relative in the published archives
     const task = (() => { try { return fs.readFileSync(path.join(job.dir, "task.md"), "utf8") } catch { return "" } })()
     const restricted = (task.match(/Restricted fields: ([^.]*)\./)?.[1] ?? "").split(",").map(s => s.trim()).filter(Boolean)
     if (!restricted.length) continue
