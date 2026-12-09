@@ -8,6 +8,14 @@ The tree design (roles, briefs, push-back, verdicts) is in [docs/V2.md](docs/V2.
 
 **Endpoints** say where a model is served, **runtimes** say who runs the agent loop, and a **profile** picks one of each plus a model, reasoning level and tool set. Any runtime can use any endpoint that speaks its protocol, so you can mix them freely: a cloud GLM orchestrator over local Qwen leaves, Claude Code driving a local model through Ollama, and so on.
 
+## Checking the paper's numbers
+
+    sh followup/reproduce.sh
+
+One command, about a minute, no model calls. It extracts the raw prompts and outputs of every tree,
+recomputes the counts, and rebuilds `followup/verify/index.html`, a page that sets each number in
+the paper beside the number computed from the data, with raw examples. Needs node, python3 and tar.
+
 ## Setup
 
 ```bash
