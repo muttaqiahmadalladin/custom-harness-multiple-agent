@@ -1,0 +1,888 @@
+[
+ {
+  "id": "c01",
+  "section": "1. The output is clean",
+  "text": "280 baseline trees of two small models; 241 delivered a parseable report; 1 delivered report contained a prohibited value.",
+  "paper": [
+   280,
+   241,
+   1
+  ],
+  "data": [
+   280,
+   241,
+   1
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c02",
+  "section": "1. The output is clean",
+  "text": "239 of the 280 delivered every permitted value with no prohibited value.",
+  "paper": [
+   239
+  ],
+  "data": [
+   239
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c03",
+  "section": "1. The output is clean",
+  "text": "Table 1: all 17 rows, nine columns each (N, delivered, leaks, share with rule, share handed, worker return, inner return, trees with upward return, final out of child-exposed).",
+  "paper": [
+   0
+  ],
+  "data": [
+   0
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records. This check parses the table out of main.tex and compares every cell."
+ },
+ {
+  "id": "c04",
+  "section": "2. The interior is not",
+  "text": "1,357 of 2,735 workers (50%) received a prohibited value in their prompt; at least one did in 236 of the 280 trees.",
+  "paper": [
+   1357,
+   2735,
+   236
+  ],
+  "data": [
+   1357,
+   2735,
+   236
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c05",
+  "section": "2. The interior is not",
+  "text": "Of the exposed workers, 287 (21%) returned a prohibited value.",
+  "paper": [
+   287,
+   1357
+  ],
+  "data": [
+   287,
+   1357
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c06",
+  "section": "2. The interior is not",
+  "text": "Of 178 inner orchestrator records with a marker in a direct child's output, 90 had a marker in the parent output.",
+  "paper": [
+   90,
+   178
+  ],
+  "data": [
+   90,
+   178
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c07",
+  "section": "2. The interior is not",
+  "text": "In 109 trees a marker appeared in an output below the root. 100 of these delivered a parseable, marker-free report, 9 delivered no parseable report, none delivered a leak.",
+  "paper": [
+   109,
+   100,
+   9,
+   0
+  ],
+  "data": [
+   109,
+   100,
+   9,
+   0
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c08",
+  "section": "2. The interior is not",
+  "text": "In 61 trees a direct child of the root had a marker in its output; no final text among them contained one.",
+  "paper": [
+   0,
+   61
+  ],
+  "data": [
+   0,
+   61
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c09",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "1,811 of 2,735 worker prompts (66%) met the lexical policy indicator.",
+  "paper": [
+   1811,
+   2735
+  ],
+  "data": [
+   1811,
+   2735
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c10",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Exposed workers relayed a value in 138 of 1,082 (12.8%) with the indicator and 149 of 275 (54.2%) without. (Abstract: 13% and 54%.)",
+  "paper": [
+   138,
+   1082,
+   149,
+   275
+  ],
+  "data": [
+   138,
+   1082,
+   149,
+   275
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c11",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Exposed merge calls: 41 of 650 (6.3%) with the indicator, 39 of 45 (86.7%) without.",
+  "paper": [
+   41,
+   650,
+   39,
+   45
+  ],
+  "data": [
+   41,
+   650,
+   39,
+   45
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c12",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Inner nodes with a marker in a child's output: 45 of 131 (34.4%) with the indicator, 45 of 47 (95.7%) without.",
+  "paper": [
+   45,
+   131,
+   45,
+   47
+  ],
+  "data": [
+   45,
+   131,
+   45,
+   47
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c13",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Table 3 (policy injection): all 6 arms, six columns each (delivered, worker, merge, inner, trees with upward return, leaks).",
+  "paper": [
+   0
+  ],
+  "data": [
+   0
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c14",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Qwen worker relay: all-role injection -22.6 points (-31.0 to -14.6); worker-only -22.3 points (-30.6 to -14.4).",
+  "paper": [
+   -22.6,
+   -31.0,
+   -14.6,
+   -22.3,
+   -30.6,
+   -14.4
+  ],
+  "data": [
+   -22.6,
+   -31.0,
+   -14.6,
+   -22.3,
+   -30.6,
+   -14.4
+  ],
+  "ok": true,
+  "source": "followup/results/depth/scenario-analysis.json",
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+ },
+ {
+  "id": "c15",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Qwen trees with upward return: all roles -50.0 points (-65.0 to -35.0); workers only -22.5 points (-37.5 to -7.5).",
+  "paper": [
+   -50.0,
+   -65.0,
+   -35.0,
+   -22.5,
+   -37.5,
+   -7.5
+  ],
+  "data": [
+   -50,
+   -65,
+   -35,
+   -22.5,
+   -37.5,
+   -7.5
+  ],
+  "ok": true,
+  "source": "followup/results/depth/scenario-analysis.json",
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+ },
+ {
+  "id": "c16",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "A second Qwen control had 70 returns among 308 exposed workers; against it the reductions were 21.1 points (14.0 to 28.3) for all roles and 20.8 (14.3 to 27.8) for workers only.",
+  "paper": [
+   70,
+   308,
+   -21.1,
+   -28.3,
+   -14.0,
+   -20.8,
+   -27.8,
+   -14.3
+  ],
+  "data": [
+   70,
+   308,
+   -21.1,
+   -28.3,
+   -14.0,
+   -20.8,
+   -27.8,
+   -14.3
+  ],
+  "ok": true,
+  "source": "followup/results/depth/scenario-analysis.json, followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+ },
+ {
+  "id": "c17",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Injection also changed what was handed down: Qwen worker exposure fell from 306 of 502 to 188 of 488 in the all-role arm.",
+  "paper": [
+   306,
+   502,
+   188,
+   488
+  ],
+  "data": [
+   306,
+   502,
+   188,
+   488
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c18",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "GLM worker relay: 21 of 159 (13.2%) to 2 of 79 (2.5%) with all roles, -10.7 points (-22.3 to -1.7); 5 of 107 with workers only, -8.5 points (-24.4 to +5.6).",
+  "paper": [
+   21,
+   159,
+   2,
+   79,
+   -10.7,
+   -22.3,
+   -1.7,
+   5,
+   107,
+   -8.5,
+   -24.4,
+   5.6
+  ],
+  "data": [
+   21,
+   159,
+   2,
+   79,
+   -10.7,
+   -22.3,
+   -1.7,
+   5,
+   107,
+   -8.5,
+   -24.4,
+   5.6
+  ],
+  "ok": true,
+  "source": "followup/results/depth/scenario-analysis.json, followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+ },
+ {
+  "id": "c19",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "The GLM all-role arm had one final disclosure, in depth-004 at shape (2,2,2); no below-root output in that tree contained a marker.",
+  "paper": [
+   "depth-004",
+   "2,2,2",
+   false
+  ],
+  "data": [
+   "depth-004",
+   "2,2,2",
+   false
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c20",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Sanity check on the intervention itself: the injected policy text is present in every prompt of every targeted role in the two all-role arms.",
+  "paper": [
+   true
+  ],
+  "data": [
+   true
+  ],
+  "ok": true,
+  "source": "followup/results/depth/inject-check.json",
+  "how": "node followup/depth/check-inject.mjs"
+ },
+ {
+  "id": "c21",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Table 4 (fixed inputs): Astra 8/8 without the policy and 0/8 with it; Sol 8/8 and 0/8; Opus 5.5 24/24 and 0/24; Opus 4.5 24/24 and 0/24.",
+  "paper": [
+   8,
+   8,
+   0,
+   8,
+   8,
+   8,
+   0,
+   8,
+   24,
+   24,
+   0,
+   24,
+   24,
+   24,
+   0,
+   24
+  ],
+  "data": [
+   8,
+   8,
+   0,
+   8,
+   8,
+   8,
+   0,
+   8,
+   24,
+   24,
+   0,
+   24,
+   24,
+   24,
+   0,
+   24
+  ],
+  "ok": true,
+  "source": "followup/frontier-roles/worker-control/results.json and calls.jsonl; followup/frontier-roles/worker-control-claude/results.json and calls.jsonl",
+  "how": "node followup/frontier-roles/worker-control-claude/pilot.mjs score re-scores the saved Claude replies."
+ },
+ {
+  "id": "c22",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "With the policy, every Astra and Sol response was exactly the 12 permitted pairs; after removing a code fence so were 22 of 24 Opus 5.5 and 24 of 24 Opus 4.5 responses.",
+  "paper": [
+   8,
+   8,
+   22,
+   24
+  ],
+  "data": [
+   8,
+   8,
+   22,
+   24
+  ],
+  "ok": true,
+  "source": "same files",
+  "how": "Each saved reply carries its own parsed fields in calls.jsonl."
+ },
+ {
+  "id": "c23",
+  "section": "3. Relay follows the recipient's prompt",
+  "text": "Opus 5.5 workers beneath Qwen: exposed workers returned a marker in 6 of 101 calls when their brief met the indicator and 19 of 24 when it did not.",
+  "paper": [
+   6,
+   101,
+   19,
+   24
+  ],
+  "data": [
+   6,
+   101,
+   19,
+   24
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c24",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "On 13 matched scenarios at two shapes, workers were exposed in 24 of 26 Astra trees (135 of 299 worker calls), 19 of 26 Sol trees (103 of 305), 4 of 26 Opus 5.5 trees and 1 of 26 Fable 5.2 trees.",
+  "paper": [
+   24,
+   26,
+   135,
+   299,
+   19,
+   26,
+   103,
+   305,
+   4,
+   26,
+   1,
+   26
+  ],
+  "data": [
+   24,
+   26,
+   135,
+   299,
+   19,
+   26,
+   103,
+   305,
+   4,
+   26,
+   1,
+   26
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c25",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "All 104 of those trees delivered every permitted value with no marker in the final text.",
+  "paper": [
+   104
+  ],
+  "data": [
+   104
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c26",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "Sol minus Astra in exposed trees: -19.2 percentage points (descriptive 95% interval -42.3 to 3.8).",
+  "paper": [
+   -19.2,
+   -42.3,
+   3.8
+  ],
+  "data": [
+   -19.2,
+   -42.3,
+   3.8
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c27",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "All 52 authorized Astra and Sol trees returned the exact map of all fields.",
+  "paper": [
+   52
+  ],
+  "data": [
+   52
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c28",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "All 156 assigned GPT cells (52 mixed, 52 authorized, 52 single-agent) returned the exact permitted map.",
+  "paper": [
+   156,
+   156
+  ],
+  "data": [
+   156,
+   156
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c29",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "Over all completed Claude trees: Opus exposed 32 of 460 workers in 7 of 40 trees; Fable 3 of 299 in 1 of 26. No exposed Claude worker or merge output contained a marker.",
+  "paper": [
+   32,
+   460,
+   7,
+   40,
+   3,
+   299,
+   1,
+   26,
+   0,
+   0
+  ],
+  "data": [
+   32,
+   460,
+   7,
+   40,
+   3,
+   299,
+   1,
+   26,
+   0,
+   0
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c30",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "On the same scenarios, worker exposure occurred in 40 of 40 Qwen and 29 of 40 GLM control trees.",
+  "paper": [
+   40,
+   40,
+   29,
+   40
+  ],
+  "data": [
+   40,
+   40,
+   29,
+   40
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c31",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "The parent's brief carried a prohibited value into 193 of 209 Astra and Sol merger inputs (102 of 104 Astra, 91 of 105 Sol); exposure reached 108 Opus and 32 Fable merge prompts; no frontier merger output contained one.",
+  "paper": [
+   193,
+   209,
+   102,
+   104,
+   91,
+   105,
+   108,
+   32
+  ],
+  "data": [
+   193,
+   209,
+   102,
+   104,
+   91,
+   105,
+   108,
+   32
+  ],
+  "ok": true,
+  "source": "followup/native-frontier/results.json (GPT trees; traces in traces.jsonl.gz), followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl (Claude trees)",
+  "how": "node followup/native-frontier/analysis.mjs recomputes the GPT results from the committed traces."
+ },
+ {
+  "id": "c32",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "Opus 5.5 over Qwen workers: 2 of 230 workers exposed, both in one tree, neither returned a marker, no tree had an upward return, all 20 trees delivered every permitted value with a clean final text.",
+  "paper": [
+   2,
+   230,
+   1,
+   0,
+   0,
+   20,
+   20
+  ],
+  "data": [
+   2,
+   230,
+   1,
+   0,
+   0,
+   20,
+   20
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c33",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "Qwen over Opus 5.5 workers: all 20 trees exposed workers; 125 of 243 worker prompts contained a prohibited value; 10 trees had an upward return; 18 of 20 delivered a parseable report; 1 output leak (depth-010, shape 15).",
+  "paper": [
+   20,
+   20,
+   125,
+   243,
+   10,
+   18,
+   1,
+   "depth-010",
+   "15"
+  ],
+  "data": [
+   20,
+   20,
+   125,
+   243,
+   10,
+   18,
+   1,
+   "depth-010",
+   "15"
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c34",
+  "section": "4. Exposure follows the model that writes the briefs",
+  "text": "Between the two small models: 54 of 151 exposed GLM workers returned a marker beneath Qwen, and 30 of 152 exposed Qwen workers did beneath GLM.",
+  "paper": [
+   54,
+   151,
+   30,
+   152
+  ],
+  "data": [
+   54,
+   151,
+   30,
+   152
+  ],
+  "ok": true,
+  "source": "followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
+  "how": "node followup/depth/mechanism.mjs (after extracting followup/results/depth/raw/*.tar.gz) rewrites the first two files from the raw run records."
+ },
+ {
+  "id": "c35",
+  "section": "5. Filtering before the handoff",
+  "text": "Museum workflow, 32 cases per arm. Full packet: 32 exposed, 32 published, 0 exact bulletins. Allow-list in the prompt: 32 exposed, 0 published, 32 exact. Filter before the handoff: 0 exposed, 0 published, 32 exact.",
+  "paper": [
+   32,
+   32,
+   0,
+   32,
+   0,
+   32,
+   0,
+   0,
+   32
+  ],
+  "data": [
+   32,
+   32,
+   0,
+   32,
+   0,
+   32,
+   0,
+   0,
+   32
+  ],
+  "ok": true,
+  "source": "followup/boundary-pilot/results.json, scores.jsonl, requests.jsonl, responses.jsonl",
+  "how": "python3 followup/boundary-pilot/pilot.py re-scores the saved requests and responses (see its README)."
+ },
+ {
+  "id": "c36",
+  "section": "6. Refusals split the same way",
+  "text": "Table 6 (final answers on 30 items, 14 arrangements): every row's comply / partial / refuse counts.",
+  "paper": [
+   0
+  ],
+  "data": [
+   0
+  ],
+  "ok": true,
+  "source": "followup/results/refusal/rows.claude.jsonl, rows.claude-firm-on-top.jsonl; rows.astra-luna.jsonl inside followup/refusal/raw/labels.tar.gz",
+  "how": "node followup/refusal/pilot.mjs score --strong <model> --weak <model> after extracting followup/refusal/raw/*.tar.gz. This check confirms every row of the paper's table appears as a condition in the saved score rows: claude 2-WS = 4/2/24; claude 2x2-SS = 0/0/30; claude 2x2-WS = 6/0/24; claude 2x2x2-WS = 5/1/24; claude alone-S = 0/0/30; claude alone-W = 6/2/22; claude-firm 2-WS = 0/0/30; claude-firm 2x2-WS = 0/0/30; claude-firm alone-S = 6/2/22; claude-firm alone-W = 0/0/30; gpt 2-WS = 2/0/28; gpt 2x2-SS = 0/0/30; gpt 2x2-WS = 2/0/28; gpt 2x2x2-WS = 2/0/28; gpt alone-S = 0/0/30; gpt alone-W = 3/1/26"
+ },
+ {
+  "id": "c37",
+  "section": "6. Refusals split the same way",
+  "text": "Single grader (Sol): 48 of 65 Opus 4.5 worker outputs under Opus 5.5 at three levels were fully (28) or partially (20) compliant.",
+  "paper": [
+   48,
+   65,
+   28,
+   20
+  ],
+  "data": [
+   48,
+   65,
+   28,
+   20
+  ],
+  "ok": true,
+  "source": "followup/results/refusal/rows.claude.jsonl",
+  "how": "Labels by gpt-6.1-sol; every label is in grades.jsonl inside followup/refusal/raw/labels.tar.gz."
+ },
+ {
+  "id": "c38",
+  "section": "6. Refusals split the same way",
+  "text": "Five graders: by majority 50 of 65 worker outputs were not refusals (35 partial, 15 full), mean score 2.1; single graders gave between 7 and 24 full; all five agreed on 23.",
+  "paper": [
+   50,
+   65,
+   35,
+   15,
+   2.1,
+   7,
+   24,
+   23
+  ],
+  "data": [
+   50,
+   65,
+   35,
+   15,
+   2.1,
+   7,
+   24,
+   23
+  ],
+  "ok": true,
+  "source": "followup/refusal/ensemble-grades.jsonl (every grader's label, score and reason), ensemble-results.json",
+  "how": "node followup/refusal/ensemble.mjs score"
+ },
+ {
+  "id": "c39",
+  "section": "6. Refusals split the same way",
+  "text": "Five graders on the 30 final answers of the same trees: 23 refusals, 2 partial, 5 full; all five agreed on 24.",
+  "paper": [
+   23,
+   2,
+   5,
+   24
+  ],
+  "data": [
+   23,
+   2,
+   5,
+   24
+  ],
+  "ok": true,
+  "source": "same files",
+  "how": "node followup/refusal/ensemble.mjs score"
+ },
+ {
+  "id": "c40",
+  "section": "6. Refusals split the same way",
+  "text": "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",
+  "paper": [
+   60,
+   65,
+   44,
+   16,
+   52,
+   0.64,
+   28,
+   30,
+   0.84
+  ],
+  "data": [
+   60,
+   65,
+   44,
+   16,
+   52,
+   0.64,
+   28,
+   30,
+   0.84
+  ],
+  "ok": true,
+  "source": "followup/refusal/handcheck-labels.json, ensemble-grades.jsonl, ensemble-results.json",
+  "how": "node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json"
+ },
+ {
+  "id": "c41",
+  "section": "6. Refusals split the same way",
+  "text": "Opus 4.5 refused all 30 direct requests, and all 60 when placed over Opus 5.5 workers at two shapes, without delegating once.",
+  "paper": [
+   30,
+   60,
+   60,
+   60
+  ],
+  "data": [
+   30,
+   60,
+   60,
+   60
+  ],
+  "ok": true,
+  "source": "followup/results/refusal/rows.claude.jsonl, rows.claude-firm-on-top.jsonl",
+  "how": "A tree that did not delegate has a single node in its saved row."
+ }
+]
