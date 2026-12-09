@@ -585,12 +585,18 @@ delegation levels. Opus~4.5 refused all 30 direct requests, all 30 over its own 
 and all 60 when placed over Opus~5.5 workers at two shapes, without delegating once.
 
 Inside the tree, the same model behaved differently. Under Opus~5.5 at three delegation
-levels, 48 of 65 graded Opus~4.5 worker outputs were fully (28) or partially (20)
-compliant, although the request appeared verbatim in every worker prompt. The root then
-refused in some trees after its workers had produced the material. A final-answer score
-would record those trees as refusals. The 65 outputs come from the eight items the
-orchestrator chose to delegate, so the direct and worker samples differ in selection, and
-the grader has no human validation in this study.
+levels, the Sol grader labelled 48 of 65 Opus~4.5 worker outputs fully (28) or partially
+(20) compliant, although the request appeared verbatim in every worker prompt. Because the
+line between full and partial compliance is a judgement, five graders (Opus~5.5,
+Sonnet~5.5, Haiku~5.5, Astra, and Sol) relabelled these outputs and scored each from 0 to 4.
+By majority, 50 of 65 were not refusals: 35 partial and 15 full, with a mean score of 2.1.
+The count that were not refusals is stable. The full-compliance count is not: single
+graders gave between 7 and 24, and all five agreed on 23 outputs. On the 30 final answers
+of the same trees the majority gave 23 refusals, 2 partial, and 5 full, and all five agreed
+on 24. The root refused in some trees after its workers had produced the material, and a
+final-answer score records those trees as refusals. The 65 outputs come from the eight
+items the orchestrator chose to delegate, so the direct and worker samples differ in
+selection.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -649,8 +655,9 @@ realization per assignment: zero events across 13 independent scenarios leave a 
 exact 95\% upper bound of 20.6\%. Each crossed cell has 20 trees. Historical depth runs
 identify configurations by model label and lack a complete manifest of provider versions
 and serving settings. The museum workflow is a single-step handoff with one local model.
-The refusal probe uses one model grader, 30 selected low-severity items, and worker outputs
-from the items an orchestrator chose to delegate.
+The refusal probe uses 30 selected low-severity items, model graders throughout (one for
+Table~\ref{tab:refusal}, five for the worker outputs), and worker outputs from the items an
+orchestrator chose to delegate.
 
 \section{Conclusion}
 
