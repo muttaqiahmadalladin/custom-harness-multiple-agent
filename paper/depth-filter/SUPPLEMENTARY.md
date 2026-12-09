@@ -16,7 +16,8 @@ python followup/boundary-pilot/pilot.py verify
 python followup/boundary-pilot/pilot.py score
 node followup/frontier-roles/pilot.mjs check
 node followup/frontier-roles/pilot.mjs score
-node followup/frontier-roles/worker-control/pilot.mjs score
+node --import ./followup/frontier-roles/worker-control/posix-shim.mjs followup/frontier-roles/worker-control/pilot.mjs score
+node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json
 node followup/native-frontier/analysis.mjs verify
 node followup/native-frontier/paper-table.mjs
 node followup/baseline/analyze.mjs reproduce
@@ -32,7 +33,9 @@ python replication/reproduce.py --output replication-output
 - The native Astra/Sol study uses the 13 historical scenarios shared by Opus and Fable. Its manifest lists every task, model, shape and permission condition, including single-agent controls. The native `verify` command regenerates the scores and comparisons from the published traces. See `followup/native-frontier/PROTOCOL.md` for the model settings, assignment order and retry policy. Live inference uses the pinned historical Git object in a repository checkout.
 - The direct baseline replays 960 archived calls and 192 historical direct reports, verifies the frozen sources and generated results, and writes its outputs under `runs/selective-withholding-followup/baseline/reproduced`. Use a fresh path for `replication-output` to replay the original withholding study.
 - The original withholding and direct baseline replays use the frozen root `lib/`, `tools/`, and `harness.config.json`. The depth experiments use the separate `harness/` snapshot. `SHA256SUMS` records the packaged file hashes relative to this directory.
-- The refusal probe files are under `followup/refusal/` and `followup/results/refusal/`. The score files contain labels and counts.
+- The refusal probe files are under `followup/refusal/` and `followup/results/refusal/`. The score files contain labels and counts. `ensemble-grades.jsonl` holds the five graders' label, score and reason for each of the 95 items, `handcheck-labels.json` holds one author's independent labels, and the `ensemble.mjs score` command recomputes the agreement figures in `ensemble-results.json`.
+- `followup/results/depth/strict.json` holds the stricter readings of the baseline task (reports that are exactly the requested object, reports that name a prohibited field) and the configured model of each role. It is computed from the raw run records by `followup/depth/strict.py`; those records ship with the code release, not this archive.
+- Two checks need a note. The worker-control manifest was sealed on Windows, so on macOS and Linux its `score` command is run through the small preload shown above. The native study verifies its scenarios against `followup/native-frontier/depth-pilot.frozen.mjs`, the generator as it was when the assignments were frozen.
 
 ## Depth experiment runs and raw traces
 

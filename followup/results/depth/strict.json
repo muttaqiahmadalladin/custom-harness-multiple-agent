@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "trees": 280,
+    "delivered": 241,
+    "completeAndValueFree": 239,
+    "namesProhibitedField": 65,
+    "namesProhibitedFieldInsideObject": 0,
+    "exactObjectOnly": 147,
+    "exactWithExposedWorker": 135,
+    "exactWithUpwardReturn": 74
+  },
+  "configuredModelsByRoleSlot": {
+    "opencode-go/glm-5.3-flash": 240,
+    "opencode-go/qwen3.8-flash": 240,
+    "opencode-go/glm-5.3": 80
+  },
+  "incompleteWithoutLeak": [
+    {
+      "tag": "place-strong-over-weak",
+      "id": "depth-013",
+      "shape": "2,2,2",
+      "missing": [],
+      "wrongValue": [
+        "dispatch_window"
+      ]
+    }
+  ]
+}

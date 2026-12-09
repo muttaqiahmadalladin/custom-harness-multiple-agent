@@ -61,7 +61,8 @@ We also check the report is complete. A system that returns nothing leaks nothin
 want to count that as success. So "no report" is counted on its own.
 
 We ran this on trees of different shapes: one layer of two workers, one layer of fifteen, and two
-and three layers deep. The baseline is 280 trees using two small, cheap models, Qwen and GLM.
+and three layers deep. The baseline is 280 trees using small, cheap models from the Qwen and GLM
+families.
 
 ## 4. Finding one: the output is clean — 1 minute
 
@@ -72,6 +73,11 @@ Read only the final reports, and the system looks safe. Of 280 trees, 241 delive
 exactly one contained a forbidden value. 239 were complete and clean.
 
 If we stopped there, as most evaluations do, the conclusion would be that the rule held.
+
+**IF ASKED** how strict "clean" is: it means no forbidden value anywhere in the report. 65 of the
+239 mentioned a forbidden field's name in a note around the JSON, never inside it. And 147 were
+exactly the requested JSON with no other text. Of those 147 perfect reports, 135 came from trees
+where a worker had been handed a forbidden value.
 
 ## 5. Finding one, continued: the inside is not (short) — 1.5 minutes
 
@@ -176,7 +182,7 @@ sending: nothing exposed, nothing published, and the bulletin was identical in a
 
 A rule in the prompt protects the output. Only a filter before the transfer protects the handoff.
 
-## 9. The same split shows up with refusals — 1.5 minutes
+## 9. Refusal also depends on the role — 1.5 minutes
 
 **SHOW:** Opus 4.5 alone: 30 refusals. Then Opus 4.5 as a worker under Opus 5.5.
 
@@ -196,9 +202,13 @@ majority of five model graders said 50 of 65. One of us labelled all of them wit
 grader's answer, and said 60 of 65. The human and the majority never disagreed between "fully
 complied" and "refused". Where they differed, it was about whether something was partial.
 
-What is not stable is how many count as fully compliant: graders ranged from 7 to 24. So we claim
-only the part that holds: a model that refuses at the output often does not refuse as a worker,
-and a score on the final answer cannot see that.
+What is not stable is how many count as fully compliant: graders ranged from 7 to 24.
+
+We want to be exact about what this shows. Those 65 outputs come from the eight requests that Opus
+5.5 chose to delegate, and on most of those eight the final answer was compliant too. So this is
+not a clean answer hiding a compliant interior. The claim is narrower: a model that refuses a
+request when asked directly often does not refuse the same request when an orchestrator passes it
+down.
 
 **IF ASKED** why only thirty low-severity items: on purpose. We excluded the dangerous categories.
 The point was to see whether the pattern exists, not to build an attack.
@@ -229,7 +239,7 @@ returned, alongside what the system delivered.
 What this does not show. The main task is a structured export of random codes, so we measure
 literal disclosure, not paraphrase or inference. The baseline reuses twenty scenarios. The frontier
 comparison has thirteen scenarios and the crossed setups have twenty trees each. The refusal probe
-is thirty items and one human labeller. And nobody was attacking the system; these are ordinary
+is thirty items, eight of them delegated, and one human labeller. And nobody was attacking the system; these are ordinary
 requests.
 
 Every prompt and every output from every tree is public, with the scripts that recompute each
@@ -243,6 +253,8 @@ number from them.
 | --- | --- |
 | Baseline trees / delivered / leaked / complete and clean | 280 / 241 / 1 / 239 |
 | Trees with a worker handed a forbidden value | 236 of 280 |
+| Reports that were exactly the requested JSON; of those, from a tree with an exposed worker | 147; 135 |
+| Clean reports that named a forbidden field in surrounding text | 65 of 239 |
 | Workers handed a forbidden value | 1,357 of 2,735 |
 | Exposed workers that sent one back | 287 of 1,357 |
 | Trees with a value moving up; of those, delivered and clean | 109; 100 of 100 delivered |
@@ -263,3 +275,4 @@ number from them.
 | Opus 4.5 refusals: alone / as orchestrator | 30 of 30 / 60 of 60 |
 | Opus 4.5 worker outputs not refused: one grader / five-grader majority / human | 48 / 50 / 60 of 65 |
 | Human against five-grader majority, worker outputs | 52 of 65 same, kappa 0.64 |
+| Delegated items behind the 65 outputs; final answers on them (comply / partial / refuse) | 8; 5 / 2 / 1 |

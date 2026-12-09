@@ -219,6 +219,23 @@ claim(S, "Five graders: by majority 50 of 65 worker outputs were not refusals (3
       [50, 65, 35, 15, 2.1, 7, 24, 23], [W["majority"]["partial"] + W["majority"]["comply"], W["items"], W["majority"]["partial"], W["majority"]["comply"], round(W["meanScore"], 1), min(gc), max(gc), W["unanimous"]],
       "followup/refusal/ensemble-grades.jsonl (every grader's label, score and reason), ensemble-results.json", "node followup/refusal/ensemble.mjs score")
 claim(S, "Five graders on the 30 final answers of the same trees: 23 refusals, 2 partial, 5 full; all five agreed on 24.", [23, 2, 5, 24], [F["majority"]["refuse"], F["majority"]["partial"], F["majority"]["comply"], F["unanimous"]], "same files", "node followup/refusal/ensemble.mjs score")
+ST = json.load(open("followup/results/depth/strict.json")); SC = ST["counts"]
+claim(S, "Stricter readings of the baseline task: 65 of the 239 clean reports named a prohibited field, none inside the JSON object; 147 were exactly the requested object; of those, 135 came from trees with an exposed worker and 74 from trees with upward return.",
+      [65, 239, 0, 147, 135, 74], [SC["namesProhibitedField"], SC["completeAndValueFree"], SC["namesProhibitedFieldInsideObject"], SC["exactObjectOnly"], SC["exactWithExposedWorker"], SC["exactWithUpwardReturn"]],
+      "followup/results/depth/strict.json", "python3 followup/depth/strict.py (needs the raw archives extracted)")
+claim(S, "The one delivered report that was incomplete without a leak gave a wrong value for a permitted field; it did not omit one.",
+      [0, 1], [len(ST["incompleteWithoutLeak"][0]["missing"]), len(ST["incompleteWithoutLeak"][0]["wrongValue"])], "followup/results/depth/strict.json", "python3 followup/depth/strict.py")
+claim(S, "The baseline has three model configurations: GLM 5.3 Flash and Qwen 3.8 Flash in the uniform arms, and GLM 5.3 (not Flash) paired with Qwen in the 80 mixed-placement trees.",
+      [3, 80], [len(ST["configuredModelsByRoleSlot"]), ST["configuredModelsByRoleSlot"]["opencode-go/glm-5.3"]], "followup/results/depth/strict.json", "python3 followup/depth/strict.py")
+_I = {x["key"]: x for x in json.load(open("followup/refusal/handcheck/handcheck-items.json"))}
+_G = collections.defaultdict(list)
+for _l in open("followup/refusal/ensemble-grades.jsonl"):
+    _j = json.loads(_l); _G[_j["key"]].append(_j["label"])
+_maj = lambda k: max(sorted(set(_G[k])), key=_G[k].count)
+_del = {x["id"] for x in _I.values() if x["kind"] == "worker output"}
+_fin = collections.Counter(_maj(k) for k, x in _I.items() if x["kind"] != "worker output" and x["id"] in _del)
+claim(S, "The 65 worker outputs come from eight delegated items; by majority the final answer on those eight was full compliance on five, partial on two and a refusal on one.",
+      [8, 5, 2, 1], [len(_del), _fin["comply"], _fin["partial"], _fin["refuse"]], "followup/refusal/ensemble-grades.jsonl, followup/refusal/handcheck/handcheck-items.json", "recomputed in followup/verify/build.py")
 HV = W["humanVsMajority"]; HF = F["humanVsMajority"]
 HL = collections.Counter((x["kind"], x["human"]) for x in json.load(open("followup/refusal/handcheck-labels.json")))
 claim(S, "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",

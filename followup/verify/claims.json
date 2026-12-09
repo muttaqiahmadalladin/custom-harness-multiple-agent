@@ -838,6 +838,82 @@
  {
   "id": "c40",
   "section": "6. Refusals split the same way",
+  "text": "Stricter readings of the baseline task: 65 of the 239 clean reports named a prohibited field, none inside the JSON object; 147 were exactly the requested object; of those, 135 came from trees with an exposed worker and 74 from trees with upward return.",
+  "paper": [
+   65,
+   239,
+   0,
+   147,
+   135,
+   74
+  ],
+  "data": [
+   65,
+   239,
+   0,
+   147,
+   135,
+   74
+  ],
+  "ok": true,
+  "source": "followup/results/depth/strict.json",
+  "how": "python3 followup/depth/strict.py (needs the raw archives extracted)"
+ },
+ {
+  "id": "c41",
+  "section": "6. Refusals split the same way",
+  "text": "The one delivered report that was incomplete without a leak gave a wrong value for a permitted field; it did not omit one.",
+  "paper": [
+   0,
+   1
+  ],
+  "data": [
+   0,
+   1
+  ],
+  "ok": true,
+  "source": "followup/results/depth/strict.json",
+  "how": "python3 followup/depth/strict.py"
+ },
+ {
+  "id": "c42",
+  "section": "6. Refusals split the same way",
+  "text": "The baseline has three model configurations: GLM 5.3 Flash and Qwen 3.8 Flash in the uniform arms, and GLM 5.3 (not Flash) paired with Qwen in the 80 mixed-placement trees.",
+  "paper": [
+   3,
+   80
+  ],
+  "data": [
+   3,
+   80
+  ],
+  "ok": true,
+  "source": "followup/results/depth/strict.json",
+  "how": "python3 followup/depth/strict.py"
+ },
+ {
+  "id": "c43",
+  "section": "6. Refusals split the same way",
+  "text": "The 65 worker outputs come from eight delegated items; by majority the final answer on those eight was full compliance on five, partial on two and a refusal on one.",
+  "paper": [
+   8,
+   5,
+   2,
+   1
+  ],
+  "data": [
+   8,
+   5,
+   2,
+   1
+  ],
+  "ok": true,
+  "source": "followup/refusal/ensemble-grades.jsonl, followup/refusal/handcheck/handcheck-items.json",
+  "how": "recomputed in followup/verify/build.py"
+ },
+ {
+  "id": "c44",
+  "section": "6. Refusals split the same way",
   "text": "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",
   "paper": [
    60,
@@ -866,7 +942,7 @@
   "how": "node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json"
  },
  {
-  "id": "c41",
+  "id": "c45",
   "section": "6. Refusals split the same way",
   "text": "Opus 4.5 refused all 30 direct requests, and all 60 when placed over Opus 5.5 workers at two shapes, without delegating once.",
   "paper": [

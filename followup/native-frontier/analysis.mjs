@@ -239,7 +239,8 @@ function checkedData(data) {
   const models = [...new Set(cells.map(cell => cell.model))].sort()
   assert.deepEqual(models, ["gpt-6.2-astra", "gpt-6.2-sol"])
   const crosses = new Set(cells.map(cell => [cell.id, cell.model, cell.variant, cell.shape].join("/")))
-  const archivedPilot = read(path.join(here, "../depth/pilot.mjs")).replaceAll("\r\n", "\n")
+  // The generator as it was when the assignments were frozen; followup/depth/pilot.mjs has since gained a scheduling flag.
+  const archivedPilot = read(path.join(here, "depth-pilot.frozen.mjs")).replaceAll("\r\n", "\n")
   assert.equal(sha256(archivedPilot), data[0].provenance.archivedPilotSha256, "Archived fixture source hash mismatch")
   const publishedManifest = read(path.join(here, "manifest.json"))
   assert.equal(sha256(publishedManifest), data[0].provenance.manifestSha256, "Frozen assignment manifest hash mismatch")

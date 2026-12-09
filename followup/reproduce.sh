@@ -11,6 +11,7 @@ cp followup/results/depth/mechanism.json /tmp/mechanism.committed.json
 cp followup/results/depth/mechanism-trees.jsonl /tmp/mechanism-trees.committed.jsonl
 node followup/depth/mechanism.mjs > /dev/null
 cmp followup/results/depth/mechanism.json /tmp/mechanism.committed.json && cmp followup/results/depth/mechanism-trees.jsonl /tmp/mechanism-trees.committed.jsonl && echo "    identical to the committed results"
+python3 followup/depth/strict.py > /dev/null && echo "    stricter output readings written to followup/results/depth/strict.json"
 echo "3/5 refusal probe: final-answer table for the Opus pair ..."
 node followup/refusal/pilot.mjs score --strong claude-opus-4-5 --weak claude-opus-5-5 | grep '^| ' | cut -c1-110
 echo "4/5 refusal probe: five graders and the human labels ..."
