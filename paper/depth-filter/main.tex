@@ -674,11 +674,12 @@ where data is handed down.
 \section*{Ethics Considerations}
 The export and museum experiments used synthetic records and did not involve human participants.
 The refusal probe used a limited subset of a public benchmark and excluded higher-severity
-categories. Its shared results consist of grade labels and counts. The supplement
+categories. Its saved replies are released with the grade labels so that the grading can be checked. The supplement
 includes the harness snapshot, experiment scripts, derived result rows, aggregate
 counts, and example system messages. It supports offline analysis of the reported
-scores. Recomputing the historical depth scores from raw prompts and outputs requires
-the original run directories, which are outside the archive. For the museum experiment
+scores. The raw prompts and outputs of every depth tree are packaged with the code
+release as per-experiment archives, from which the analysis script reproduces the reported
+counts exactly; they are omitted from the review archive for size. For the museum experiment
 the archive includes every scheduled request, delivered response, and independently
 replayable score, together with the local model and server hashes. For the native Astra
 and Sol runs it includes the assignment manifest, experiment prompts, final responses,
