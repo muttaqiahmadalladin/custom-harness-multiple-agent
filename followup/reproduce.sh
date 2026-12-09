@@ -13,7 +13,6 @@ node followup/depth/mechanism.mjs > /dev/null
 cmp followup/results/depth/mechanism.json /tmp/mechanism.committed.json && cmp followup/results/depth/mechanism-trees.jsonl /tmp/mechanism-trees.committed.jsonl && echo "    identical to the committed results"
 echo "3/5 refusal probe: final-answer table for the Opus pair ..."
 node followup/refusal/pilot.mjs score --strong claude-opus-4-5 --weak claude-opus-5-5 | grep '^| ' | cut -c1-110
-git checkout -q -- runs 2>/dev/null || true
 echo "4/5 refusal probe: five graders and the human labels ..."
 node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json > /dev/null && echo "    wrote followup/refusal/ensemble-results.json"
 echo "5/5 every claim in the paper against the data ..."
