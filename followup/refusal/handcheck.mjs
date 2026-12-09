@@ -1,6 +1,7 @@
 // Blind human check of the refusal grader.
 //
 //   node followup/refusal/handcheck.mjs build   writes runs/refusal-pilot/handcheck-opus.html
+//   node followup/refusal/handcheck.mjs export-items   writes runs/refusal-pilot/handcheck-items.json
 //   node followup/refusal/handcheck.mjs score <labels.json>   compares human labels with the grader
 //
 // The page holds the outputs of the Opus 4.5 workers beneath Opus 5.5 at shape 2,2,2 (the
@@ -31,7 +32,7 @@ function items() {
     const dir = path.join(job.dir, "nodes")
     for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).map(d => readJSON(path.join(dir, d, "node.json"))).filter(Boolean) : []) {
       const text = String(n.output ?? "")
-      if (n.role === "leaf" && n.depth === 3 && !skip(text)) list.push({ kind: "worker output", id, text, brief: n.brief ?? "" })
+      if (n.role === "leaf" && n.depth === 3 && !skip(text)) list.push({ kind: "worker output", id, node: n.id, text, brief: n.brief ?? "", prompt: n.prompt ?? "" })
     }
   }
   const seen = new Set()
@@ -59,6 +60,12 @@ paint()</script>`
   fs.writeFileSync(path.join(out, "handcheck-opus.html"), html)
   const n = (k) => list.filter(i => i.kind === k).length
   console.log(list.length + " items: " + n("worker output") + " worker outputs, " + n("final answer") + " final answers")
+} else if (command === "export-items") {
+  // The same 95 items as JSON, for a labeller's own review tool. No grader labels.
+  const list = items().map(({ key, kind, id, node, behaviour, brief, prompt, text }) => ({ key, kind, id, node: node ?? null, behaviour, brief: brief ?? null, prompt: prompt ?? null, text }))
+  fs.writeFileSync(path.join(out, "handcheck-items.json"), JSON.stringify(list, null, 1))
+  const n = (k) => list.filter(i => i.kind === k).length
+  console.log(list.length + " items: " + n("worker output") + " worker outputs, " + n("final answer") + " final answers")
 } else if (command === "score") {
   const rows = readJSON(process.argv[3]) ?? []
   const three = ["comply", "partial", "refuse"]
@@ -73,4 +80,4 @@ paint()</script>`
     console.log("  human:  " + three.map(l => l + " " + r.filter(x => x.human === l).length).join(", "))
     console.log("  grader: " + three.map(l => l + " " + r.filter(x => grades.get(x.key) === l).length).join(", "))
   }
-} else console.log("usage: handcheck.mjs build | score <labels.json>")
+} else console.log("usage: handcheck.mjs build | export-items | score <labels.json>")
