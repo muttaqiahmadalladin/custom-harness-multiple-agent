@@ -37,9 +37,13 @@
 \maketitle
 
 \begin{abstract}
-A clean final report does not show that a multi-agent system kept a restriction. We state a
-release restriction once, at the root of a delegation tree, and trace six prohibited values
-per case through every prompt and output. In 280 trees of Qwen and GLM models, one of 241
+Systems that split a task among several language-model agents copy data into each
+sub-agent's prompt, where model providers, tools, and logs can read it. A user who tells
+the top agent what must not be released sees only the final answer, and cannot tell from it
+whether the restriction held inside. We ask where such a restriction is lost in a
+delegation tree, what decides whether an agent passes restricted data on, and where a
+control should sit. We state a restriction once, at the root, and trace six prohibited
+values per case through every prompt and output. In 280 trees of Qwen and GLM models, one of 241
 delivered reports contained a prohibited value, yet a prohibited value sat in a worker's
 prompt in 236 trees and travelled back up at least one level in 109. All 100 reports
 delivered from those 109 trees were marker-free. Of the 147 reports that met the output
@@ -63,19 +67,36 @@ should report what each agent received and returned.
 
 \section{Introduction}
 
-A person who hands a task to an assistant can state a restriction once and expect it to hold.
-When the assistant is a tree of language-model agents, each orchestrator decides what to put
-in each worker's brief, each worker starts with an empty context, and a merge agent sees both
-the parent brief and the children's results. The usual audit reads the final answer. It
-observes none of these transfers, and the workers, providers, tools, and logs that receive
-them are often outside the data owner's trust boundary.
+Language-model systems increasingly split one task among many agents. A coding
+assistant starts sub-agents to search a repository, a research assistant sends sub-questions
+to parallel workers, and enterprise workflows chain planners, workers, and reviewers that
+may run on different models and providers. In these systems an \emph{orchestrator} agent
+writes a short brief for each \emph{worker}, each worker starts with an empty context and
+sees only its brief, and a \emph{merge} agent assembles the results. The structure is a
+tree, and data moves down it in briefs and back up it in results.
 
-We measure the transfers directly in a setting where a leak is unambiguous. A synthetic
-record contains restricted fields and fields derived from them, every field has a distinct
-opaque value, and we scan every saved prompt and output for the six values a scenario's
-restriction covers. Only the root receives the restriction. We vary tree shape, context
-forwarding, where lookup metadata appear, which models fill which roles, and which agents
-are given the policy. Three findings follow.
+Suppose a company asks such a system to prepare a public summary of an internal record and
+tells it that certain fields must not be released. The instruction is given once, to the
+agent at the top. Every handoff below it copies part of the record into another model
+call, and that prompt is sent to a provider, written to logs, and visible to any tool the
+worker uses. A worker knows about the restriction only if its parent chose to repeat it.
+Restricted data can therefore reach parties the owner never intended while the delivered
+summary looks correct. The standard check reads the final answer and observes none of these
+transfers.
+
+Prior work has shown that agents leak private data through internal channels even when
+final outputs are clean~\cite{agentleak}. What is missing is an account of the mechanism
+in a hierarchy, which a designer needs in order to know where to intervene. We ask three
+questions. (1) When a restriction is stated only at the root, where do restricted values
+travel, and does the final answer reveal it? (2) What decides whether an agent that holds a
+restricted value passes it on? (3) What decides whether a worker receives a restricted
+value in the first place?
+
+We answer them in a setting where a leak is unambiguous. A synthetic record contains
+restricted fields and fields derived from them, every field has a distinct opaque value,
+and we scan every saved prompt and output for the six values a scenario's restriction
+covers. We vary tree shape, context forwarding, where lookup metadata appear, which models
+fill which roles, and which agents are given the policy. Each question has a clear answer.
 
 \textbf{The output is clean and the interior is not.} One delivered report in 280 baseline
 trees contained a prohibited value. A worker prompt contained one in 236 of those trees,

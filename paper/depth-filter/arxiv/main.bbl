@@ -22,6 +22,11 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem[Yagoubi et~al.(2026)Yagoubi, Badu-Marfo, and Mallah]{agentleak}
+F.~E. Yagoubi, G.~Badu-Marfo, and R.~A. Mallah, ``{AgentLeak}: A benchmark for
+  internal-channel privacy leakage in multi-agent {LLM} systems,'' \emph{arXiv
+  preprint arXiv:2602.11510}, 2026.
+
 \bibitem[Mireshghallah et~al.(2024)Mireshghallah, Kim, Zhou, et~al.]{confaide}
 N.~Mireshghallah, H.~Kim, X.~Zhou \emph{et~al.}, ``Can {LLMs} keep a secret?
   testing privacy implications of language models via contextual integrity
@@ -45,11 +50,6 @@ M.~Nakamura, A.~Kumar, S.~Mahmud, S.~Abdelnabi, S.~Zilberstein, and
   E.~Bagdasarian, ``Terrarium: Revisiting the blackboard for multi-agent
   safety, privacy, and security studies,'' \emph{arXiv preprint
   arXiv:2510.14312}, 2025.
-
-\bibitem[Yagoubi et~al.(2026)Yagoubi, Badu-Marfo, and Mallah]{agentleak}
-F.~E. Yagoubi, G.~Badu-Marfo, and R.~A. Mallah, ``{AgentLeak}: A benchmark for
-  internal-channel privacy leakage in multi-agent {LLM} systems,'' \emph{arXiv
-  preprint arXiv:2602.11510}, 2026.
 
 \bibitem[Li et~al.(2025)Li, Sun, Guan, Zhou, and Sap]{onetwothreecheck}
 \BIBentryALTinterwordspacing
