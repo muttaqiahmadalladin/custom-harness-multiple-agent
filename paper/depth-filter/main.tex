@@ -198,13 +198,13 @@ receives the release rule and all six restricted values. A \emph{public
 recipient} reads only the final digest. A passive \emph{interior observer}
 can read the prompts and replies available to its role as a worker,
 provider, tool or log store. We count exposure when a restricted value
-appears in that text. The release rule alone permits internal processing.
+appears in that text. The release rule governs only the public digest.
 If one provider already receives the full record at the root, sending it
 a worker prompt adds no new provider. Another service or a log with
 wider access may introduce an unauthorized recipient. Reporting by role
 lets the owner apply the appropriate trust boundary.
 
-Observers neither alter messages nor collude or infer values. The main
+Observers do not alter messages, collude or infer values. The main
 tasks use benign requests and uncompromised agents. We do not test
 adaptive attackers, persistent memory or disclosures through tool
 actions. Appendix~\ref{sec:refusal} separately studies benchmark requests.
