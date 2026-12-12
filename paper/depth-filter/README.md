@@ -23,7 +23,7 @@ python3 test/paper-verification.py
 
 The [verification page](../../followup/verify/index.html) pairs reported values with data and examples. Replay runs in temporary storage, leaving local model runs and the archived scores untouched. The review ZIP contains a separate offline mode. See the [reviewer guide](SUPPLEMENTARY.md).
 
-After changing analysis inputs, review all differences before accepting regenerated files. The sensitivity script's `--write` mode rebuilds projected rows from the original records. The table builder checks the saved rows and writes four LaTeX tables and the data for Figure 2. The API illustration in Figure 5 uses fictional values and requires no credentials.
+After changing analysis inputs, review all differences before accepting regenerated files. The sensitivity script's `--write` mode rebuilds projected rows from the original records. The table builder checks the saved rows and writes four LaTeX tables and the data for Figure 2. The HR illustration in Figure 5 uses fictional values.
 
 ```sh
 python3 followup/depth/sensitivity.py --check-raw
