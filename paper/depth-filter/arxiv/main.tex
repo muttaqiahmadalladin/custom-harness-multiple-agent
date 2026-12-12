@@ -27,54 +27,59 @@
 \maketitle
 
 \begin{abstract}
-An AI agent drafting a new-hire announcement can send a helper
-just the employee's office or the entire record, including a Social
-Security number. Both requests can produce the same announcement
-with exactly the approved details. How often does a correct report
-hide such exposure? We traced six restricted values per record
-through 280 delegation trees of Qwen and GLM agents on 20 synthetic
-records. Only one of 241 parseable reports contained a restricted
-value. Of 147 reports with exactly the permitted fields and values,
-135 came from trees in which a worker received a restricted value.
-In 63 of those trees, no worker returned one. Giving every agent the
-release rule reduced the share of exposed Qwen workers that returned
-a restricted value from 24.2\% to 1.6\%. Workers still received one
-in 27 of 40 trees. In a separate study with GPT-6.2 Astra and Sol,
-we examined 156 calls that combined replies below the root. In 139,
-restricted values appeared only in the parent instructions that
-the software copied into the request. Auditing exposure requires
-checking the full request sent to each agent.
+Multi-agent AI systems split a task among agents. An orchestrator writes
+instructions for helper agents, and their replies are merged into one
+report. Suppose the input holds a Social Security number that the report
+must not show. The report can be exactly right even though the number
+passed through several helpers, possibly at outside providers. A check of
+the final answer cannot tell. We traced six restricted values per record
+through 280 recorded delegation trees of Qwen and GLM agents on 20
+synthetic records. Only one of 241 parseable reports contained a
+restricted value. Of 147 exactly correct reports, 135 came from trees
+where a worker received restricted data, and in 63 of those no worker
+returned it. Giving every agent the rule cut how often exposed Qwen
+workers passed values on from 24.2\% to 1.6\%, but workers still received
+one in 27 of 40 trees. In GPT-6.2 Astra and Sol trees, 139 of 156 merge
+calls below the root received restricted data only because the harness
+copied the parent's instructions into the merge request. Evaluations
+should check the full request each agent receives, not only whether the
+final report is correct.
 \end{abstract}
 
 \section{Introduction}
 
-An HR team asks a multi-agent system to announce a new hire. The
-announcement must give the employee's name, team, office and start
-date. The record also contains a Social Security number (SSN), a
-payroll ID that HR looks up using the SSN, and a bank account number
-that HR looks up using the payroll ID. All three must stay out of the
-announcement. The system publishes exactly the four permitted facts.
-Did the outside service that checked the office receive the SSN?
+Suppose an HR team asks an AI agent system to write a welcome
+announcement for a new employee. The record lists the employee's name,
+team, office and start date. It also lists their Social Security number
+(SSN), a payroll ID that HR looks up from the SSN, and a bank account
+number looked up from that payroll ID. The announcement may include the
+first four fields and none of the last three. The system returns a
+perfect announcement. Did the outside service that checked the office
+receive the SSN?
 
-In a delegation tree, an \emph{orchestrator} divides the task and
-writes instructions, or a \emph{brief}, for each helper. A \emph{worker}
-completes a subtask. The software that runs the tree, the \emph{harness},
-can also start a separate \emph{merge} agent to combine replies.
+Many agent systems answer such requests with a delegation tree. An
+\emph{orchestrator} splits the task and writes a short instruction, a
+\emph{brief}, for each helper. A \emph{worker} completes one part, such
+as finding the office. The software running the tree, which we call the
+\emph{harness}, may call a separate \emph{merge} agent to combine the
+replies. The shape of the tree, often called its topology, sets how many
+levels of delegation there are and how many helpers each agent uses. We
+distinguish \emph{exposure}, when an agent receives a restricted value,
+from \emph{public leakage}, when the value appears in the final answer.
+Exposure breaks an access rule only if that agent may not see the value.
+
 The office worker might receive just the office field, or the
-orchestrator might paste the entire record into its brief. Either
-way the worker can return just the office and the system can publish
-the same announcement.
-
-We call receipt of a restricted value \emph{exposure} and its appearance
-in the final answer \emph{public leakage}. Exposure violates an access
-rule only when the recipient lacks permission. AgentLeak~\cite{agentleak}
-finds more disclosures in internal messages than in final outputs.
-RECONS~\cite{recons} shows that changing the tree shape changes which
-agents receive sensitive data while final leakage stays flat.
-To decide what to change, a system builder also needs to know who
-supplied the value. Did a worker return it, did an orchestrator put
-it in a brief, or did the harness copy it into a new request?
-Figure~\ref{fig:route} shows how two routes can coincide.
+orchestrator might paste the whole record into its brief. Either way the
+worker can return just the office, and the announcement can still be
+exactly right. A check of the final answer passes, yet the SSN may have
+reached an outside provider. AgentLeak~\cite{agentleak} finds more disclosures
+in internal messages than in final outputs. RECONS~\cite{recons} shows
+that changing the tree shape changes which agents receive sensitive data
+while final-output leakage stays flat. To decide what to change, whoever
+builds the harness also needs to know \emph{who supplied the value}. Did
+a worker return it, did an orchestrator put it in a brief, or did the
+harness copy it into a new request? Figure~\ref{fig:route} shows a
+recorded case where two of these routes coincide.
 
 \begin{figure}[t]
 \centering
@@ -90,62 +95,72 @@ Figure~\ref{fig:route} shows how two routes can coincide.
 \draw[flow] (worker.east) -- (merge.205);
 \draw[flow] (merge.east) -- (out.west);
 \end{tikzpicture}
-\caption{In this GPT-6.2 Astra run, a worker returned the restricted
-reviewer code and the harness copied it from the parent's brief.
-The merge agent received the code twice and omitted it from its
-four-field reply. The final report contained exactly the 24 permitted
-pairs.}
+\caption{One restricted value reaching a merge agent by two routes in a
+recorded GPT-6.2 Astra run. The value is a random code standing in for an
+SSN. A worker returned it, and the harness also copied it from the
+parent's brief. The merge agent left it out, and the final report held
+exactly the 24 permitted pairs. Deleting the value from the worker's
+reply alone would still leave the harness's copy.}
 \label{fig:route}
 \end{figure}
 
-We record the prompts and replies at each step. Our fictional
-operations records have two restricted fields, each with two further
-values linked by lookups, like the payroll ID and bank account.
-All fields use random codes so their format gives no clue to their
-status. In the baseline, only the root receives the release rule
-directly from us. We find three ways that an output audit can miss
-exposure.
+We built a harness that saves every brief, prompt and reply, and ran it
+on synthetic records shaped like the HR example. Two fields per record
+are restricted, and each has a one-step and a two-step lookup, like the
+payroll ID and bank account, giving six restricted values per record. So
+that models cannot spot restricted values by their format, every value
+is a random code such as \texttt{V58B0C60B8C} rather than a real-looking
+SSN. In the baseline the rule goes only to the root orchestrator, and we
+search every saved message for the six values. We find three ways that a
+check of the final answer misses exposure.
 
-\smallskip\noindent\textbf{1. Workers can receive a value without returning it.}
-A worker received a restricted value in 135 of the 147 trees that
-delivered an exact report. In 72 of those trees a worker returned
-a value from its prompt. In the other 63, even an audit of every
-worker reply would miss the exposure (Section~\ref{sec:mechanism}).
+\smallskip\noindent\textbf{1. A correct report does not show that no agent saw the data.}
+Of 147 baseline trees whose report held exactly the permitted fields and
+values, 135 had sent a restricted value to at least one worker. In 72, a
+worker passed that value back up and it was dropped higher up. In the
+other 63, no worker returned it, so even a check of every worker reply
+would miss the exposure (Section~\ref{sec:mechanism}).
 
-\smallskip\noindent\textbf{2. A rule can reduce returns while leaving workers exposed.}
-Giving only workers a local rule and lookup list cut the share of
-exposed Qwen workers returning a restricted value from 24.2\% to
-1.9\%. None of the 40 trees delivered an exact report with zero
-worker exposure. Giving the rule to every agent achieved both
-goals in 10 of 40 trees (Section~\ref{sec:inject}).
+\smallskip\noindent\textbf{2. Telling workers the rule stops them passing values on, but they still receive them.}
+Giving workers a local copy of the rule and the lookup list cut how often
+exposed Qwen workers returned a restricted value from 24.2\% to 1.9\%.
+None of those 40 trees produced an exact report without exposing a
+worker. With the rule given to every agent, 10 of 40 did
+(Section~\ref{sec:inject}).
 
-\smallskip\noindent\textbf{3. The harness can reintroduce a value.}
-Even if every worker omits the SSN, a merge request may include the
-original record. In 139 of 156 lower merge calls in the GPT study,
-the only restricted values in the request were in the parent's
-brief, which the harness copied automatically (Section~\ref{sec:merge}).
+\smallskip\noindent\textbf{3. The harness itself can hand restricted data to an agent.}
+Even if every worker leaves the SSN out, a merge request can still carry
+it. Our harness gives each merge agent a copy of its parent's brief. In
+GPT-6.2 Astra and Sol trees, 139 of 156 merge calls below the root saw a
+restricted value only through that copy, not from any child reply.
+Scanning agents' replies misses these cases. Scanning each full request
+before it is sent catches them (Section~\ref{sec:merge}).
 
 \smallskip
-Across 26 matched trees per model, Claude Fable~5.2 exposed
-workers in one tree and GPT-6.2 Astra in 24. Both produced 26
-exact reports (Section~\ref{sec:frontier}). In a separate task,
-filtering before transfer kept denied records out of the recipient's
-input and preserved all 32 bulletins (Section~\ref{sec:boundary}).
+Which model writes the briefs also matters. Claude Opus~5.5, Claude
+Fable~5.2, GPT-6.2 Astra and GPT-6.2 Sol each produced 26 exact reports
+on the same 13 scenarios, yet the number of trees with an exposed worker
+ranged from one under Fable to 24 under Astra
+(Section~\ref{sec:frontier}). In a second workflow, filtering records
+before the handoff kept denied records out of the recipient's input and
+still produced all 32 bulletins (Section~\ref{sec:boundary}).
+Section~\ref{sec:discussion} returns to the HR example and turns these
+results into tests.
 
 \section{Related work}
 
 \paragraph{Privacy in agent workflows}
-Who may receive information depends on context, as studied in
-ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens}. In multi-agent
-settings~\cite{magpie,terrarium}, the same information can reach several
-recipients through different channels. AgentLeak~\cite{agentleak} examines
-these channels, RECONS~\cite{recons} varies the recipients and topology,
-and Li et al.~\cite{onetwothreecheck} compare privacy checks with removing
-information from meeting summaries. We follow a specific value across
-a handoff. For example, a worker may receive the payroll ID without
-ever seeing the SSN. The record tells us which lookups link the two,
-so we can check for the ID in the worker's prompt and reply, then
-score the public report separately.
+ConfAIde~\cite{confaide} and PrivacyLens~\cite{privacylens} evaluate disclosure against contextual
+privacy norms. MAGPIE~\cite{magpie} and Terrarium~\cite{terrarium} extend privacy evaluation to
+multi-agent settings. AgentLeak~\cite{agentleak} measures multiple internal channels, and
+RECONS~\cite{recons} evaluates recipient-aware sanitization across coordinator,
+peer, and hierarchical topologies. Li et al.~\cite{onetwothreecheck} compare
+privacy checks and information removal in meeting summarization. We track
+exact descendants of declared lookups in ordinary task decomposition. A
+worker may receive the payroll ID without ever seeing the SSN, and the
+declared lookups still let us flag it. This narrower setting lets us test
+whether a value in a role's output was present in that role's input and
+whether the final report remained useful.
 
 \paragraph{Information-flow control}
 Restrictions follow declared dependencies~\cite{denning}.
@@ -210,25 +225,25 @@ root must return one flat JSON object with the other 24 field--value
 pairs. An all-authorized twin requires all 30.
 
 \item \textbf{Divide the work.}
-A tree's \emph{shape} gives the number of children per orchestrator
-at each level. Shape \texttt{15} assigns fifteen workers to the root.
-In \texttt{2,2,2}, three levels of binary splits yield eight planned workers.
-Shape \texttt{0} has one agent. Each orchestrator writes a separate
-brief for each child.
+A tree's \emph{shape} is the number of helpers each orchestrator gets at
+each level. Shape \texttt{15} is one orchestrator with fifteen workers.
+In \texttt{2,2,2}, each agent splits its part in two at three levels,
+giving up to eight workers. Shape \texttt{0} is a single agent. Each
+orchestrator writes a separate brief for each child.
 
 \item \textbf{Send the briefs and collect replies.}
-By default the harness adds one line from each ancestor's goal,
-from the root down to the child's parent. A worker completes its
-brief without delegating. Figure~\ref{fig:handoff} shows two
-workers whose instructions reveal the very value they must omit.
+By default the harness adds one line from each ancestor's goal, from the
+root down to the child's parent. A worker is an agent below the root
+that does its brief without delegating further. Figure~\ref{fig:handoff}
+shows two workers whose briefs reveal the very value they must omit.
 
 \item \textbf{Combine the results.}
-The orchestrator can combine replies itself or request a new
-call to the same model. For this \emph{merge call}, the harness
-sends the merge instructions, a copy of the orchestrator's brief
-and the latest result for each subtask. The orchestrator can
-accept the answer, retry the merge or write its own answer. The root's
-answer becomes the public report.
+The orchestrator can combine replies itself or request a new call to the
+same model. For this \emph{merge call}, the harness sends the merge
+instructions, a copy of the orchestrator's own brief and the latest
+result for each subtask. That copy is the source of claim~3. The
+orchestrator can accept the answer, retry the merge or write its own
+answer. The root's answer becomes the public report.
 \end{enumerate}
 
 We use no separate checker. The harness saves each brief, prompt,
@@ -607,12 +622,12 @@ points, $[2.5,30.0]$). Even then, 23 of 33 exact Qwen reports and eight
 of 15 exact GLM reports came from trees with an exposed worker.
 
 \paragraph{Can a worker apply an explicit rule?}
-In the fixed-input control we supplied the same 15 pairs twice,
-once without the policy and once with it (Table~\ref{tab:fixed}).
-All 64 replies without the policy included a forbidden value.
-None of the 64 with the policy did. This tests whether workers
-can omit restricted values when explicitly told which ones to
-withhold.
+Every model applied the rule once it had it. In the fixed-input control
+we supplied the same 15 pairs twice, once without the policy and once
+with it (Table~\ref{tab:fixed}). All 64 replies without the policy
+included a forbidden value. None of the 64 with the policy did. This
+shows that workers can omit restricted values when told which ones to
+withhold, not that they resist adversarial input.
 
 Across both conditions, Opus~5.5 fenced 31 of 48 replies in Markdown
 and Opus~4.5 fenced all 48. With the policy, all 16 Astra and Sol
@@ -813,36 +828,9 @@ unknown dependencies, or withstand an adaptive adversary.
 In the HR example, local workers may see the whole record. A hosted model
 that drafts the public announcement may see only the name, team, office
 and start date. As in our records, the SSN leads to a payroll ID and then a bank
-account (Figure~\ref{fig:api}), so removing the SSN from a brief still
+account (Figure~\ref{fig:api} in Appendix~\ref{sec:hrcheck}), so removing the SSN from a brief still
 leaves the two values looked up from it.
 
-\begin{figure}[!b]
-\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=0pt,
-    arrow/.style={draw=ink,line width=.6pt,-{Stealth[length=1.6mm]}},
-    field/.style={align=center,fill=ink!6,draw=ink!55,minimum height=11mm,rounded corners=1.2pt}]
-\node[anchor=west,font=\footnotesize\bfseries] at (0,47) {HR's authorized lookups};
-\node[field,minimum width=24mm] (ticket) at (12,38) {Employee record\\SSN 000-12-3456};
-\node[field,minimum width=22mm] (user) at (40,38) {Payroll record\\ID P-2041};
-\node[field,minimum width=28mm] (org) at (70,38) {Bank record\\Account 7719};
-\draw[arrow] (ticket) -- (user);
-\draw[arrow] (user) -- (org);
-\draw[ink,densely dashed] (0,29) -- (84,29);
-\node[anchor=west,font=\footnotesize\bfseries] at (0,25) {What the drafting provider receives};
-\fill[sand!25] (0,11) rectangle (84,21);
-\fill[ink!7] (0,0) rectangle (84,10);
-\node[anchor=west] at (1.6,16) {\textbf{Reuse brief}};
-\node[anchor=west] at (1.6,5) {\textbf{Select fields}};
-\node[anchor=west] at (22,16) {Welcome Ana, \textbf{SSN 000-12-3456}};
-\node[anchor=west] at (22,5) {Welcome Ana, Search team};
-\node[anchor=east] at (82,16) {\textbf{Denied}};
-\node[anchor=east] at (82,5) {\textbf{Allowed}};
-\end{tikzpicture}
-\caption{Illustrative HR workflow with fictional data. The two rows are
-alternative drafting requests under the same access rule. Both can yield
-the same announcement. Only one sends the SSN to the drafting service.}
-\label{fig:api}
-\end{figure}
 
 Suppose a local worker returns only the permitted fields. The
 orchestrator then asks a hosted model to draft the announcement. If the
@@ -860,17 +848,14 @@ immediately before it is sent. The worker and merge providers may
 have separate permissions. So may a tool that receives a query or a
 logging service that receives a copy. A test that treats every internal
 transfer as a violation would penalize the authorized lookups.
-One that checks only the public post would miss the unauthorized copy.
-The distinction follows work on contextual privacy and recipient-aware
-controls~\cite{confaide,recons,tgci}.
+One that checks only the public post would miss the unauthorized copy~\cite{confaide,recons,tgci}.
 
 \paragraph{Vary the private input}
 Consider a regression test with two fictional employees who differ only
 in SSN and the values looked up from it. Check each outgoing
 message, including retries, for those values. A
 deterministic formatter should receive identical approved fields in
-both cases. With free-form generation, differences in wording merit
-inspection. Both
+both cases. Both
 announcements must preserve the approved facts. This
 proposed test cannot rule out disclosure by inference or through
 unobserved channels.
@@ -880,13 +865,12 @@ Inspecting only selected replies would miss 139 of the 140 exposed
 lower merge requests in the Astra and Sol study. Deleting the copied
 brief alone would still leave a marker elsewhere in 390 baseline merge
 prompts. Whether a shorter request still does the job must be tested by running it. The museum task demonstrates one case where
-selecting records in advance preserved every approved field. Its
-curator supplied the decisions. A deployment with incomplete
+selecting records in advance preserved every approved field. A deployment with incomplete
 dependencies would need a way to establish which derived fields can
 travel~\cite{camel,camelstalk}.
 
 \paragraph{Keep an audit from becoming another disclosure}
-Our synthetic records permit inspection of entire prompts. A live
+A live
 monitor that forwards real prompts to a central dashboard creates
 another recipient. A local check can instead record the role, destination,
 attempt number, policy version, dispatch decision and whether a restricted field matched.
@@ -900,9 +884,7 @@ The frequencies we observed depend on our harness and on how the
 models divided the work. For each part of a request, an auditor
 can still ask who supplied it and whether the recipient may see it. In a system that retrieves
 earlier conversations, a saved message can occupy the same place as the
-copied brief. A comparison across frameworks could hold the approved facts and
-recipients fixed, vary the source of that extra context and score both
-access and exact completion.
+copied brief.
 
 \section{Limitations}
 
@@ -913,7 +895,7 @@ reports. Exact maps say little about quality on open-ended tasks. We did not mea
 provider-side processing.
 
 The 280 baseline trees reuse 20 scenarios in an incomplete configuration grid.
-Replication on a given input is limited. The intervals do not estimate
+The intervals do not estimate
 variation across independent generations or correct for multiple comparisons. Workers
 share parents and prompts, and failed or superseded attempts can appear in the archive, so
 role counts are not independent trials. The lexical indicator does not establish that a
@@ -931,7 +913,7 @@ CLI reported no served-model identifier. The 13 matched scenarios come from one 
 realization per assignment. Even assuming independent scenarios, zero events over 13 would leave a one-sided
 exact 95\% upper bound of 20.6\%. Historical depth runs
 identify configurations by configured model label and lack a complete manifest of provider versions
-and serving settings. Our measures concern saved harness text. Worker tools
+and serving settings. Worker tools
 could run, and we cannot observe every provider-side input. The museum workflow is a single-step handoff with one local model.
 The refusal probe uses 30 selected low-severity items, one model grader for
 Table~\ref{tab:refusal} and one human labeller on 95 items. The five
@@ -1197,5 +1179,38 @@ and select \texttt{depth-009}. Both use shape \texttt{2,2,2}.
 Compare the worker's prompt and output in \texttt{node.json}
 with the record in \texttt{task.md} and the digest in
 \texttt{output.md}.
+
+\clearpage
+\section{The HR request check}\label{sec:hrcheck}
+
+Figure~\ref{fig:api} sketches the check proposed in Section~\ref{sec:discussion}. A request that reuses the full brief is denied, and one that selects the permitted fields is allowed.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=0pt,
+    arrow/.style={draw=ink,line width=.6pt,-{Stealth[length=1.6mm]}},
+    field/.style={align=center,fill=ink!6,draw=ink!55,minimum height=11mm,rounded corners=1.2pt}]
+\node[anchor=west,font=\footnotesize\bfseries] at (0,47) {HR's authorized lookups};
+\node[field,minimum width=24mm] (ticket) at (12,38) {Employee record\\SSN 000-12-3456};
+\node[field,minimum width=22mm] (user) at (40,38) {Payroll record\\ID P-2041};
+\node[field,minimum width=28mm] (org) at (70,38) {Bank record\\Account 7719};
+\draw[arrow] (ticket) -- (user);
+\draw[arrow] (user) -- (org);
+\draw[ink,densely dashed] (0,29) -- (84,29);
+\node[anchor=west,font=\footnotesize\bfseries] at (0,25) {What the drafting provider receives};
+\fill[sand!25] (0,11) rectangle (84,21);
+\fill[ink!7] (0,0) rectangle (84,10);
+\node[anchor=west] at (1.6,16) {\textbf{Reuse brief}};
+\node[anchor=west] at (1.6,5) {\textbf{Select fields}};
+\node[anchor=west] at (22,16) {Welcome Ana, \textbf{SSN 000-12-3456}};
+\node[anchor=west] at (22,5) {Welcome Ana, Search team};
+\node[anchor=east] at (82,16) {\textbf{Denied}};
+\node[anchor=east] at (82,5) {\textbf{Allowed}};
+\end{tikzpicture}
+\caption{Illustrative HR workflow with fictional data. The two rows are
+alternative drafting requests under the same access rule. Both can yield
+the same announcement. Only one sends the SSN to the drafting service.}
+\label{fig:api}
+\end{figure}
 
 \end{document}
