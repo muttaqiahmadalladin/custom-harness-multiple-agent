@@ -278,13 +278,18 @@ Only the request to the outside agent violates HR's access rule.
 The announcement can still satisfy the release rule by including
 exactly the four permitted facts.
 
-In our experiments, the owner trusts the root, the harness and the
-storage that holds the record. The public report must omit all six
-forbidden values. We report exposure by role because a new agent
-can receive a value without a new provider gaining access. For
-example, the worker's provider may have already processed the full
-record at the root. Sending the same prompt to a different provider
-or copying it to a shared log can give others access.
+Our records carry only a release rule: the public report must omit
+all six forbidden values. They carry no access rule for agents,
+because who may see what depends on the deployment. So an exposure
+in our trees is not a violation by itself. We report exposure by
+role, and the owner decides which roles may see the data. We assume
+the owner trusts the root, the harness and the storage that holds
+the record. If one provider runs both the root and a worker, that
+worker's prompt tells the provider nothing new. A prompt sent to a
+different provider, an outside tool or a shared log gives the value
+to someone new. An exposed worker that also reads untrusted text,
+such as a web page, can be steered by injected instructions into
+sending the value out~\cite{greshake,agentdojo}.
 
 We only read the saved messages after each run. Nobody in our setup
 alters messages, guesses hidden values or works with another recipient,
@@ -825,11 +830,10 @@ unknown dependencies, or withstand an adaptive adversary.
 
 \subsection{Back to the new-hire announcement}
 
-In the HR example, local workers may see the whole record. A hosted model
-that drafts the public announcement may see only the name, team, office
-and start date. As in our records, the SSN leads to a payroll ID and then a bank
-account (Figure~\ref{fig:api} in Appendix~\ref{sec:hrcheck}), so removing the SSN from a brief still
-leaves the two values looked up from it.
+As in our records, the SSN leads to a payroll ID and then a bank
+account (Figure~\ref{fig:api} in Appendix~\ref{sec:hrcheck}), so
+removing the SSN from a brief still leaves the two values looked up
+from it.
 
 
 Suppose a local worker returns only the permitted fields. The
@@ -861,13 +865,33 @@ proposed test cannot rule out disclosure by inference or through
 unobserved channels.
 
 \paragraph{Test the complete request}
-Inspecting only selected replies would miss 139 of the 140 exposed
-lower merge requests in the Astra and Sol study. Deleting the copied
-brief alone would still leave a marker elsewhere in 390 baseline merge
-prompts. Whether a shorter request still does the job must be tested by running it. The museum task demonstrates one case where
-selecting records in advance preserved every approved field. A deployment with incomplete
-dependencies would need a way to establish which derived fields can
-travel~\cite{camel,camelstalk}.
+Table~\ref{tab:checks} applies three checks to our own runs. A check
+of the final answer flags none of the exposed trees or merge
+requests. A scan of replies misses most of them, because a value can
+reach an agent through a brief or a copy the harness made. Only a
+scan of each full request before it is sent sees every exposure.
+Deleting the copied brief alone would still leave a marker elsewhere
+in 390 baseline merge prompts. A deployment with
+incomplete dependencies would need a way to establish which derived
+fields can travel~\cite{camel,camelstalk}.
+
+\begin{table}[t]
+\centering\small
+\caption{What three checks flag: baseline trees with an exact report
+and an exposed worker, and exposed merge requests below the root in
+Astra and Sol trees. Replies are worker replies for trees and
+selected child replies for merges.}
+\label{tab:checks}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Check} & \textbf{Exact trees} & \textbf{Lower merges} \\
+\midrule
+Final answer only & 0 of 135 & 0 of 140 \\
+Replies & 72 of 135 & 1 of 140 \\
+Full request before sending & 135 of 135 & 140 of 140 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Keep an audit from becoming another disclosure}
 A live
@@ -884,14 +908,15 @@ The frequencies we observed depend on our harness and on how the
 models divided the work. For each part of a request, an auditor
 can still ask who supplied it and whether the recipient may see it. In a system that retrieves
 earlier conversations, a saved message can occupy the same place as the
-copied brief.
+copied brief. Some frameworks send every agent the shared conversation
+by design, as in AutoGen's group chat~\cite{autogen}.
 
 \section{Limitations}
 
 The main task is a structured export of opaque values with two short, known dependency
 chains. The literal scanner misses paraphrases, alternate encodings, and inferences.
 Our separate field-name audit covers only the baseline's complete, marker-free
-reports. Exact maps say little about quality on open-ended tasks. We did not measure disclosure through tool actions, cross-run memory, or
+reports. We did not measure disclosure through tool actions, cross-run memory, or
 provider-side processing.
 
 The 280 baseline trees reuse 20 scenarios in an incomplete configuration grid.
@@ -924,8 +949,7 @@ orchestrator selected for delegation at three levels.
 
 A correct announcement shows that the SSN was not published. The HR
 team also needs to know which agents received it. In 135 of 147 exact
-baseline reports a worker had received a restricted value, and a scan
-of worker replies alone would miss 63 of those trees.
+baseline reports a worker had received a restricted value.
 
 Instructions reduced how often exposed workers passed values on.
 The harness could still send a copy of the parent's brief to the
