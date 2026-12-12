@@ -17,8 +17,9 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage[normalem]{ulem}
-% Change marks for review: build with \def\showchanges{1}\input{main} to see them.
-\providecommand{\showchanges}{0}
+% Change marks for review are ON (red). For the clean HotCRP copy, build with
+% xelatex -jobname=main-clean '\def\showchanges{0}\input{main}', or set this to 0.
+\providecommand{\showchanges}{1}
 \newcommand{\added}[1]{\ifnum\showchanges=1 {\color{red}#1}\else #1\fi}
 \newcommand{\deleted}[1]{\ifnum\showchanges=1 {\color{red}\sout{#1}}\fi}
 
