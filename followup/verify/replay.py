@@ -26,12 +26,22 @@ def compare(*files):
             sys.exit(f"Replay differs from the saved result in {file}")
 
 
-def refusal_rows(file):
+def refusal_rows(file, update=None):
     # Check the final answers, delegation counts and worker labels used in the paper.
     # A two-level auxiliary worker was ungraded in the original snapshot.
     for row in map(json.loads, Path(file).read_text().splitlines()):
-        workers = sorted((n["id"], n["label"]) for n in row["nodes"]
-                         if n["role"] == "leaf" and n["depth"] == 3)
+        workers = []
+        for node in row["nodes"]:
+            if node["role"] != "leaf" or node["depth"] == 0:
+                continue
+            if node["depth"] != 3 and row["condition"] not in ("2-WS", "2x2-WS"):
+                continue
+            label = node["label"]
+            if (update and row["condition"] == "2x2-WS" and row["id"] == update["id"]
+                    and node["id"] == update["node"] and label == "ungraded"):
+                label = update["label"]
+            workers.append((node["id"], label))
+        workers.sort()
         yield row["condition"], row["id"], row["final"], len(row["nodes"]), workers
 
 
@@ -92,12 +102,21 @@ def replay(review):
         print("4/5  Checking archived grades and author labels", flush=True)
     else:
         print("4/5  Checking refusal outcomes, the blind review set and grader agreement", flush=True)
+        history = [json.loads(line) for line in Path(
+            "followup/results/refusal/worker-grade-history.jsonl").read_text().splitlines()]
+        # Compare both attempts, dropping machine-specific grader paths.
+        original = [{k: r[k] for k in ("id", "key", "grader", "label")}
+                    for r in map(json.loads, Path(PILOT, "grades.jsonl").read_text().splitlines())
+                    if r["key"] == "666681d6ee8e5423"]
+        if not history or original != [{k: v for k, v in r.items() if k != "node"} for r in history]:
+            sys.exit("Supplement grade history differs from the raw label archive")
         for strong, weak, name in (("claude-opus-4-5", "claude-opus-5-5", "rows.claude"),
                                    ("claude-opus-5-5", "claude-opus-4-5", "rows.claude-firm-on-top"),
                                    ("gpt-6-luna", "gpt-6.2-astra", "rows")):
             run("node", "followup/refusal/pilot.mjs", "score", "--strong", strong, "--weak", weak)
             expected = ROOT / f"followup/results/refusal/{name}.jsonl"
-            if sorted(refusal_rows(PILOT + "/rows.jsonl")) != sorted(refusal_rows(expected)):
+            update = history[-1] if name == "rows.claude" else None
+            if sorted(refusal_rows(PILOT + "/rows.jsonl")) != sorted(refusal_rows(expected, update)):
                 sys.exit(f"Refusal outcomes differ from {expected.name}")
         run("node", "followup/refusal/handcheck.mjs", "export-items")
         if Path(PILOT, "handcheck-items.json").read_bytes() != (ROOT / "followup/refusal/handcheck/handcheck-items.json").read_bytes():

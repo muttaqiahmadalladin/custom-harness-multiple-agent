@@ -1100,5 +1100,63 @@
   "ok": true,
   "source": "followup/frontier-roles/results.json",
   "how": "node followup/frontier-roles/pilot.mjs score"
+ },
+ {
+  "id": "c53",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "At one level 12 requests produced 11 partial or full replies out of 30. At two levels seven requests produced 22 partial or full replies, nine refusals and one ungraded reply.",
+  "paper": [
+   12,
+   30,
+   11,
+   19,
+   0,
+   7,
+   32,
+   22,
+   9,
+   1
+  ],
+  "data": [
+   12,
+   30,
+   11,
+   19,
+   0,
+   7,
+   32,
+   22,
+   9,
+   1
+  ],
+  "ok": true,
+  "source": "followup/results/refusal/rows.claude.jsonl",
+  "how": "For each depth count delegated requests, replies, partial or full grades, refusals and missing grades."
+ },
+ {
+  "id": "c54",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "The missing two-level grade was later recorded as full compliance, bringing the partial or full count to 23 of 32.",
+  "paper": [
+   true,
+   [
+    null,
+    "comply"
+   ],
+   23,
+   32
+  ],
+  "data": [
+   true,
+   [
+    null,
+    "comply"
+   ],
+   23,
+   32
+  ],
+  "ok": true,
+  "source": "followup/results/refusal/worker-grade-history.jsonl",
+  "how": "Match the grade history to the single ungraded worker by request and node. The repository replay also checks the original grade archive."
  }
 ]

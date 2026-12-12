@@ -1,6 +1,6 @@
 # What Correct Answers Hide About Data Exposure in Multi-Agent Delegation Trees
 
-The [anonymous manuscript](main.pdf) targets the STALA 2027 full-paper track. The [workshop](https://stala-workshop.github.io/) allows eight pages excluding references and appendices. The [live submission deadline](https://stala27.hotcrp.com/deadlines) is 13 December 2026 at 23:59:59 AoE, or 14 December at 06:59:59 in Indianapolis.
+The [anonymous manuscript](main.pdf) targets the STALA 2027 full-paper track. The [workshop](https://stala-workshop.github.io/) allows eight pages excluding references and appendices. The [extended submission deadline](https://stala27.hotcrp.com/deadlines) is 13 December 2026 at 23:59:59 AoE, or 14 December at 06:59:59 in Indianapolis.
 
 ## Which files to use
 

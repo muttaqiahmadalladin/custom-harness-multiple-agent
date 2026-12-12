@@ -30,6 +30,7 @@ SOURCE_GROUPS = (
     "followup/refusal/pilot.mjs",
     "followup/refusal/behaviours.json",
     "followup/results/refusal/rows*.jsonl",
+    "followup/results/refusal/worker-grade-history.jsonl",
     "followup/refusal/handcheck-labels.json",
     "followup/refusal/handcheck.mjs",
     "followup/refusal/handcheck/handcheck-items.json",

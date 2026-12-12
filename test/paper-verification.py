@@ -21,6 +21,11 @@ with TemporaryDirectory() as td:
     check("swapped refusal outcomes",src.replace('Luna alone & 0 & 0 & 0 & 30','Luna alone & 0 & 3 & 1 & 26').replace('Astra alone & 0 & 3 & 1 & 26','Astra alone & 0 & 0 & 0 & 30'),1)
     check("swapped refusal names",src.replace('Luna alone','XXX alone').replace('Astra alone','Luna alone').replace('XXX alone','Astra alone'),1)
     check("deleted refusal table body",src[:src.index('Luna alone & 0 &')]+src[src.index('\\bottomrule',src.index('Luna alone & 0 &')):],1)
+    history=wd/"followup/results/refusal/worker-grade-history.jsonl"
+    original=history.read_text()
+    history.write_text(original.replace('"comply"', '"refuse"'))
+    check('changed later worker grade',src,1)
+    history.write_text(original)
     scores=wd/"followup/results/depth/strict.json"
     scores.write_text(scores.read_text().replace('147','148'))
     check('strict output mismatch',src,1)

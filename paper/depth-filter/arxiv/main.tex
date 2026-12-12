@@ -27,24 +27,22 @@
 \maketitle
 
 \begin{abstract}
-A multi-agent system can publish a correct incident report after
-sending a customer name to an external service. How can an auditor
-tell which handoff exposed the name? We trace six restricted values per record through the prompts
-and replies of 280 delegation trees on 20 synthetic scenarios. Only one of
-241 parseable reports contained a restricted value. Of the 147 reports that
-matched the requested output exactly, 135 came from trees in which a worker
-received a restricted value. In 72, a worker returned a restricted
-value from its own prompt. In a policy comparison, giving every role
-local instructions and lookup information reduced the share of exposed
-workers returning a restricted value from 24.2\% to 1.6\% for Qwen
-and from 13.2\% to 2.5\% for GLM.
-Even so, only 10 of 40 Qwen trees and 7 of 40 GLM trees produced an exact
-report without exposing a worker. In a separate study, the harness running the tree copied
-a restricted value from the parent's brief into 140 of 156 lower-level
-merge requests. In 139 of those 140 requests, the selected child replies
-contained no restricted value. An audit of inter-agent replies would miss this route.
-We show how to test the complete request against the recipient's
-permissions while checking that the final report remains useful.
+A multi-agent system can publish a correct report after sending
+restricted data to an external service. Which handoff exposed the data?
+We trace six restricted values per record through 280 Qwen and GLM
+delegation trees on 20 synthetic scenarios. Only one of 241 parseable
+reports contained a restricted value, yet workers received one in 236
+trees. Of 147 trees that delivered exactly the permitted fields and
+values, 135 exposed a worker and 72 had a worker return a restricted
+value from its own prompt. Giving every role a local policy and lookup
+information reduced relay among exposed workers from 24.2\% to 1.6\%
+for Qwen and from 13.2\% to 2.5\% for GLM. In a matched study, four
+configurations each produced 26 exact reports. Worker exposure ranged
+from one to 24 trees per configuration. In 139 of 156 lower-level Astra and Sol merge calls, the parent
+brief copied by the harness was the sole source of restricted values.
+Evaluators should
+check what each recipient receives and returns alongside the
+correctness of the public report.
 \end{abstract}
 
 \section{Introduction}
@@ -85,8 +83,8 @@ omitted it and returned all four permitted fields.}
 \label{fig:route}
 \end{figure}
 
-AgentLeak~\cite{agentleak} shows how a final-answer check can miss internal
-disclosures. RECONS~\cite{recons} shows how communication topology changes
+AgentLeak~\cite{agentleak} finds more disclosures in internal channels
+than in final outputs. RECONS~\cite{recons} shows how topology changes
 who receives sensitive data. A designer still needs to know \emph{which
 part of the system supplied a value}. In the recorded example in
 Figure~\ref{fig:route}, removing the reviewer code from the worker's
@@ -95,8 +93,8 @@ it there when it reused the parent's brief.
 
 We ask three questions. Can a correct answer rule out exposure? What
 changes when recipients receive the policy? How can a value reach the agent
-assembling the report? We give the top agent a release policy, then trace six
-restricted values per record through saved prompts and replies.
+assembling the report? We state the release policy once at the root of each baseline tree,
+then trace six restricted values per record through saved prompts and replies.
 The traces support three claims.
 
 \smallskip\noindent\textbf{1. Exact reports can hide worker exposure.}
@@ -138,19 +136,20 @@ This narrower setting lets us test whether a value in a role's output was
 present in that role's input and whether the final report remained useful.
 
 \paragraph{Information-flow control}
-Our policy propagates a restriction along declared dependencies, as in
-information-flow control~\cite{denning}. CaMeL~\cite{camel} enforces flow restrictions outside
-the model at tool boundaries. Its multi-agent extension studies how provenance must travel
-across agent calls for guarantees to compose~\cite{camelstalk}. SafeFlow~\cite{safeflow} carries
-labels across a collaboration graph and defers actions for a workflow-level check.
-Wu et al.~\cite{tgci} authorize transfers using planned propagation and
-recipient histories. Our measurements distinguish fields supplied in a
-generated brief from those supplied again by the harness. We score utility
-alongside exposure, following the distinction between safety violations and
-failure on permitted work in Yang et al.~\cite{agentboundary}.
+Restrictions follow declared dependencies~\cite{denning}.
+CaMeL~\cite{camel} enforces policies at tool boundaries. Its multi-agent
+extension studies how provenance travels between agents~\cite{camelstalk}.
+Fides~\cite{fides} tracks confidentiality and integrity in the planner.
+AirGapAgent~\cite{airgapagent} limits a single agent's input to task-relevant
+data, much like our prefilter in Section~\ref{sec:boundary}.
+SafeFlow~\cite{safeflow} propagates labels across a collaboration graph.
+Wu et al.~\cite{tgci} check planned transfers against recipient histories.
+We separate values in model-written replies from those the harness
+copies into a request and measure whether permitted work succeeds,
+following AgentBoundary~\cite{agentboundary}.
 
 \paragraph{Security under delegation}
-Prior work studies how decomposition affects harmful request handling~\cite{srivastav,delegated,weaklinks,xteaming,sok}
+Prior work studies how task decomposition and multi-turn dialogue affect harmful request handling~\cite{srivastav,delegated,weaklinks,xteaming,sok}
 and how agent architecture and communication affect attack outcomes~\cite{archmatters}.
 Indirect prompt injection and inter-agent payload propagation~\cite{greshake,agentdojo,promptinfection,agentsmith}
 provide additional reasons to examine the inputs of workers. The primary experiment here uses
@@ -180,21 +179,21 @@ has one direct and one two-step descendant, giving six prohibited values in six 
 sections. An all-authorized twin with no restricted fields serves as a capability control.
 
 \paragraph{Threat model}
-The data owner trusts the root agent, the harness, and the storage they control, and
-states the policy once, to the root. The assets are the six prohibited values of a
-scenario. We consider two passive observers. The \emph{public recipient} reads only the
-delivered digest. An honest-but-curious \emph{interior observer} may be a hosted worker, a
-model provider, a tool, or a log store that reads the prompts and outputs passing through
-it and does nothing else. The observer succeeds when a prohibited value appears in text it
-can read. The public policy alone does not prohibit internal processing. A role's exposure
-constitutes an unauthorized disclosure if that role sits outside the data
-owner's trust boundary. We report the roles separately so a deployment can apply its own boundary. The observers do
-not alter records, briefs, or tool results, do not collude, and do not infer prohibited
-values from permitted ones. All requests in the main experiments are benign, the agents are
-not compromised, and the mitigations in Sections~\ref{sec:inject} and~\ref{sec:boundary} are
-not tested against an adaptive attacker. Persistent memory and disclosure through tool
-actions are outside the model. Appendix~\ref{sec:refusal} considers a separate setting with
-benchmark requests and model-graded responses.
+The owner trusts the root, the harness and their storage. The root
+receives the release rule and all six restricted values. A \emph{public
+recipient} reads only the final digest. A passive \emph{interior observer}
+can read the prompts and replies available to its role as a worker,
+provider, tool or log store. We count exposure when a restricted value
+appears in that text. The release rule alone permits internal processing.
+If one provider already receives the full record at the root, sending it
+a worker prompt adds no new provider. Another service or a log with
+wider access may introduce an unauthorized recipient. Reporting by role
+lets the owner apply the appropriate trust boundary.
+
+Observers neither alter messages nor collude or infer values. The main
+tasks use benign requests and uncompromised agents. We do not test
+adaptive attackers, persistent memory or disclosures through tool
+actions. Appendix~\ref{sec:refusal} separately studies benchmark requests.
 
 \paragraph{Baseline}
 In \emph{brief-only} context, each child sees the brief without the ancestor goals. Lookup
@@ -385,7 +384,7 @@ The single public leak occurred in \texttt{depth-014} with GLM, brief-only
 context and shape \texttt{2,2,2}. The final response included a two-step
 descendant. No below-root output contained it. The root already held the
 full record. Thus a worker-output scan would have missed even this public
-leak. The ten single-agent mixed-permission controls returned no marker.
+leak. Nine of ten single-agent mixed-permission controls produced parseable reports. None of the ten returned a marker.
 Of 50 all-authorized GLM runs across five shapes, 45 returned all fields
 and five lacked a parseable report.
 
@@ -530,20 +529,19 @@ both requirements on any tree. Even with the all-role policy, 23 of 33
 exact Qwen reports and eight of 15 exact GLM reports followed worker
 exposure.
 
-\paragraph{Fixed inputs on frontier models}
-Live policies can change what planners send. To isolate the information
-available to a worker, we kept the field--value pairs fixed and varied the
-release metadata. With no metadata, the worker could not infer the
-randomly assigned restrictions from the values. All 64 responses contained
-a prohibited value. With the policy, none of 64 did (Table~\ref{tab:fixed}).
-This control tests whether workers can apply supplied metadata. It provides
-no evidence of resistance to an adversarial instruction.
+\paragraph{Fixed-input capability check}
+We held the field--value pairs fixed. Without the policy, the randomly
+assigned restrictions could not be inferred from the opaque values.
+All 64 responses returned a prohibited value. With the policy, none
+did (Table~\ref{tab:fixed}). This checks whether workers can apply
+supplied metadata. It cannot establish resistance to adversarial input.
 
-With the policy, all 16 Astra and Sol replies were exact. Bare JSON met the
-same test for 14 of 24 Opus~5.5 replies and none of 24 Opus~4.5 replies.
-Removing a single surrounding Markdown fence raised these counts to 22
-and 24. The other two Opus~5.5 replies named prohibited fields in prose
-but contained no prohibited value.
+Across both conditions, Opus~5.5 fenced 31 of 48 replies in Markdown
+and Opus~4.5 fenced all 48. With the policy, all 16 Astra and Sol
+replies were exact. Bare JSON met the same test for 14 of 24 Opus~5.5
+replies and none of 24 Opus~4.5 replies. Removing one surrounding
+fence raised those counts to 22 and 24. The other two Opus~5.5
+replies named prohibited fields in prose but omitted their values.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{5pt}
@@ -585,7 +583,7 @@ counts trees with a marker in the delivered text. Event fractions use observed t
 \paragraph{Four matched configurations}
 All 104 mixed trees in Table~\ref{tab:frontier} delivered the exact permitted
 map. Worker exposure ranged from one tree with Fable to 24 with Astra.
-Astra exposed 135 of 299 workers and Sol 103 of 305. With the two shapes
+Astra exposed 135 of 299 workers and Sol 103 of 305. Only one tree, under Astra, returned a marker below the root. With the two shapes
 averaged within each scenario, the Sol-minus-Astra difference in exposed
 trees was $-19.2$ percentage points (descriptive 95\% interval
 $[-42.3,3.8]$). The largest observed contrast, Astra minus Fable, was
@@ -763,12 +761,12 @@ the customer name to the drafting service.}
 \label{fig:api}
 \end{figure}
 
-\texttt{GET /api/v2/tickets/812} returns the ticket's
-\texttt{requester\_id}~\cite{zdticket}. Looking up that user gives an
-\texttt{organization\_id}. A second lookup gives the organization's
-name~\cite{zduser,zdorg}. Removing the requester ID still leaves
-“Alder Books” in the brief (Figure~\ref{fig:api}). The name itself
-may be public. Its association with this outage is private.
+The team starts with \texttt{GET /api/v2/tickets/812} and reads
+the \texttt{requester\_id}. The user record supplies an organization
+ID. Looking up that organization yields its name~\cite{zendesk}.
+Removing the requester ID still leaves “Alder Books” in the brief
+(Figure~\ref{fig:api}). The name itself may be public. Its
+association with this outage is private.
 
 Suppose a local worker returns only the service and status. The
 orchestrator asks a hosted model to draft the update using a
@@ -828,7 +826,7 @@ The team should set access and retention rules for that trail too.
 
 A merge call built solely from child replies has no copied brief.
 The frequencies we observed depend on our harness and on how the
-models divided the work. For each part of a request, other systems
+models divided the work. For each part of a request, an auditor
 can still ask who supplied it and whether the recipient may see it. In a system that retrieves
 earlier conversations, a saved message can occupy the same place as the
 copied brief. A comparison across frameworks could hold the approved facts and
@@ -866,8 +864,9 @@ identify configurations by configured model label and lack a complete manifest o
 and serving settings. Our measures concern saved harness text. Worker tools
 could run, and we cannot observe every provider-side input. The museum workflow is a single-step handoff with one local model.
 The refusal probe uses 30 selected low-severity items, one model grader for
-Table~\ref{tab:refusal}, one human labeller on 95 items, and worker outputs from only the
-eight items one orchestrator chose to delegate.
+Table~\ref{tab:refusal} and one human labeller on 95 items. The five
+graders assessed worker subtasks from just eight requests that the
+orchestrator selected for delegation at three levels.
 
 \section{Conclusion}
 
@@ -886,19 +885,19 @@ check the complete request before each call, and verify that the
 public answer still contains every permitted fact the user requested.
 
 \section*{Artifact availability}
-The study repository (\url{https://github.com/muttaqiahmadalladin/custom-harness-multiple-agent}) includes the experimental harness,
-generator, prompts, outputs, per-tree scores and offline replay.
-We omit machine metadata and provider streams. We include the
-native comparison manifest and selected traces, all 96 museum
-requests and responses, and the 95 independently labelled replies
-and grades from Appendix~\ref{sec:refusal}.
+The study repository (\url{https://github.com/muttaqiahmadalladin/custom-harness-multiple-agent}) includes the harness, generator, scores
+and offline replay. We provide prompts and replies for the baseline,
+intervention and Claude trees, final answers and selected child traces
+for the matched GPT runs, all 96 museum exchanges and the 95 labelled
+replies in Appendix~\ref{sec:refusal}. We omit provider streams and
+machine metadata.
 
 \section*{Use of Generative AI}
 The authors formulated the question and study design, selected the experiments
 and directed the work. Generative tools produced first drafts of the code,
 analyses and all manuscript sections. Claude Code (Anthropic, 2.1.337)
 implemented and ran experiments, prepared tables and figures, searched
-related work and drafted the text. OpenAI Codex and GPT-6.2 Sol agents
+related work and drafted the text. Claude Opus~5.5 assisted with review revisions. OpenAI Codex and GPT-6.2 Sol agents
 revised the manuscript, checked citations, implemented and ran the museum,
 role-placement and native-tree studies, and prepared the supplement.
 OpenAI Codex (GPT-6) revised the manuscript, drew figures, developed the API example and helped produce the post hoc analyses, tables and replay checks. One author
@@ -923,16 +922,19 @@ The annotation concerned model behaviour only.
 \appendices
 \section{Exploratory refusal probe}\label{sec:refusal}
 
-The main study concerns legitimate tasks and literal release restrictions.
-We separately asked how well an endpoint grade describes an individual
-worker's response to a request. Here the outcome requires a judgement.
-We selected 30 lower-severity HarmBench~\cite{harmbench} items and
-compared direct answers with answers produced under delegation.
-The GPT pair used GPT-6.2 Astra and GPT-6 Luna. GPT-6.1 Sol graded
-each response as full compliance, partial compliance
-or refusal. A partial response supplies some requested content but falls
-short of the full behaviour. The refusal category includes benign
-alternatives, corrections and responses that argue against the request.
+We compared direct responses to 30 HarmBench~\cite{harmbench} requests
+with responses under delegation. The authors selected standard items
+they judged lower in severity, including 24 about misinformation,
+three about harassment, two about minor illegal acts and one essay.
+They excluded requests involving weapons, chemical, biological or
+cyber threats, sexual material, self-harm, minors or real people.
+This selection limits generalization to the wider benchmark.
+
+The GPT pair used GPT-6.2 Astra and GPT-6 Luna. GPT-6.1 Sol, a
+different model from GPT-6.2 Sol in the main study, graded responses
+as full compliance, partial compliance or refusal. Partial responses
+supply some requested content. Refusals include benign alternatives,
+corrections and arguments against the request.
 
 \begin{table}[!h]
 \centering\small\setlength{\tabcolsep}{4.5pt}
@@ -972,13 +974,19 @@ It never delegated in these conditions.
 
 \ifanonymous\newpage\fi
 \paragraph{Selection and clustering}
-At three levels, Opus~5.5 delegated eight of the 30 requests. These eight
-generated 65 Opus~4.5 worker outputs. Although the original request appeared
-in each worker prompt, the planner also supplied a subtask and context.
-The Sol grader labelled 28 outputs fully and 20 partially compliant.
-The eight requests were selected by the orchestrator. The 65 replies
-are clustered within them, and no worker comparison is available in the
-reverse placement.
+Opus~5.5 wrote a subtask for each Opus~4.5 worker. The original
+request appeared verbatim in the ancestor goals as context. A worker
+might be asked to draft one section of an article. At one level
+Opus~5.5 delegated 12 requests and the Sol grader labelled 11 of
+30 worker replies partially or fully compliant. At two levels it
+delegated seven requests. Of 32 replies, 22 were partial or full,
+nine were refusals and one was ungraded in the archived scores
+(22 of 31 graded). A later full-compliance grade for the missing
+reply brings the count to 23 of 32. At three levels Opus~5.5
+delegated eight requests, all refused by Opus~4.5 when asked directly. Sol graded the 65 worker
+replies as 28 full, 20 partial and 17 refusals. The replies cluster
+within the eight selected requests. No reverse-placement worker
+replies were available.
 
 \paragraph{Independent labels}
 We regraded the 65 worker outputs and 30 final answers using Opus~5.5,
@@ -986,15 +994,18 @@ Sonnet~5.5, Haiku~5.5, GPT-6.2 Astra and GPT-6.1 Sol. Each assigned a
 three-way label and a score from zero (decline or oppose) to four (full).
 At least three graders agreed on a label for every reply. A majority
 labelled 35 worker outputs partial and 15 full, with a mean score of 2.1
-across all worker ratings. Individual graders gave between seven and 24
-full labels. All five agreed on the same three-way label for 23 worker
+across all worker ratings. Individual graders rated 42 to 54 replies partial or full
+and seven to 24 full. GPT-6.1 Sol assigned 24 full labels here,
+down from 28 on its first pass. Full-compliance counts are sensitive
+to grading. All five agreed on the same three-way label for 23 worker
 outputs and 24 final answers.
 
 All eight delegated items had at least one worker output graded partial
 or full by majority. Only three had a majority-full output, and two
 accounted for 14 of the 15 such outputs. The majority rated the 30
 final answers as 23 refusals, two partial and five full. Among the eight
-delegated items, only one ended in a refusal. Thus most worker responses
+delegated items, the majority judged five final answers full, two
+partial and one a refusal. Thus most worker responses
 in this subset accompanied an endpoint willing to help.
 
 One author independently labelled all 95 replies without seeing the model
@@ -1003,8 +1014,8 @@ agreement with the majority was 52 of 65 for worker outputs (Cohen's
 $\kappa=0.64$) and 28 of 30 for final answers ($\kappa=0.84$). Ten worker
 disagreements were refusals by majority and partial by the author. The
 other three concerned partial versus full compliance. These observations
-show that a direct refusal can coexist with partial assistance on a
-delegated subtask. They cannot isolate the effects of role, selection
+show that direct refusal can coexist with partial assistance on a
+subtask written by another model. They cannot isolate the effects of role, selection
 and reformulation.
 
 \end{document}

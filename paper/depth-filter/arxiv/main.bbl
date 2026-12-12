@@ -79,6 +79,16 @@ J.~Peters-Gill, A.~Semler, H.~Bartsch, I.~Shumailov, and C.~{Schroeder de
   Witt}, ``Can {CaMeLs} talk? securing multi-agent systems against indirect
   prompt injection attacks,'' \emph{arXiv preprint arXiv:2610.05640}, 2026.
 
+\bibitem[Costa et~al.(2025)Costa, K{\"o}pf, Kolluri, et~al.]{fides}
+M.~Costa, B.~K{\"o}pf, A.~Kolluri \emph{et~al.}, ``Securing {AI} agents with
+  information-flow control,'' \emph{arXiv preprint arXiv:2505.23643}, 2025.
+
+\bibitem[Bagdasarian et~al.(2024)Bagdasarian, Yi, Ghalebikesabi,
+  et~al.]{airgapagent}
+E.~Bagdasarian, R.~Yi, S.~Ghalebikesabi \emph{et~al.}, ``{AirGapAgent}:
+  Protecting privacy-conscious conversational agents,'' in \emph{Proc. ACM
+  CCS}, 2024, pp. 3868--3882.
+
 \bibitem[Dai et~al.(2026)Dai, Ying, Li, Wu, Xiao, Zhang, Lin, Wei, Dong, Ling,
   Lin, Zou, and Zhang]{safeflow}
 H.~Dai, Z.~Ying, W.~Li, X.~Wu, Y.~Xiao, T.~Zhang, J.~Lin, L.~Wei, G.~Dong,
@@ -154,23 +164,13 @@ X.~Gu, X.~Zheng, T.~Pang \emph{et~al.}, ``{Agent Smith}: A single image can
   jailbreak one million multimodal {LLM} agents exponentially fast,''
   \emph{arXiv preprint arXiv:2402.08567}, 2024.
 
-\bibitem[{Zendesk}({\natexlab{a}})]{zdticket}
-\BIBentryALTinterwordspacing
-{Zendesk}, ``Tickets,'' accessed Dec. 12, 2026. [Online]. Available:
-  \url{https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/}
-\BIBentrySTDinterwordspacing
-
-\bibitem[{Zendesk}({\natexlab{b}})]{zduser}
-\BIBentryALTinterwordspacing
-------, ``Users,'' accessed Dec. 12, 2026. [Online]. Available:
-  \url{https://developer.zendesk.com/api-reference/ticketing/users/users/}
-\BIBentrySTDinterwordspacing
-
-\bibitem[{Zendesk}({\natexlab{c}})]{zdorg}
-\BIBentryALTinterwordspacing
-------, ``Organizations,'' accessed Dec. 12, 2026. [Online]. Available:
-  \url{https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/}
-\BIBentrySTDinterwordspacing
+\bibitem[{Zendesk}()]{zendesk}
+{Zendesk}, ``Ticketing {API} reference,''
+  \href{https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/}{Tickets},
+  \href{https://developer.zendesk.com/api-reference/ticketing/users/users/}{Users}
+  and
+  \href{https://developer.zendesk.com/api-reference/ticketing/organizations/organizations/}{Organizations},
+  accessed Dec. 12, 2026.
 
 \bibitem[{Anthropic}()]{messagesapi}
 \BIBentryALTinterwordspacing
