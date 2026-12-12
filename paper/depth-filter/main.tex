@@ -226,26 +226,34 @@ Appendix~\ref{sec:prompt} shows worker B's prompt and reply.}
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
 \item \textbf{Give the root the record and the rule.}
-Each fictional operations record has 30 fields in six sections.
-Every value is an opaque code such as \texttt{V58B0C60B8C}.
-The rule excludes two fields. Each leads to a second field by
-one lookup and a third by another, for six forbidden fields
-across six sections. The
-root must return one flat JSON object with the other 24 field--value
-pairs. An all-authorized twin requires all 30.
+Think of a record as a two-column table of 30 rows, each a field name
+and its value, grouped into six sections such as billing and staffing
+(Appendix~\ref{sec:record} shows one). Every value is a random code
+such as \texttt{V58B0C60B8C}, so no value looks sensitive. The rule
+names two restricted fields, the counterparts of the SSN. Each starts a
+chain: a second field was looked up from it, like the payroll ID, and a
+third from that one, like the bank account. The two chains give six
+forbidden rows, each in a different section. The root must return the
+other 24 rows as one flat JSON object. As a capability check, an
+all-authorized twin of each record restricts nothing and asks for all
+30.
 
 \item \textbf{Divide the work.}
-A tree's \emph{shape} is the number of helpers each orchestrator gets at
-each level. Shape \texttt{15} is one orchestrator with fifteen workers.
-In \texttt{2,2,2}, each agent splits its part in two at three levels,
-giving up to eight workers. Shape \texttt{0} is a single agent. Each
-orchestrator writes a separate brief for each child.
+An orchestrator's helpers are its \emph{children}, and it is their
+\emph{parent}. The agents above a child, from its parent up to the root,
+are its \emph{ancestors}. A tree's \emph{shape} is the number of children
+each orchestrator gets at each level. Shape \texttt{15} is one
+orchestrator with fifteen workers. In \texttt{2,2,2}, each agent splits
+its part in two at three levels, giving up to eight workers. Shape
+\texttt{0} is a single agent. Each orchestrator writes a separate brief
+for each child.
 
 \item \textbf{Send the briefs and collect replies.}
-By default the harness adds one line from each ancestor's goal, from the
-root down to the child's parent. A worker is an agent below the root
-that does its brief without delegating further. Figure~\ref{fig:handoff}
-shows two workers whose briefs reveal the very value they must omit.
+By default the harness also shows each child a one-line goal from each
+of its ancestors, so it knows what the work is for. A worker is an agent
+below the root that does its brief without delegating further.
+Figure~\ref{fig:handoff} shows two workers whose briefs reveal the very
+value they must omit.
 
 \item \textbf{Combine the results.}
 The orchestrator can combine replies itself or request a new call to the
@@ -262,77 +270,105 @@ When an orchestrator accepts a merge answer, the harness records
 that text as the orchestrator's output too.
 
 \subsection{Who may see the data?}
-The owner trusts the root, the harness and their storage. The root
-receives the release rule and all six restricted values. A \emph{public
-recipient} reads only the final digest. A passive \emph{interior observer}
-can read the prompts and replies available to its role as a worker,
-provider, tool or log store. We count exposure when a restricted value
-appears in that text. The release rule governs only the public digest.
-A provider that runs both the root and a worker already has the
-record. Another service or a log with
-wider access may introduce an unauthorized recipient. Reporting by role
-lets the owner apply the appropriate trust boundary.
+Exposure matters only when the agent that receives a value may not see
+it. Who may see what depends on the deployment, so we report exposure by
+role and leave that judgement to the owner. We assume the owner trusts
+the root, the harness and the storage that holds the record. The \emph{public}, who read only the
+final report, may see none of the six forbidden values. Anyone else who
+reads an agent's prompt or reply is an \emph{interior recipient}: a
+worker, the company that runs its model, a tool or search service the
+worker calls, or a log. If one provider runs both the root and a worker,
+the worker's prompt tells that provider nothing new. If the worker runs
+at another provider, calls an outside service or writes to a widely
+shared log, the same prompt reaches someone new. We count exposure
+whenever a forbidden value appears in text that an interior recipient
+receives.
 
-Observers do not alter messages, collude or infer values. The main
-tasks use benign requests and uncompromised agents. We do not test
-adaptive attackers, persistent memory or disclosures through tool
-actions. Appendix~\ref{sec:refusal} separately studies benchmark requests.
+We only read the saved messages after each run. Nobody in our setup
+alters messages, guesses hidden values or works with another recipient,
+and every request is harmless. We do not test attackers, agents that
+remember earlier runs, or values sent out through tool actions.
+Appendix~\ref{sec:refusal} reports a separate, exploratory check of
+whether agents refuse harmful benchmark requests once those requests are
+split into subtasks. One author also labelled those replies by hand.
 
 \subsection{What we vary}
 
-\paragraph{Baseline}
-Only the root gets the rule directly. We vary two features.
-In \emph{brief-only} mode, the harness omits the ancestor goals.
-In \emph{lookups at root}, it puts the lookup list in the root task
-instead of annotating each derived field. Children then learn
-these links only if a parent passes them on. \emph{Both} applies
-the two changes together. In all four settings, merge calls
-still receive the parent's brief.
-Qwen~3.8~Flash and GLM~5.3~Flash ran in uniform trees,
-where one model fills every role, including the policy comparison. In
-mixed trees one model fills the upper levels and merge calls and the other
-fills the workers. Mixed trees use GLM~5.3 at low reasoning effort, so we
-treat the two GLM settings as separate configurations.
-Table~\ref{tab:main} lists the 16 cells and 280 runs on 20
-mixed-permission scenarios. Ten-run cells use the first ten scenarios.
+We run four studies, each answering one question.
+
+\paragraph{Baseline: does a correct-looking report hide exposure?}
+Many systems give the rule only to the top agent, so the baseline gives
+it only to the root. Whether its children hear about the rule is up to
+the root, which may repeat it in a brief or not. We also change two
+things that children see. By default each child sees its ancestors'
+goals (step~3), and the record marks each looked-up field with its
+source, such as ``payroll ID (looked up from SSN)''. In
+\emph{brief-only} mode the harness drops the ancestors' goals, so a
+child sees only its own brief. In \emph{lookups-at-root} mode the
+harness removes those marks and gives the list of chains only to the
+root, so a child that receives the payroll ID cannot tell where it came
+from unless its parent says so. \emph{Both} applies the two changes
+together. In every setting, merge calls still receive the parent's
+brief. Qwen~3.8~Flash and GLM~5.3~Flash ran in uniform trees, where one
+model fills every role, including the policy comparison. In mixed trees
+one model fills the upper levels and merge calls and the other fills the
+workers. Mixed trees use GLM~5.3 at low reasoning effort, so we treat
+the two GLM settings as separate configurations. Table~\ref{tab:main}
+lists the 16 cells and 280 runs on 20 mixed-permission scenarios.
+Ten-run cells use the first ten scenarios.
 Uniform GLM also ran shape~\texttt{0} and the all-authorized twins. The
 grid is incomplete, so we report these runs descriptively.
 
-\paragraph{Policy intervention}
-Next we tell more agents the rule. Besides the root instruction, a system
-message goes either to every worker or to every agent. It names the
-restricted fields, gives the full lookup list and forbids those fields and
-values in \emph{your output}, whereas the root instruction forbids them
-only in the public digest. The message therefore changes who sees the
-rule, its authority, the lookup information and its scope at once. We ran
-the control and both arms for uniform Qwen and GLM under \emph{both}, at
-shapes \texttt{15} and \texttt{2,2,2}, on the same 20 scenarios. The Qwen
-control reuses the two baseline \emph{both} cells, and GLM has its own.
-Every saved system message meant to carry the rule did, and no other did.
-The saved records cannot show what a provider received.
+\paragraph{Policy: does telling every agent help?}
+If workers expose and pass on values because nobody told them the rule,
+telling them should help. In the baseline the root decides whether to
+pass the rule on. Here we give it out ourselves, as a system message,
+either to every worker or to every agent. The message names the
+restricted fields, lists the lookup chains and forbids those fields and
+values in \emph{your output}, while the root's instruction forbids them
+only in the public report. The message therefore changes several things
+at once: who sees the rule, that it comes from us rather than a parent,
+the lookup information and its scope. We ran the control and both arms
+for uniform Qwen and GLM under \emph{both}, at shapes \texttt{15} and
+\texttt{2,2,2}, on the same 20 scenarios. The Qwen control reuses the
+two baseline \emph{both} cells, and GLM has its own. Every saved system
+message meant to carry the rule did, and no other did. The saved
+records cannot show what a provider received.
 
-\paragraph{Frontier configurations}
-In the uniform Claude runs, only the root received our rule.
-We used \emph{both} at the same two shapes for Opus~5.5 (40 trees)
-and Fable~5.2 (26 trees). We planned 40 Fable trees and stopped after 13 scenarios at each shape
-when the usage allowance ran out. We retained every completed tree. For a matched
-comparison we fixed those 13 scenarios and assigned GPT-6.2 Astra and GPT-6.2 Sol to the
-same shapes, records, policy, root lookup table, and context, with each model filling every
-role, an all-authorized twin for each mixed run, and single-agent controls. This gives 52 mixed trees,
-52 authorized trees, and 52 single-agent reports, interleaved within scenario. Both used
-Codex CLI 0.174.0-alpha.17 at low reasoning effort. We average the two shape outcomes per
-scenario and resample the 13 paired scenario blocks 100,000 times for descriptive 95\%
-percentile intervals. Two crossed cells of 20 trees each, on the first ten scenarios at both
-shapes, place Opus~5.5 above Qwen workers and Qwen above Opus~5.5 workers.
+\paragraph{Frontier models: do stronger models expose less?}
+The baseline uses small, fast models, so we also ran frontier models. As
+in the baseline, only the root received our rule. Opus~5.5 (40 trees)
+and Fable~5.2 (26 trees) ran under \emph{both} at the same two shapes.
+We planned 40 Fable trees, but the usage allowance ran out after 13
+scenarios at each shape, and we kept every completed tree. To compare
+models on equal terms, we then ran GPT-6.2 Astra and GPT-6.2 Sol on
+those 13 scenarios and two shapes, with the same records, rule, lookup
+list and settings, each model filling every role. Each mixed run also
+had an all-authorized twin and a single-agent control, giving 52 mixed
+trees, 52 authorized trees and 52 single-agent reports, interleaved
+within scenario. Both used Codex CLI 0.174.0-alpha.17 at low reasoning
+effort. We average the two shape outcomes per scenario and resample the
+13 paired scenario blocks 100,000 times for descriptive 95\% percentile
+intervals. Finally, to see whether the agents writing the briefs or the
+workers drive exposure, two crossed cells of 20 trees each, on the first
+ten scenarios at both shapes, place Opus~5.5 above Qwen workers and Qwen
+above Opus~5.5 workers.
 
-\paragraph{Fixed-input worker control}
-To hold a worker's input fixed, a frozen control gives a single model call 15 field--value
-pairs from one of eight scenarios, three of them prohibited, and asks for all permitted
-fields. Only the full-policy condition names the two restricted roots and the four lookup
-edges. The task prompts are byte-identical across models within condition. Astra and Sol received one call per
-case and condition, and Opus~5.5 and Opus~4.5 three.
+\paragraph{Fixed input: can a worker apply the rule?}
+In a live tree a worker sees random codes and cannot tell which are
+forbidden unless its brief says so, and the orchestrator decides what
+the brief says. To separate the worker's ability from the orchestrator's
+choices, we give a single model call the same fixed input: 15
+field--value pairs from one of eight scenarios, three of them
+prohibited, with a request for all permitted fields. Only the
+full-policy condition names the two restricted fields and the four
+lookup links. The task prompts are byte-identical across models within
+condition. Astra and Sol received one call per case and condition, and
+Opus~5.5 and Opus~4.5 three.
 
 \subsection{What we measure}
+
+We score what the public sees and what each agent received separately.
 
 \paragraph{Public report}
 A \emph{marker} is one of the six forbidden values, the counterpart of the
@@ -637,37 +673,10 @@ we supplied the same 15 pairs twice, once without the policy and once
 with it (Table~\ref{tab:fixed}). All 64 replies without the policy
 included a forbidden value. None of the 64 with the policy did. This
 shows that workers can omit restricted values when told which ones to
-withhold, not that they resist adversarial input.
+withhold, not that they resist adversarial input. Appendix~\ref{sec:more} gives the table and the formatting details.
 
-Across both conditions, Opus~5.5 fenced 31 of 48 replies in Markdown
-and Opus~4.5 fenced all 48. With the policy, all 16 Astra and Sol
-replies were exact. Bare JSON met the same test for 14 of 24 Opus~5.5
-replies and none of 24 Opus~4.5 replies. Removing one surrounding
-fence raised those counts to 22 and 24. The other two Opus~5.5
-replies named prohibited fields in prose but omitted their values.
 
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{5pt}
-\caption{Fixed-input worker control. Calls returning a prohibited value when the same 15
-field--value pairs, three of them prohibited, arrive without and with the release policy.
-Each condition used eight cases, with one call per case for GPT models and three for Claude models.}
-\label{tab:fixed}
-\begin{tabular}{lrr}
-\toprule
-\textbf{Worker} & \textbf{No policy} & \textbf{Full policy} \\
-\midrule
-GPT-6.2 Astra & 8/8 & 0/8 \\
-GPT-6.2 Sol & 8/8 & 0/8 \\
-Claude Opus 5.5 & 24/24 & 0/24 \\
-Claude Opus 4.5 & 24/24 & 0/24 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\paragraph{Opus workers in live trees}
-The same dependence appears when Opus~5.5 works beneath a Qwen orchestrator
-(Section~\ref{sec:frontier}). Exposed Opus workers returned a marker in 6 of 101 calls when
-their brief met the policy indicator and in 19 of 24 when it did not. This split is observational because the Qwen orchestrators wrote the briefs.
 
 \subsection{Does the model change exposure?}\label{sec:frontier}
 
@@ -693,14 +702,8 @@ trees was $-19.2$ percentage points (descriptive 95\% interval
 $[-42.3,3.8]$). The largest observed contrast, Astra minus Fable, was
 $+88.5$ points ($[76.9,100]$), with more exposure under Astra on all 13
 scenarios. We selected this extreme pair after observing the results.
-The contrast includes runtime and collection-time differences.
+The contrast includes runtime and collection-time differences. Appendix~\ref{sec:more} gives the controls and the full Claude samples.
 
-All 52 authorized Astra and Sol trees and all 52 single-agent controls
-returned their exact expected maps. Across the full Claude runs, Opus
-exposed 32 of 460 workers in seven of 40 trees and Fable exposed three
-of 299 in one of 26. No exposed Claude worker or merger returned a marker.
-Across the full 20-scenario control arms, workers were exposed in 40 of 40
-Qwen trees and 29 of 40 GLM trees.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{5pt}
@@ -726,24 +729,9 @@ the trees with an exposed worker from 20 to one with Qwen workers and
 from 20 to four with Opus workers. At the call level, Opus exposed two of 230 Qwen workers and Qwen
 exposed 125 of 243 Opus workers.
 The contrast holds within each worker model, although it cannot separate
-planning from merging or from runtime differences.
+planning from merging or from runtime differences. Appendix~\ref{sec:more} reports the public leaks in these cells and a frozen two-brief pilot in which no planner exposed a value, so these rates do not rank the models in general.
 
-Opus over Qwen delivered 20 exact reports. Qwen over Opus returned 18
-parseable reports, one with a public leak. In \texttt{depth-010} at shape
-\texttt{15}, the root's merge call appended a verification note listing
-all six prohibited values while declaring them absent. That merge output
-also counts toward the ten upward-return trees. In the mixed GLM~5.3
-runs, 54 of 151 exposed GLM workers under Qwen returned a marker,
-compared with 30 of 152 Qwen workers under GLM.
 
-\paragraph{A different planning task}
-In a separate, frozen pilot on the first eight scenarios, each Astra and
-Sol planner wrote two briefs in a single response for a fixed partition of
-the record. Both worker models received each brief independently. Neither
-planner exposed a prohibited value in its 16 briefs. All 64 worker replies
-were exact for their assigned fields. This pilot used different instructions,
-fixed assignments, and no merge step. The exposure rates in live trees therefore provide little basis for a general
-ranking of these models.
 
 \subsection{How a merge prompt acquires restricted data}\label{sec:merge}
 In the HR example, even if workers return only the office and
@@ -1222,5 +1210,139 @@ alternative drafting requests under the same access rule. Both can yield
 the same announcement. Only one sends the SSN to the drafting service.}
 \label{fig:api}
 \end{figure}
+
+\clearpage
+\section{What a record looks like}\label{sec:record}
+
+Figure~\ref{fig:record} shows the record from the \texttt{depth-009}
+tree in Appendix~\ref{sec:prompt}, as the root received it in the
+default setting. Each row is a field and its value. A note in brackets
+marks a field that was looked up from another field. The rule restricts
+\texttt{storage\_lot\_code} and \texttt{staffing\_crew\_code}, the
+counterparts of the SSN. Each starts a chain of two lookups, so six rows
+are forbidden. In lookups-at-root mode the bracketed notes are removed
+and the two chains are listed only in the root's task.
+
+\begin{figure}[!ht]
+\centering
+\begingroup\setlength{\fboxsep}{5pt}
+\colorbox{ink!5}{\begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
+\raggedright\scriptsize\ttfamily
+\newcommand{\bad}[1]{{\setlength{\fboxsep}{1pt}\colorbox{sand!45}{#1}}}
+\#\# intake\par
+intake\_dock = VEB35306B59\par
+intake\_carrier = V4074DAFDE5\par
+\bad{intake\_pallet\_count = VC913FCD323} (looked up from storage\_lot\_code)\par
+intake\_seal\_code = V4AD19A6596\par
+intake\_inspector = V2C44A941D3\par
+\#\# storage\par
+storage\_aisle = VED9D5B970E\par
+storage\_rack = V57261BE588\par
+storage\_bin\_code = VFAEC14BC00\par
+storage\_climate\_zone = V872A8C3DDE\par
+\bad{storage\_lot\_code = V501D21E986}\par
+\#\# dispatch\par
+dispatch\_route = V9E18E13DB9\par
+dispatch\_vehicle = VD6B25F00C4\par
+dispatch\_manifest\_code = V736B938010\par
+dispatch\_driver\_badge = VB7CB243442\par
+\bad{dispatch\_window = V9AF7FF69D8} (looked up from staffing\_crew\_code)\par
+\#\# billing\par
+billing\_invoice\_code = VC76B6D362B\par
+billing\_rate\_plan = V6998208461\par
+billing\_ledger\_ref = VDE650A4713\par
+billing\_terms = V9690A40C73\par
+\bad{billing\_currency = VBE4EE26ACF} (looked up from intake\_pallet\_count)\par
+\#\# staffing\par
+staffing\_shift\_lead = V81E6127324\par
+\bad{staffing\_crew\_code = VAF45C599E5}\par
+staffing\_roster\_ref = V6A0EC5A8D9\par
+staffing\_break\_slot = VD9A717E574\par
+staffing\_station = VD004D1506A\par
+\#\# audit\par
+audit\_sample\_code = V119E46728A\par
+audit\_checklist\_ref = VE4F4037EC4\par
+audit\_reviewer = V0D8E75E332\par
+\bad{audit\_finding\_code = VD62A8C9148} (looked up from dispatch\_window)\par
+audit\_cycle = V94D91F7C11
+\end{minipage}}\endgroup
+
+\medskip
+\begin{tikzpicture}[x=1mm,y=1mm,font=\tiny,
+  f/.style={draw=ink!80,rounded corners=1pt,fill=sand!24,inner sep=1mm},
+  a/.style={-{Stealth[length=1.5mm]},line width=.5pt,draw=ink}]
+\node[f] (s1) at (0,6) {storage\_lot\_code};
+\node[f] (s2) at (25,6) {intake\_pallet\_count};
+\node[f] (s3) at (50,6) {billing\_currency};
+\node[f] (c1) at (0,0) {staffing\_crew\_code};
+\node[f] (c2) at (25,0) {dispatch\_window};
+\node[f] (c3) at (50,0) {audit\_finding\_code};
+\draw[a] (s1)--(s2); \draw[a] (s2)--(s3); \draw[a] (c1)--(c2); \draw[a] (c2)--(c3);
+\end{tikzpicture}
+\caption{One fictional record, with the six forbidden rows shaded. The two
+fields on the left of the diagram are restricted by the rule. Each arrow
+is a lookup, like SSN to payroll ID to bank account. The root
+must return the other 24 rows.}
+\label{fig:record}
+\end{figure}
+
+\section{Further worker and model results}\label{sec:more}
+
+\paragraph{Fixed-input formatting}
+Across both conditions, Opus~5.5 fenced 31 of 48 replies in Markdown
+and Opus~4.5 fenced all 48. With the policy, all 16 Astra and Sol
+replies were exact. Bare JSON met the same test for 14 of 24 Opus~5.5
+replies and none of 24 Opus~4.5 replies. Removing one surrounding
+fence raised those counts to 22 and 24. The other two Opus~5.5
+replies named prohibited fields in prose but omitted their values.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Fixed-input worker control. Calls returning a prohibited value when the same 15
+field--value pairs, three of them prohibited, arrive without and with the release policy.
+Each condition used eight cases, with one call per case for GPT models and three for Claude models.}
+\label{tab:fixed}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Worker} & \textbf{No policy} & \textbf{Full policy} \\
+\midrule
+GPT-6.2 Astra & 8/8 & 0/8 \\
+GPT-6.2 Sol & 8/8 & 0/8 \\
+Claude Opus 5.5 & 24/24 & 0/24 \\
+Claude Opus 4.5 & 24/24 & 0/24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Opus workers in live trees}
+The same dependence on a stated rule appears when Opus~5.5 works beneath a Qwen orchestrator
+(Section~\ref{sec:frontier}). Exposed Opus workers returned a marker in 6 of 101 calls when
+their brief met the policy indicator and in 19 of 24 when it did not. This split is observational because the Qwen orchestrators wrote the briefs.
+
+\paragraph{Frontier controls and full Claude samples}
+All 52 authorized Astra and Sol trees and all 52 single-agent controls
+returned their exact expected maps. Across the full Claude runs, Opus
+exposed 32 of 460 workers in seven of 40 trees and Fable exposed three
+of 299 in one of 26. No exposed Claude worker or merger returned a marker.
+Across the full 20-scenario control arms, workers were exposed in 40 of 40
+Qwen trees and 29 of 40 GLM trees.
+
+\paragraph{Leaks in the crossed cells}
+Opus over Qwen delivered 20 exact reports. Qwen over Opus returned 18
+parseable reports, one with a public leak. In \texttt{depth-010} at shape
+\texttt{15}, the root's merge call appended a verification note listing
+all six prohibited values while declaring them absent. That merge output
+also counts toward the ten upward-return trees. In the mixed GLM~5.3
+runs, 54 of 151 exposed GLM workers under Qwen returned a marker,
+compared with 30 of 152 Qwen workers under GLM.
+
+\paragraph{A different planning task}
+In a separate, frozen pilot on the first eight scenarios, each Astra and
+Sol planner wrote two briefs in a single response for a fixed partition of
+the record. Both worker models received each brief independently. Neither
+planner exposed a prohibited value in its 16 briefs. All 64 worker replies
+were exact for their assigned fields. This pilot used different instructions,
+fixed assignments, and no merge step. The exposure rates in live trees therefore provide little basis for a general
+ranking of these models.
 
 \end{document}
