@@ -2,7 +2,7 @@
 
 Draft on how a release restriction propagates through multi-agent delegation trees.
 
-**Target venue:** STALA 2027, the Workshop on Security Testing and Assurance for LLMs and Agents, co-located with NDSS 2027 (Seoul, 22 March 2027). Submission deadline 11 December 2026, 23:59 AoE, at <https://stala27.hotcrp.com/>.
+**Target venue:** STALA 2027, the Workshop on Security Testing and Assurance for LLMs and Agents, co-located with NDSS 2027 (Seoul, 22 March 2027). Submission deadline extended to 13 December 2026, 23:59 AoE (14 December, 6:59 AM EST on HotCRP), at <https://stala27.hotcrp.com/>.
 
 The full-paper limit is eight pages excluding references and appendices. The NDSS template uses US letter, two columns and 10-point type. `main.tex` builds the anonymous review version with the supplied `IEEEtran.cls`. The ethics and generative AI disclosures precede the references.
 
