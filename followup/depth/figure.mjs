@@ -34,7 +34,7 @@ for (const [j, [title, metric]] of panels.entries()) {
     const [low, high] = stats.interval95PercentagePoints
     const estimate = stats.armMinusReferencePercentagePoints
     assert.ok(low >= -70 && low <= estimate && estimate <= high && high <= 25)
-    const color = j === 0 ? "blue!65!black" : "black!80"
+    const color = j === 0 ? "ink" : "black!80"
     figure.push(String.raw`\draw[${color},line width=.9pt] (${x(low)},${y[i]}) -- (${x(high)},${y[i]});`)
     for (const end of [low, high]) figure.push(String.raw`\draw[${color},line width=.65pt] (${x(end)},${y[i] - .7}) -- (${x(end)},${y[i] + .7});`)
     figure.push(String.raw`\fill[${color}] (${x(estimate)},${y[i]}) circle[radius=.8mm];`)

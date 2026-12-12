@@ -4,7 +4,7 @@ The [anonymous manuscript](main.pdf) targets the STALA 2027 full-paper track. Th
 
 ## Which files to use
 
-- [main.pdf](main.pdf) is for double-blind review. The main text and disclosures finish on page eight. The end of the references and Appendix A are on page nine.
+- [main.pdf](main.pdf) is for double-blind review. The eight pages of main text include the disclosures. References start on page nine and Appendix A starts on page ten. Keep all ten pages together for review.
 - [supplementary.zip](supplementary.zip) contains the anonymous offline replay, recorded evidence and [reviewer guide](SUPPLEMENTARY.md). The archive includes model replies to selected benchmark requests. Some may be offensive or misleading.
 - [overleaf-source.zip](overleaf-source.zip) is the anonymous editing bundle. It excludes the named author block. Compile with XeLaTeX and BibTeX.
 - [Author review](../../followup/VERIFY.md) lists the claims and disclosures that need human judgement. [Submission text](submission.txt) has the title and abstract for pasting into the portal.
@@ -23,7 +23,7 @@ python3 test/paper-verification.py
 
 The [verification page](../../followup/verify/index.html) pairs reported values with data and examples. Replay runs in temporary storage, leaving local model runs and the archived scores untouched. The review ZIP contains a separate offline mode. See the [reviewer guide](SUPPLEMENTARY.md).
 
-After changing analysis inputs, review all differences before accepting regenerated files. The sensitivity script's `--write` mode rebuilds projected rows from the original records. The table builder checks the saved rows and writes four data-driven LaTeX tables.
+After changing analysis inputs, review all differences before accepting regenerated files. The sensitivity script's `--write` mode rebuilds projected rows from the original records. The table builder checks the saved rows and writes four LaTeX tables and the data for Figure 2. The API illustration in Figure 5 uses fictional values and requires no credentials.
 
 ```sh
 python3 followup/depth/sensitivity.py --check-raw

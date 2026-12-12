@@ -17,10 +17,11 @@ The command verifies the SHA-256 manifest, works in a fresh temporary directory,
 | Paper | Evidence and independent checks |
 | --- | --- |
 | Figure 1 and Table VIII | In `followup/native-frontier/traces.jsonl.gz`, find `depth-002/2,2,2/mixed/gpt-6.2-astra` and merge node `0.2.2.3`. Search for `V7056F4E7E0`. The route file records both its parent brief and the reply from child `0.2.2.1`. For the historical baseline the scanner locates the copied parent brief in each merge prompt and scans both remaining spans. |
-| Tables I and II, Figure 2 | `followup/depth/sensitivity.py --check-raw` scans 626 mixed-permission, non-solo trees, including the 280 baseline trees. It checks same-value overlap, first attempts, strict maps and outcome strata. `mechanism.mjs` reproduces role counts and the lexical policy split. |
-| Tables III and IV, Figure 3 | `scenario-analysis.mjs` pairs all 20 scenarios, retaining both shapes per draw. `audit_tables.py` computes the post hoc joint criterion over all assigned trees using the same block design, 100,000 draws, seed 314159265 and nearest-rank percentiles. Qwen reuses the baseline control. GLM uses a separate control. |
+| Tables I and II, Figures 2 and 3 | `followup/depth/sensitivity.py --check-raw` scans 626 mixed-permission, non-solo trees, including the 280 baseline trees. It checks same-value overlap, first attempts, strict maps and outcome strata. For exact baseline reports it checks each worker output with a marker against that worker’s input. Figure 2 uses disjoint counts of trees with a same-value return, exposure without such a return, or no worker exposure. The last row combines the last two outcome groups in Table I. `mechanism.mjs` reproduces role counts and the lexical policy split. |
+| Tables III and IV, Figure 4 | `scenario-analysis.mjs` pairs all 20 scenarios, retaining both shapes per draw. `audit_tables.py` computes the post hoc joint criterion over all assigned trees using the same block design, 100,000 draws, seed 314159265 and nearest-rank percentiles. Qwen reuses the baseline control. GLM uses a separate control. |
 | Tables V, VI and VII | `followup/frontier-roles/` contains the two-brief pilot and both fixed-input studies. The worker-control preload preserves a path literal in the Windows protocol hash. `followup/native-frontier/` contains the uniform Astra/Sol assignments and replayable traces. The crossing uses the first ten scenarios in all four cells. |
 | Table IX | `followup/boundary-pilot/` includes the frozen museum protocol, all 96 requests and responses, and the input and output scorer. |
+| Figure 5 | The support-ticket workflow is an illustration using documented API paths and fictional inputs. No live service is called during replay. |
 | Appendix A, Table X | `followup/results/refusal/rows.jsonl` holds the GPT conditions. The two Claude files contain the other conditions. `followup/refusal/` includes the 95 blinded review items, five sets of grades, one author's labels and the agreement scorer. The appendix uses archived judgements. The reviewer ZIP excludes unrelated solo conditions and raw refusal run directories. |
 
 ## Focused checks
@@ -35,7 +36,7 @@ python3 followup/boundary-pilot/pilot.py verify
 node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json
 ```
 
-The four tables generated in `paper/depth-filter/audit-tables.tex` are checked against the per-tree records. The replay also regenerates the native comparison and interval plot. The HTML page directly reads the baseline, policy and refusal table rows from the supplied anonymous manuscript. Other entries on that page compare computed values with recorded expectations. Textual interpretations and every individual sentence still require human review.
+The Figure 2 bar counts and four tables generated in `paper/depth-filter/audit-tables.tex` are checked against the per-tree records. The replay also regenerates the native comparison and interval plot. The HTML page directly reads the baseline, policy and refusal table rows from the supplied anonymous manuscript. Other entries on that page compare computed values with recorded expectations. Textual interpretations and every individual sentence still require human review.
 
 ## What the records contain
 

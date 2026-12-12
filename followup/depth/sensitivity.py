@@ -141,6 +141,10 @@ def scan(key, tree):
                 row[prefix + "Count"] += 1
                 row[prefix + "Parent"] += int(bool(matches(parent)))
                 row[prefix + "Elsewhere"] += int(bool(elsewhere))
+        # Figure 2's exact-output row also supports a reply-only audit comparison.
+        # Check every worker, including those whose input had no marker at all.
+        if tag in BASE and role == "worker" and row["exact"] and out:
+            require(bool(incoming & out), f"Worker output without a same-value match in {key} {ident}")
         if incoming:
             row[role + "Exposed"] += 1
             row[role + "Relay"] += int(bool(out))
