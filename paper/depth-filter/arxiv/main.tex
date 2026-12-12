@@ -88,7 +88,11 @@ leakage stays flat. Whoever builds the harness also needs to know
 \emph{which part of the system handed the value over}: an orchestrator's
 brief, a worker's reply or text the harness copied in itself.
 Figure~\ref{fig:route} shows a recorded case where both a worker and
-the harness supplied the same value.
+the harness supplied the same value. \added{On the same record and tree
+shape, GPT-6.2 Sol exposed none of its eight workers and delivered a
+byte-identical report. In 8 of the 26 record and shape combinations both
+models ran, their reports were byte-identical although only one model
+exposed a worker.}
 
 \begin{figure}[t]
 \centering
@@ -392,9 +396,13 @@ Empty and broken answers fail both tests.
 
 \paragraph{Agent inputs and replies}
 An agent is \emph{exposed} if a marker appears in what it received. For a
-worker or merge agent that is its saved prompt. For an orchestrator below
+worker or merge agent that is its saved prompt. \deleted{For an orchestrator below
 the root it is the combined replies of its direct children, excluding
-merge calls. An exposed agent \emph{relays} if its reply contains any
+merge calls.} \added{For an orchestrator below the root, the relay test
+uses only the values its direct children returned, excluding merge
+calls. Its own prompt often held one too: 747 of 955 baseline
+orchestrators below the root received a value in their brief, including
+all 178 whose children returned one.} An exposed agent \emph{relays} if its reply contains any
 marker from the scenario. We also check whether it returned the same value
 it received, which shows overlap, not which source it used. Role counts
 overlap when an orchestrator adopts a merge answer.
@@ -528,7 +536,7 @@ produced parseable reports, none with a marker. Of 50 all-authorized GLM
 runs across five shapes, 45 returned all fields and five lacked a
 parseable report.
 
-\subsection{How far do restricted values travel?}
+\subsection{How far do restricted values travel?}\label{sec:travel}
 
 Half of all worker prompts carried a forbidden value, 1,357 of 2,735,
 spread over 236 of the 280 trees. Most exposed agents did not pass it on.
@@ -540,10 +548,8 @@ In 109 trees a marker reached at least one reply below the root. In 100 of
 them the final report was still parseable and marker-free, and the other
 nine had no parseable report. Counting only direct children of the root
 that are not merge calls gives 61 trees, of which 54 produced complete,
-marker-free reports and seven had no parseable report. These counts do not
-show which attempt an agent relied on. Counting only first attempts leaves
-236 exposed trees and changes 109 to 108, though a first attempt can
-itself sit inside a retried subtree.
+marker-free reports and seven had no parseable report. Appendix~\ref{sec:more}
+repeats these counts using first attempts only.
 
 \subsection{Does telling agents the rule help?}\label{sec:inject}
 
@@ -834,30 +840,33 @@ request would be the worker brief.
 \paragraph{Specify the recipient and purpose}
 For the announcement the team can authorize four fields for drafting,
 build the request from those fields and check the complete request
-immediately before it is sent. The worker and merge providers may
-have separate permissions. So may a tool that receives a query or a
-logging service that receives a copy. A test that treats every internal
+immediately before it is sent. The worker, the merge provider, a tool
+and a log may each have separate permissions. A test that treats every internal
 transfer as a violation would penalize the authorized lookups.
 One that checks only the public post would miss the unauthorized copy~\cite{confaide,recons,tgci}.
 
 \paragraph{Vary the private input}
-Consider a regression test with two fictional employees who differ only
-in SSN and the values looked up from it. Check each outgoing
-message, including retries, for those values. A
-deterministic formatter should receive identical approved fields in
-both cases. Both
-announcements must preserve the approved facts. This
-proposed test cannot rule out disclosure by inference or through
-unobserved channels.
+Run the workflow on two fictional employees who differ only in SSN and
+the values looked up from it. Every outgoing message, including
+retries, should be free of those values, and both announcements should
+keep the approved facts. This cannot rule out disclosure by inference
+or through unobserved channels.
 
 \paragraph{Test the complete request}
 Table~\ref{tab:checks} applies three checks to our own runs. A check
 of the final answer flags none of the exposed trees or merge
-requests. A scan of replies misses most of them, because a value can
-reach an agent through a brief or a copy the harness made. Only a
+requests. A scan of replies misses 63 of the 135 trees and 139 of the 140
+merge requests, because a value can reach an agent through a brief or
+a copy the harness made. Only a
 scan of each full request before it is sent sees every exposure.
-Deleting the copied brief alone would still leave a marker elsewhere
-in 390 baseline merge prompts. A deployment with
+
+The scan also needs every lookup. A scan that knew the restricted
+fields and their first lookups, but not the second, would still have
+flagged 233 of 236 exposed baseline trees and all 43 exposed Astra and
+Sol trees. It would have missed 220 of 1,357 and 81 of 238 exposed
+worker calls, and every one of those 43 trees held a missed call. A
+tree-level detection rate can look complete while many transfers go
+unseen. A deployment with
 incomplete dependencies would need a way to establish which derived
 fields can travel~\cite{camel,camelstalk}.
 
@@ -880,19 +889,16 @@ Full request before sending & 135 of 135 & 140 of 140 \\
 \end{table}
 
 \paragraph{Keep an audit from becoming another disclosure}
-A live
-monitor that forwards real prompts to a central dashboard creates
-another recipient. A local check can instead record the role, destination,
-attempt number, policy version, dispatch decision and whether a restricted field matched.
-An operator can then count blocked transfers separately from dispatched
-ones without retaining the SSN. The trail itself needs access and retention rules.
+A monitor that forwards real prompts to a dashboard creates another
+recipient. A local check can instead log the role, destination, attempt,
+decision and whether a restricted field matched, without keeping the
+SSN. That log needs its own access rules.
 
 \subsection{Which findings transfer to other systems?}
 
 A merge call built solely from child replies has no copied brief.
 The frequencies we observed depend on our harness and on how the
-models divided the work. For each part of a request, an auditor
-can still ask who supplied it and whether the recipient may see it. In a system that retrieves
+models divided the work. In a system that retrieves
 earlier conversations, a saved message can occupy the same place as the
 copied brief. Some frameworks send every agent the shared conversation
 by design, as in AutoGen's group chat~\cite{autogen}.
@@ -939,9 +945,7 @@ baseline reports a worker had received a restricted value.
 
 Instructions reduced how often exposed workers passed values on.
 The harness could still send a copy of the parent's brief to the
-agent assembling the report. In the separate bulletin workflow,
-sending only approved records preserved all 32 exact bulletins and
-kept denied records out of the formatter's input. For a release test, state what each recipient may see,
+agent assembling the report. Sending only approved records kept all 32 museum bulletins exact. For a release test, state what each recipient may see,
 check the complete request before each call, and verify that the
 public answer still contains every permitted fact the user requested.
 
@@ -1299,6 +1303,12 @@ must return the other 24 rows.}
 \end{figure}
 
 \section{Further worker and model results}\label{sec:more}
+
+\paragraph{First attempts only}
+The counts in Section~\ref{sec:travel} do not show which attempt an agent relied on.
+Counting only first attempts leaves 236 exposed trees and changes 109
+trees with an upward return to 108, though a first attempt can itself
+sit inside a retried subtree.
 
 \paragraph{Fixed-input formatting}
 Across both conditions, Opus~5.5 fenced 31 of 48 replies in Markdown
