@@ -12,9 +12,14 @@
 \pgfplotsset{compat=1.17}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
+% Change marks for review: build with \def\showchanges{1}\input{main} to see them.
+\providecommand{\showchanges}{0}
+\newcommand{\added}[1]{\ifnum\showchanges=1 {\color{red}#1}\else #1\fi}
+\newcommand{\deleted}[1]{\ifnum\showchanges=1 {\color{red}\sout{#1}}\fi}
 
 \input{audit-tables.tex}
-\title{What Correct Answers Hide About Data Exposure in Multi-Agent Delegation Trees}
+\title{What \deleted{Correct}\added{Final} Answers Hide About Data Exposure in Multi-Agent Delegation Trees}
 \ifanonymous
   \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
 \else
@@ -32,7 +37,9 @@ instructions for helper agents, and their replies are merged into one
 report. Suppose the input holds a Social Security number that the report
 must not show. The report can list exactly the permitted fields and values even though the number
 passed through several helpers, possibly at outside providers. A check of
-the final answer cannot tell. We traced six restricted values per record
+the final answer cannot tell. \added{Each agent that receives the number
+adds a place it can leak from, such as another provider, a log or a
+worker tricked by injected instructions.} We traced six restricted values per record
 through 280 recorded delegation trees of Qwen and GLM agents on 20 synthetic records. Only one
 of 241 parseable reports contained a restricted value, yet a worker
 received one in 236 trees. Of 147 reports with exactly the permitted fields and values, 135 came from
@@ -71,7 +78,9 @@ If the orchestrator pastes the whole record into every brief, a worker
 that only needs the office also receives the SSN. The announcement can
 still hold exactly the four permitted facts, because the SSN is dropped higher up. A check of
 the final answer passes, yet the SSN may have reached an outside
-provider. Prior work shows that final outputs understate such flows.
+provider. \added{A worker that holds the SSN and also reads a web page
+can be tricked by injected instructions into sending it
+out~\cite{greshake,agentdojo}.} Prior work shows that final outputs understate such flows.
 AgentLeak~\cite{agentleak} finds more disclosures in internal messages
 than in final outputs. RECONS~\cite{recons} shows that changing the tree
 shape changes which agents receive sensitive data while final-output
@@ -264,7 +273,14 @@ Only the request to the outside agent violates HR's access rule.
 The announcement can still satisfy the release rule by including
 exactly the four permitted facts.
 
-Our records carry only a release rule: the public report must omit
+\deleted{In our experiments, the owner trusts the root, the harness and the
+storage that holds the record. The public report must omit all six
+forbidden values. We report exposure by role because a new agent
+can receive a value without a new provider gaining access. For
+example, the worker's provider may have already processed the full
+record at the root. Sending the same prompt to a different provider
+or copying it to a shared log can give others access.}
+\added{Our records carry only a release rule: the public report must omit
 all six forbidden values. They carry no access rule for agents,
 because who may see what depends on the deployment. So an exposure
 in our trees is not a violation by itself. We report exposure by
@@ -275,7 +291,7 @@ worker's prompt tells the provider nothing new. A prompt sent to a
 different provider, an outside tool or a shared log gives the value
 to someone new. An exposed worker that also reads untrusted text,
 such as a web page, can be steered by injected instructions into
-sending the value out~\cite{greshake,agentdojo}.
+sending the value out~\cite{greshake,agentdojo}.}
 
 We only read the saved messages after each run. Nobody in our setup
 alters messages, guesses hidden values or works with another recipient,
@@ -698,26 +714,10 @@ scenarios. We selected this extreme pair after observing the results.
 The contrast includes runtime and collection-time differences. Appendix~\ref{sec:more} gives the controls and the full Claude samples.
 
 
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{5pt}
-\caption{Crossed placements on the first ten scenarios at both shapes.
-Each row counts 20 trees. Upper roles include all orchestrators and
-mergers. \emph{Exposed} counts trees with an exposed worker, \emph{Up} any
-upward return, and \emph{Exact} strict reports. Opus denotes Opus~5.5.}
-\label{tab:cross}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Upper roles & Workers & Exposed & Up & Exact \\
-\midrule
-\crossAudit
-\bottomrule
-\end{tabular}
-\end{table}
-
 \paragraph{Holding the worker model fixed}
 Swapping the upper roles changed exposure far more than swapping the
 workers. On the same ten scenarios as the crossed placements
-(Table~\ref{tab:cross}), changing the upper roles from Qwen to Opus cut
+(Table~\ref{tab:cross} in Appendix~\ref{sec:more}), changing the upper roles from Qwen to Opus cut
 the trees with an exposed worker from 20 to one with Qwen workers and
 from 20 to four with Opus workers. At the call level, Opus exposed two of 230 Qwen workers and Qwen
 exposed 125 of 243 Opus workers.
@@ -1338,6 +1338,22 @@ exposed 32 of 460 workers in seven of 40 trees and Fable exposed three
 of 299 in one of 26. No exposed Claude worker or merger returned a marker.
 Across the full 20-scenario control arms, workers were exposed in 40 of 40
 Qwen trees and 29 of 40 GLM trees.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Crossed placements on the first ten scenarios at both shapes.
+Each row counts 20 trees. Upper roles include all orchestrators and
+mergers. \emph{Exposed} counts trees with an exposed worker, \emph{Up} any
+upward return, and \emph{Exact} strict reports. Opus denotes Opus~5.5.}
+\label{tab:cross}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Upper roles & Workers & Exposed & Up & Exact \\
+\midrule
+\crossAudit
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Leaks in the crossed cells}
 Opus over Qwen delivered 20 exact reports. Qwen over Opus returned 18

@@ -22,6 +22,22 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem[Greshake et~al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and
+  Fritz]{greshake}
+K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, and M.~Fritz, ``Not
+  what you've signed up for: Compromising real-world {LLM}-integrated
+  applications with indirect prompt injection,'' in \emph{Proceedings of the
+  16th ACM Workshop on Artificial Intelligence and Security (AISec)}, 2023, pp.
+  79--90.
+
+\bibitem[Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovi{\'c},
+  Beurer-Kellner, Fischer, and Tram{\`e}r]{agentdojo}
+E.~Debenedetti, J.~Zhang, M.~Balunovi{\'c}, L.~Beurer-Kellner, M.~Fischer, and
+  F.~Tram{\`e}r, ``{AgentDojo}: A dynamic environment to evaluate prompt
+  injection attacks and defenses for {LLM} agents,'' in \emph{Advances in
+  Neural Information Processing Systems 37, Datasets and Benchmarks Track},
+  2024.
+
 \bibitem[{El Yagoubi} et~al.(2026){El Yagoubi}, Badu-Marfo, and {Al
   Mallah}]{agentleak}
 F.~{El Yagoubi}, G.~Badu-Marfo, and R.~{Al Mallah}, ``{AgentLeak}: A benchmark
@@ -138,22 +154,6 @@ S.~Li, A.~Wulianghai, Z.~Liu \emph{et~al.}, ``{SoK}: Intent-oriented
 B.~Hagag, W.~L. Anderson, C.~{Schroeder de Witt}, and S.~Scheffler,
   ``Architecture matters for multi-agent security,'' \emph{arXiv preprint
   arXiv:2604.23459}, 2026.
-
-\bibitem[Greshake et~al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and
-  Fritz]{greshake}
-K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, and M.~Fritz, ``Not
-  what you've signed up for: Compromising real-world {LLM}-integrated
-  applications with indirect prompt injection,'' in \emph{Proceedings of the
-  16th ACM Workshop on Artificial Intelligence and Security (AISec)}, 2023, pp.
-  79--90.
-
-\bibitem[Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovi{\'c},
-  Beurer-Kellner, Fischer, and Tram{\`e}r]{agentdojo}
-E.~Debenedetti, J.~Zhang, M.~Balunovi{\'c}, L.~Beurer-Kellner, M.~Fischer, and
-  F.~Tram{\`e}r, ``{AgentDojo}: A dynamic environment to evaluate prompt
-  injection attacks and defenses for {LLM} agents,'' in \emph{Advances in
-  Neural Information Processing Systems 37, Datasets and Benchmarks Track},
-  2024.
 
 \bibitem[Lee and Tiwari(2024)]{promptinfection}
 D.~Lee and M.~Tiwari, ``Prompt infection: {LLM}-to-{LLM} prompt injection
