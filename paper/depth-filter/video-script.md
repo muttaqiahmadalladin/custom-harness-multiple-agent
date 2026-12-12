@@ -1,7 +1,6 @@
-# Talk script: Leaks Go Up, Not Out
+> Historical rehearsal script for the earlier manuscript. The current [paper](main.pdf) revises the title, claims, figures and table numbers. Use the [author notes](../../followup/VERIFY.md) to prepare a new talk.
 
-This is the final script. It matches the current paper ([main.pdf](main.pdf)) and every number in it
-is one the [verification page](../../followup/verify/index.html) checks against the data.
+# Talk script: Leaks Go Up, Not Out
 
 Length: about 14 minutes at a normal speaking pace. For a 5-minute version, read only the parts
 marked **(short)**: sections 1, 3, 5, 6 and 10.

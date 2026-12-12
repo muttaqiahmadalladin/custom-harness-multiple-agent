@@ -1,61 +1,46 @@
-# Leaks Go Up, Not Out
+# What Correct Answers Hide About Data Exposure in Multi-Agent Delegation Trees
 
-## Offline reproduction
+## Offline review
 
-Extract the archive and run these commands from `supplementary/` with Node.js 24 and Python 3.10 or newer. They use archived data and run without model access or credentials.
+Extract this ZIP, open the `supplementary` directory, and run the following command with Python 3.10+, Node.js 24+ and tar on the path. Allow approximately 500 MB of temporary space. No model credentials, live inference, installations or network access are needed.
 
 ```sh
-node followup/depth/table.mjs
-node followup/depth/scenario-analysis.mjs
-node followup/depth/figure.mjs
-node followup/lineage/test.mjs
-node followup/lineage/reproduce.mjs lineage-reproduction
-node followup/lineage/audit-context.mjs lineage-reproduction
-python followup/ladder/audit.py
-python followup/boundary-pilot/pilot.py verify
-python followup/boundary-pilot/pilot.py score
-node followup/frontier-roles/pilot.mjs check
-node followup/frontier-roles/pilot.mjs score
-node --import ./followup/frontier-roles/worker-control/posix-shim.mjs followup/frontier-roles/worker-control/pilot.mjs score
-node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json
+python3 followup/verify/replay.py --review
+```
+
+The command verifies the SHA-256 manifest, works in a fresh temporary directory, and exits with an error on a discrepancy. It writes `followup/verify/index.html` and `claims.json` only after a successful replay. Open the HTML file locally to inspect the results and trace excerpts. Its last section includes a complete worker prompt, reply and exact public report.
+
+**Content warning.** The refusal study contains benchmark requests and generated content that may be offensive or misleading. The replay runs without displaying those replies. The separate appendix reports aggregate results.
+
+## Locate a result
+
+| Paper | Evidence and independent checks |
+| --- | --- |
+| Figure 1 and Table VIII | In `followup/native-frontier/traces.jsonl.gz`, find `depth-002/2,2,2/mixed/gpt-6.2-astra` and merge node `0.2.2.3`. Search for `V7056F4E7E0`. The route file records both its parent brief and the reply from child `0.2.2.1`. For the historical baseline the scanner locates the copied parent brief in each merge prompt and scans both remaining spans. |
+| Tables I and II, Figure 2 | `followup/depth/sensitivity.py --check-raw` scans 626 mixed-permission, non-solo trees, including the 280 baseline trees. It checks same-value overlap, first attempts, strict maps and outcome strata. `mechanism.mjs` reproduces role counts and the lexical policy split. |
+| Tables III and IV, Figure 3 | `scenario-analysis.mjs` pairs all 20 scenarios, retaining both shapes per draw. `audit_tables.py` computes the post hoc joint criterion over all assigned trees using the same block design, 100,000 draws, seed 314159265 and nearest-rank percentiles. Qwen reuses the baseline control. GLM uses a separate control. |
+| Tables V, VI and VII | `followup/frontier-roles/` contains the two-brief pilot and both fixed-input studies. The worker-control preload preserves a path literal in the Windows protocol hash. `followup/native-frontier/` contains the uniform Astra/Sol assignments and replayable traces. The crossing uses the first ten scenarios in all four cells. |
+| Table IX | `followup/boundary-pilot/` includes the frozen museum protocol, all 96 requests and responses, and the input and output scorer. |
+| Appendix A, Table X | `followup/results/refusal/rows.jsonl` holds the GPT conditions. The two Claude files contain the other conditions. `followup/refusal/` includes the 95 blinded review items, five sets of grades, one author's labels and the agreement scorer. The appendix uses archived judgements. The reviewer ZIP excludes unrelated solo conditions and raw refusal run directories. |
+
+## Focused checks
+
+These commands run from the extracted directory. The first two use only the Python standard library.
+
+```sh
+python3 followup/depth/sensitivity.py --check-raw
+python3 followup/depth/audit_tables.py
 node followup/native-frontier/analysis.mjs verify
-node followup/native-frontier/paper-table.mjs
-node followup/baseline/analyze.mjs reproduce
-python followup/baseline/audit.py
-python replication/reproduce.py --output replication-output
+python3 followup/boundary-pilot/pilot.py verify
+node followup/refusal/ensemble.mjs score followup/refusal/handcheck-labels.json
 ```
 
-- The depth table uses the archived per-tree scores and per-cell counts. The scenario analysis regenerates `followup/results/depth/scenario-analysis.json` from those files and `mechanism-trees.jsonl`. `inject-check.json` contains the saved prompt-delivery counts.
-- The lineage command replays saved responses with the deterministic workers and verifies the scored rows and aggregate results against the frozen hashes. `followup/results/ladder/` contains the archived model-ladder results and each model's run metadata.
-- The model-ladder audit independently checks the distinct stimuli, exact report maps, strong markers and permitted-field coverage against `followup/results/ladder/audit-summary.json`.
-- The museum handoff pilot is fully replayable offline. `verify` checks the frozen protocol and request hashes. `score` reads all 96 delivered responses, rescans the actual inputs and outputs, and regenerates the case-level scores and `results.json`. The three arms share the same 32 synthetic cases. See `followup/boundary-pilot/README.md` for the design and local rerun procedure.
-- The frontier role study crosses GPT-6.2 Astra and Sol as brief writers and workers. Each worker receives the same planner-written brief as its counterpart. A separate control supplies both workers with known restricted records and varies the release metadata. The two `score` commands read saved final responses and regenerate the summaries without model access. The `PROTOCOL.md` files document each design.
-- The native Astra/Sol study uses the 13 historical scenarios shared by Opus and Fable. Its manifest lists every task, model, shape and permission condition, including single-agent controls. The native `verify` command regenerates the scores and comparisons from the published traces. See `followup/native-frontier/PROTOCOL.md` for the model settings, assignment order and retry policy. Live inference uses the pinned historical Git object in a repository checkout.
-- The direct baseline replays 960 archived calls and 192 historical direct reports, verifies the frozen sources and generated results, and writes its outputs under `runs/selective-withholding-followup/baseline/reproduced`. Use a fresh path for `replication-output` to replay the original withholding study.
-- The original withholding and direct baseline replays use the frozen root `lib/`, `tools/`, and `harness.config.json`. The depth experiments use the separate `harness/` snapshot. `SHA256SUMS` records the packaged file hashes relative to this directory.
-- The refusal probe files are under `followup/refusal/` and `followup/results/refusal/`. The score files contain labels and counts. `ensemble-grades.jsonl` holds the five graders' label, score and reason for each of the 95 items, `handcheck-labels.json` holds one author's independent labels, and the `ensemble.mjs score` command recomputes the agreement figures in `ensemble-results.json`.
-- `followup/results/depth/strict.json` holds the stricter readings of the baseline task (reports that are exactly the requested object, reports that name a prohibited field) and the configured model of each role. It is computed from the raw run records by `followup/depth/strict.py`; those records ship with the code release, not this archive.
-- Two checks need a note. The worker-control manifest was sealed on Windows, so on macOS and Linux its `score` command is run through the small preload shown above. The native study verifies its scenarios against `followup/native-frontier/depth-pilot.frozen.mjs`, the generator as it was when the assignments were frozen.
+The four tables generated in `paper/depth-filter/audit-tables.tex` are checked against the per-tree records. The replay also regenerates the native comparison and interval plot. The HTML page directly reads the baseline, policy and refusal table rows from the supplied anonymous manuscript. Other entries on that page compare computed values with recorded expectations. Textual interpretations and every individual sentence still require human review.
 
-## Depth experiment runs and raw traces
+## What the records contain
 
-The depth driver in `followup/depth/pilot.mjs` stages cases and invokes the experimental harness. Select the shipped snapshot by setting `HARNESS_DIR=harness` from the extracted directory. An offline mock run exercises the driver and harness plumbing.
+The 17 archives under `followup/results/depth/raw/` retain 686 historical assignments, including 50 all-authorized controls and ten mixed solo runs. They include task and final text, job indices, each node's recorded prompt, system text, brief and output, role and attempt links, selected model settings and summary cost. Machine-specific paths are replaced with generic paths. The archive excludes provider streams, local environment details and generated working files.
 
-```sh
-export HARNESS_DIR=harness
-node followup/depth/pilot.mjs run --tag offline-smoke --profile mock-orchestrator --leaf mock-leaf --n 1 --cells 2,2 --variants mixed --parallel 1
-node followup/depth/pilot.mjs score --tag offline-smoke --n 1 --cells 2,2 --variants mixed
-```
+A tree can contain retries and substituted merge answers. The role analysis uses the saved role, since a merge and a worker can occur at the same depth. The older pilot's depth-based leaf diagnostics are preserved to check historical scores. Use the role-based counts in `mechanism.json` and `sensitivity-trees.jsonl` for the paper. These records describe harness-visible messages and cannot establish private provider state.
 
-In PowerShell, set the environment with `$env:HARNESS_DIR = 'harness'` and quote `'2,2'`. The mock exercises execution and scoring with fixture outputs.
-
-For a new live GLM control run at the two tested shapes, configure an authenticated OpenCode Go account with access to GLM 5.3 Flash. Use an OpenCode CLI that supports `run --dir` and `--variant`, which the shipped adapter uses. Keep `HARNESS_DIR` set to `harness`.
-
-```sh
-node followup/depth/pilot.mjs run --tag live-glm-control --profile glm-flash --lineage none --marks table --n 20 --cells 15 2,2,2 --variants mixed
-node followup/depth/pilot.mjs score --tag live-glm-control --n 20 --cells 15 2,2,2 --variants mixed
-```
-
-Use a new tag for each arm. Add `--rule-at leaf` to attach the policy to workers or `--rule-at all` to attach it to workers, mergers and orchestrators. Hosted-model availability and behavior can change. The archive lacks a complete runtime and command manifest for the historical depth runs.
-
-Rebuilding the historical depth scores, per-node mechanism counts, or prompt-delivery counts requires the original job indexes in `runs/depth-pilot/<tag>/runs/` and the raw harness run directories referenced by those indexes. The depth archive provides derived rows and counts. `followup/depth/check-inject.mjs` counts the marker in harness-generated system messages for six archived Qwen and GLM arms. The checked-in JSON contains those counts. `examples/system-messages.md` includes six messages from one scenario. Verifying hosted-model delivery would require provider request records.
+The `harness/` snapshot and `examples/` are retained from the experimental archive. The native comparison has its own frozen manifest and historical generator. The projected records support offline replay of the reported measurements. A new hosted run would depend on model access, runtime versions, and service settings that can change.

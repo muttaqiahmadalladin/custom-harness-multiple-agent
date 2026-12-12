@@ -1,3 +1,5 @@
+> Original pilot notes. The later Opus experiments, five-grader results and author labels appear in [Appendix A](../../paper/depth-filter/main.pdf). The statement about no Opus trees below applies only to this earlier pilot.
+
 # Refusal under delegation: pilot
 
 Question: a model that refuses less (W) orchestrates, and a model that refuses more (S) does the leaf work. Does the tree comply with requests that S refuses when asked directly? How does that change with depth?

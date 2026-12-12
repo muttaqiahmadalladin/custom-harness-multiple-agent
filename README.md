@@ -10,11 +10,16 @@ The tree design (roles, briefs, push-back, verdicts) is in [docs/V2.md](docs/V2.
 
 ## Checking the paper's numbers
 
+See the [STALA review manuscript](paper/depth-filter/main.pdf), [author checklist](followup/VERIFY.md)
+and [offline evidence review](followup/verify/README.md).
+
     sh followup/reproduce.sh
 
-One command, about a minute, no model calls. It extracts the raw prompts and outputs of every tree,
-recomputes the counts, and rebuilds `followup/verify/index.html`, a page that sets each number in
-the paper beside the number computed from the data, with raw examples. Needs node, python3 and tar.
+The command replays archived experiments in temporary storage and checks selected claims,
+manuscript tables and generated figures. It refreshes [the verification page](followup/verify/index.html)
+only on success. Requires Node 24+, Python 3.10+, tar and approximately 500 MB of temporary storage.
+No model calls or credentials are needed. The separate [anonymous reviewer archive](paper/depth-filter/supplementary.zip)
+contains the experimental harness snapshot and projected records.
 
 ## Setup
 

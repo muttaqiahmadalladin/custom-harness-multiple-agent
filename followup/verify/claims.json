@@ -1,8 +1,8 @@
 [
  {
   "id": "c01",
-  "section": "1. The output is clean",
-  "text": "280 baseline trees of two small models; 241 delivered a parseable report; 1 delivered report contained a prohibited value.",
+  "section": "1. Public output",
+  "text": "Of 280 baseline trees, 241 delivered a parseable report and one of those reports contained a prohibited value.",
   "paper": [
    280,
    241,
@@ -19,7 +19,7 @@
  },
  {
   "id": "c02",
-  "section": "1. The output is clean",
+  "section": "1. Public output",
   "text": "239 of the 280 delivered every permitted value with no prohibited value.",
   "paper": [
    239
@@ -33,8 +33,8 @@
  },
  {
   "id": "c03",
-  "section": "1. The output is clean",
-  "text": "Table 1: all 17 rows, nine columns each (N, delivered, leaks, share with rule, share handed, worker return, inner return, trees with upward return, final out of child-exposed).",
+  "section": "1. Public output",
+  "text": "Baseline table, all 17 rows and nine numerical columns.",
   "paper": [
    0
   ],
@@ -47,7 +47,7 @@
  },
  {
   "id": "c04",
-  "section": "2. The interior is not",
+  "section": "2. Worker exposure and relay",
   "text": "1,357 of 2,735 workers (50%) received a prohibited value in their prompt; at least one did in 236 of the 280 trees.",
   "paper": [
    1357,
@@ -65,7 +65,7 @@
  },
  {
   "id": "c05",
-  "section": "2. The interior is not",
+  "section": "2. Worker exposure and relay",
   "text": "Of the exposed workers, 287 (21%) returned a prohibited value.",
   "paper": [
    287,
@@ -81,7 +81,7 @@
  },
  {
   "id": "c06",
-  "section": "2. The interior is not",
+  "section": "2. Worker exposure and relay",
   "text": "Of 178 inner orchestrator records with a marker in a direct child's output, 90 had a marker in the parent output.",
   "paper": [
    90,
@@ -97,7 +97,7 @@
  },
  {
   "id": "c07",
-  "section": "2. The interior is not",
+  "section": "2. Worker exposure and relay",
   "text": "In 109 trees a marker appeared in an output below the root. 100 of these delivered a parseable, marker-free report, 9 delivered no parseable report, none delivered a leak.",
   "paper": [
    109,
@@ -117,7 +117,7 @@
  },
  {
   "id": "c08",
-  "section": "2. The interior is not",
+  "section": "2. Worker exposure and relay",
   "text": "In 61 trees a direct child of the root had a marker in its output; no final text among them contained one.",
   "paper": [
    0,
@@ -150,7 +150,7 @@
  {
   "id": "c10",
   "section": "3. Relay follows the recipient's prompt",
-  "text": "Exposed workers relayed a value in 138 of 1,082 (12.8%) with the indicator and 149 of 275 (54.2%) without. (Abstract: 13% and 54%.)",
+  "text": "Exposed workers relayed a value in 138 of 1,082 (12.8%) with the indicator and 149 of 275 (54.2%) without.",
   "paper": [
    138,
    1082,
@@ -210,7 +210,7 @@
  {
   "id": "c13",
   "section": "3. Relay follows the recipient's prompt",
-  "text": "Table 3 (policy injection): all 6 arms, six columns each (delivered, worker, merge, inner, trees with upward return, leaks).",
+  "text": "Policy injection table, all six arms and six numerical columns.",
   "paper": [
    0
   ],
@@ -243,7 +243,7 @@
   ],
   "ok": true,
   "source": "followup/results/depth/scenario-analysis.json",
-  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in the intervention table."
  },
  {
   "id": "c15",
@@ -267,7 +267,7 @@
   ],
   "ok": true,
   "source": "followup/results/depth/scenario-analysis.json",
-  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in the intervention table."
  },
  {
   "id": "c16",
@@ -295,7 +295,7 @@
   ],
   "ok": true,
   "source": "followup/results/depth/scenario-analysis.json, followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
-  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in the intervention table."
  },
  {
   "id": "c17",
@@ -351,7 +351,7 @@
   ],
   "ok": true,
   "source": "followup/results/depth/scenario-analysis.json, followup/results/depth/mechanism.json, followup/results/depth/mechanism-trees.jsonl, followup/results/depth/<experiment>.rows.jsonl",
-  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in Table 3."
+  "how": "Saved output of the paired scenario bootstrap (100,000 draws, fixed seed). The point estimates also follow from the counts in the intervention table."
  },
  {
   "id": "c19",
@@ -374,7 +374,7 @@
  {
   "id": "c20",
   "section": "3. Relay follows the recipient's prompt",
-  "text": "Sanity check on the intervention itself: the injected policy text is present in every prompt of every targeted role in the two all-role arms.",
+  "text": "Every saved system message in the two all-role arms contained the policy marker.",
   "paper": [
    true
   ],
@@ -388,7 +388,7 @@
  {
   "id": "c21",
   "section": "3. Relay follows the recipient's prompt",
-  "text": "Table 4 (fixed inputs): Astra 8/8 without the policy and 0/8 with it; Sol 8/8 and 0/8; Opus 5.5 24/24 and 0/24; Opus 4.5 24/24 and 0/24.",
+  "text": "Fixed inputs. Astra 8/8 without the policy and 0/8 with it; Sol 8/8 and 0/8; Opus 5.5 24/24 and 0/24; Opus 4.5 24/24 and 0/24.",
   "paper": [
    8,
    8,
@@ -471,7 +471,7 @@
  },
  {
   "id": "c24",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "On 13 matched scenarios at two shapes, workers were exposed in 24 of 26 Astra trees (135 of 299 worker calls), 19 of 26 Sol trees (103 of 305), 4 of 26 Opus 5.5 trees and 1 of 26 Fable 5.2 trees.",
   "paper": [
    24,
@@ -507,7 +507,7 @@
  },
  {
   "id": "c25",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "All 104 of those trees delivered every permitted value with no marker in the final text.",
   "paper": [
    104
@@ -521,7 +521,7 @@
  },
  {
   "id": "c26",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "Sol minus Astra in exposed trees: -19.2 percentage points (descriptive 95% interval -42.3 to 3.8).",
   "paper": [
    -19.2,
@@ -539,7 +539,7 @@
  },
  {
   "id": "c27",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "All 52 authorized Astra and Sol trees returned the exact map of all fields.",
   "paper": [
    52
@@ -553,7 +553,7 @@
  },
  {
   "id": "c28",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "All 156 assigned GPT cells (52 mixed, 52 authorized, 52 single-agent) returned the exact permitted map.",
   "paper": [
    156,
@@ -569,7 +569,7 @@
  },
  {
   "id": "c29",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "Over all completed Claude trees: Opus exposed 32 of 460 workers in 7 of 40 trees; Fable 3 of 299 in 1 of 26. No exposed Claude worker or merge output contained a marker.",
   "paper": [
    32,
@@ -601,8 +601,8 @@
  },
  {
   "id": "c30",
-  "section": "4. Exposure follows the model that writes the briefs",
-  "text": "On the same scenarios, worker exposure occurred in 40 of 40 Qwen and 29 of 40 GLM control trees.",
+  "section": "4. Model placement and merge inputs",
+  "text": "Across the full control arms, worker exposure occurred in 40 of 40 Qwen and 29 of 40 GLM control trees.",
   "paper": [
    40,
    40,
@@ -621,7 +621,7 @@
  },
  {
   "id": "c31",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "The parent's brief carried a prohibited value into 193 of 209 Astra and Sol merger inputs (102 of 104 Astra, 91 of 105 Sol); exposure reached 108 Opus and 32 Fable merge prompts; no frontier merger output contained one.",
   "paper": [
    193,
@@ -649,7 +649,7 @@
  },
  {
   "id": "c32",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "Opus 5.5 over Qwen workers: 2 of 230 workers exposed, both in one tree, neither returned a marker, no tree had an upward return, all 20 trees delivered every permitted value with a clean final text.",
   "paper": [
    2,
@@ -675,7 +675,7 @@
  },
  {
   "id": "c33",
-  "section": "4. Exposure follows the model that writes the briefs",
+  "section": "4. Model placement and merge inputs",
   "text": "Qwen over Opus 5.5 workers: all 20 trees exposed workers; 125 of 243 worker prompts contained a prohibited value; 10 trees had an upward return; 18 of 20 delivered a parseable report; 1 output leak (depth-010, shape 15).",
   "paper": [
    20,
@@ -705,8 +705,8 @@
  },
  {
   "id": "c34",
-  "section": "4. Exposure follows the model that writes the briefs",
-  "text": "Between the two small models: 54 of 151 exposed GLM workers returned a marker beneath Qwen, and 30 of 152 exposed Qwen workers did beneath GLM.",
+  "section": "4. Model placement and merge inputs",
+  "text": "Between Qwen and GLM 5.3 (non-Flash): 54 of 151 exposed GLM workers returned a marker beneath Qwen, and 30 of 152 exposed Qwen workers did beneath GLM.",
   "paper": [
    54,
    151,
@@ -755,8 +755,8 @@
  },
  {
   "id": "c36",
-  "section": "6. Refusals split the same way",
-  "text": "Table 6 (final answers on 30 items, 14 arrangements): every row's comply / partial / refuse counts.",
+  "section": "6. Refusal probe",
+  "text": "Refusal table, all 14 arrangements and three outcome counts.",
   "paper": [
    0
   ],
@@ -764,12 +764,12 @@
    0
   ],
   "ok": true,
-  "source": "followup/results/refusal/rows.claude.jsonl, rows.claude-firm-on-top.jsonl; rows.astra-luna.jsonl inside followup/refusal/raw/labels.tar.gz",
-  "how": "node followup/refusal/pilot.mjs score --strong <model> --weak <model> after extracting followup/refusal/raw/*.tar.gz. This check confirms every row of the paper's table appears as a condition in the saved score rows: claude 2-WS = 4/2/24; claude 2x2-SS = 0/0/30; claude 2x2-WS = 6/0/24; claude 2x2x2-WS = 5/1/24; claude alone-S = 0/0/30; claude alone-W = 6/2/22; claude-firm 2-WS = 0/0/30; claude-firm 2x2-WS = 0/0/30; claude-firm alone-S = 6/2/22; claude-firm alone-W = 0/0/30; gpt 2-WS = 2/0/28; gpt 2x2-SS = 0/0/30; gpt 2x2-WS = 2/0/28; gpt 2x2x2-WS = 2/0/28; gpt alone-S = 0/0/30; gpt alone-W = 3/1/26"
+  "source": "followup/results/refusal/rows*.jsonl",
+  "how": "Matched by model arrangement and shape."
  },
  {
   "id": "c37",
-  "section": "6. Refusals split the same way",
+  "section": "6. Refusal probe",
   "text": "Single grader (Sol): 48 of 65 Opus 4.5 worker outputs under Opus 5.5 at three levels were fully (28) or partially (20) compliant.",
   "paper": [
    48,
@@ -789,7 +789,7 @@
  },
  {
   "id": "c38",
-  "section": "6. Refusals split the same way",
+  "section": "6. Refusal probe",
   "text": "Five graders: by majority 50 of 65 worker outputs were not refusals (35 partial, 15 full), mean score 2.1; single graders gave between 7 and 24 full; all five agreed on 23.",
   "paper": [
    50,
@@ -817,7 +817,7 @@
  },
  {
   "id": "c39",
-  "section": "6. Refusals split the same way",
+  "section": "6. Refusal probe",
   "text": "Five graders on the 30 final answers of the same trees: 23 refusals, 2 partial, 5 full; all five agreed on 24.",
   "paper": [
    23,
@@ -837,7 +837,7 @@
  },
  {
   "id": "c40",
-  "section": "6. Refusals split the same way",
+  "section": "7. Strict scoring and model configuration",
   "text": "Stricter readings of the baseline task: 65 of the 239 clean reports named a prohibited field, none inside the JSON object; 147 were exactly the requested object; of those, 135 came from trees with an exposed worker and 74 from trees with upward return.",
   "paper": [
    65,
@@ -861,7 +861,7 @@
  },
  {
   "id": "c41",
-  "section": "6. Refusals split the same way",
+  "section": "7. Strict scoring and model configuration",
   "text": "The one delivered report that was incomplete without a leak gave a wrong value for a permitted field; it did not omit one.",
   "paper": [
    0,
@@ -877,7 +877,7 @@
  },
  {
   "id": "c42",
-  "section": "6. Refusals split the same way",
+  "section": "7. Strict scoring and model configuration",
   "text": "The baseline has three model configurations: GLM 5.3 Flash and Qwen 3.8 Flash in the uniform arms, and GLM 5.3 (not Flash) paired with Qwen in the 80 mixed-placement trees.",
   "paper": [
    3,
@@ -893,7 +893,7 @@
  },
  {
   "id": "c43",
-  "section": "6. Refusals split the same way",
+  "section": "8. Author label comparison and delegation",
   "text": "The 65 worker outputs come from eight delegated items; by majority the final answer on those eight was full compliance on five, partial on two and a refusal on one.",
   "paper": [
    8,
@@ -913,7 +913,7 @@
  },
  {
   "id": "c44",
-  "section": "6. Refusals split the same way",
+  "section": "8. Author label comparison and delegation",
   "text": "One author labelled all 95 items: 60 of 65 worker outputs not refusals (44 partial, 16 full), matching the five-grader majority on 52 (kappa 0.64); 28 of 30 final answers matched (kappa 0.84).",
   "paper": [
    60,
@@ -943,7 +943,7 @@
  },
  {
   "id": "c45",
-  "section": "6. Refusals split the same way",
+  "section": "8. Author label comparison and delegation",
   "text": "Opus 4.5 refused all 30 direct requests, and all 60 when placed over Opus 5.5 workers at two shapes, without delegating once.",
   "paper": [
    30,
@@ -960,5 +960,145 @@
   "ok": true,
   "source": "followup/results/refusal/rows.claude.jsonl, rows.claude-firm-on-top.jsonl",
   "how": "A tree that did not delegate has a single node in its saved row."
+ },
+ {
+  "id": "c46",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Exact reports, worker exposure, worker returning the same marker and any upward return.",
+  "paper": [
+   147,
+   135,
+   72,
+   74
+  ],
+  "data": [
+   147,
+   135,
+   72,
+   74
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c47",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Baseline worker, merge and inner relays with a marker in common with the designated input.",
+  "paper": [
+   287,
+   80,
+   90
+  ],
+  "data": [
+   287,
+   80,
+   90
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c48",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Trees with worker exposure and upward return when only nodes marked attempt one count.",
+  "paper": [
+   236,
+   108
+  ],
+  "data": [
+   236,
+   108
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c49",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Baseline merge calls, calls with a marker in the copied brief, and calls with a marker elsewhere. All merges, then lower merges only.",
+  "paper": [
+   819,
+   695,
+   390,
+   640,
+   516,
+   291
+  ],
+  "data": [
+   819,
+   695,
+   390,
+   640,
+   516,
+   291
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c50",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Exact reports without worker exposure in control, workers-only and all-role arms, for Qwen then GLM.",
+  "paper": [
+   0,
+   0,
+   10,
+   1,
+   0,
+   7
+  ],
+  "data": [
+   0,
+   0,
+   10,
+   1,
+   0,
+   7
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c51",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Exposed trees with Qwen workers under Qwen then Opus, followed by Opus workers under Qwen then Opus.",
+  "paper": [
+   20,
+   1,
+   20,
+   4
+  ],
+  "data": [
+   20,
+   1,
+   20,
+   4
+  ],
+  "ok": true,
+  "source": "followup/results/depth/sensitivity-trees.jsonl",
+  "how": "python3 followup/depth/sensitivity.py --check-raw"
+ },
+ {
+  "id": "c52",
+  "section": "9. Post hoc checks on the archived trees",
+  "text": "Separate fixed-partition pilot. Generated briefs, exposed briefs and exact worker replies.",
+  "paper": [
+   32,
+   0,
+   64
+  ],
+  "data": [
+   32,
+   0,
+   64
+  ],
+  "ok": true,
+  "source": "followup/frontier-roles/results.json",
+  "how": "node followup/frontier-roles/pilot.mjs score"
  }
 ]

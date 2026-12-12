@@ -33,15 +33,15 @@ mark{background:var(--hl);padding:0 1px;border-radius:2px}mark.f{background:#cfe
 <header><h1>Claim verification</h1><input type="text" id="who" placeholder="Your name"><div class="bar"><i id="bar"></i></div><span id="count"></span>
 <button data-f="all" class="on">All</button><button data-f="todo">Not yet checked</button><button data-f="prob">Problems</button><button id="export">Export sign-off</button></header>
 <main>
-<div class="intro"><b>What this page is.</b> Every numerical claim in the paper, next to the same number recomputed from the committed data.
-<ol><li>Read the claim. <b>Paper</b> is the number in the manuscript; <b>Data</b> is what the script just computed. A green badge means they are equal.</li>
+<div class="intro"><b>What this page checks.</b> Three tables are read directly from the manuscript. The other checks compare manually recorded expectations with the saved data. Review the wording and any new numbers against the paper by hand.
+<ol><li>Read the claim. A green badge means the displayed values agree.</li>
 <li>Open <i>Look at the raw records</i> where it is offered. Prohibited values are highlighted. Decide whether the scorer's call is right for each example.</li>
 <li>Press <b>I checked this</b>, or <b>Problem</b> with a note. Your marks are saved in this browser.</li>
-<li>When finished, press <b>Export sign-off</b> and commit the file it downloads to <code>followup/verify/signoffs/</code>.</li></ol>
+<li>Use <b>Export sign-off</b> to save a private copy of your review. No data is sent.</li></ol>
 <p class="src" id="built"></p></div>
 <div id="list"></div></main>
 <script>
-const D=/*DATA*/;const KEY="claim-verify-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const D=/*DATA*/;const KEY="claim-verify-v2-"+D.built.tex;let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function hl(text,values,fields){let h=esc(text);for(const v of values||[]){if(v)h=h.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>"<mark>"+m+"</mark>")}
 for(const v of fields||[]){if(v)h=h.split(v).join('<mark class="f">'+v+"</mark>")}return h}
@@ -53,7 +53,7 @@ for(const p of e.parts)h+="<h4>"+esc(p[0])+"</h4><pre>"+hl(p[1],e.values,e.mark)
 return n?"<details><summary>Look at the raw records ("+n+" examples)</summary>"+h+"</details>":""}
 function render(){const L=document.getElementById("list");let h="",sec="";for(const c of D.claims){if(c.section!==sec){sec=c.section;h+="<h2>"+esc(sec)+"</h2>"}
 const s=st[c.id]||{};h+='<div class="card '+(s.v==="ok"?"done":s.v==="prob"?"prob":"")+'" id="'+c.id+'"><div class="top"><span class="id">'+c.id.slice(1)+"</span><p>"+esc(c.text)+'</p><span class="badge '+(c.ok?"ok":"bad")+'">'+(c.ok?"data matches":"MISMATCH")+"</span></div>"+
-(c.note&&c.note.startsWith("table:")?"<details"+(c.ok?"":" open")+"><summary>Cell-by-cell comparison</summary>"+table(D.tables[c.note])+"</details>":'<div class="nums"><b>Paper</b><span>'+esc(fmt(c.paper))+"</span><b>Data</b><span>"+esc(fmt(c.data))+"</span></div>")+
+(c.note&&c.note.startsWith("table:")?"<details"+(c.ok?"":" open")+"><summary>Cell-by-cell comparison</summary>"+table(D.tables[c.note])+"</details>":'<div class="nums"><b>Expected</b><span>'+esc(fmt(c.paper))+"</span><b>Data</b><span>"+esc(fmt(c.data))+"</span></div>")+
 (c.note&&!c.note.startsWith("table:")?'<div class="src">'+esc(c.note)+"</div>":"")+
 '<div class="src">From <code>'+esc(c.source)+"</code></div><div class=\"src\">"+esc(c.how)+"</div>"+examples(c.examples)+
 '<div class="act"><button class="yes '+(s.v==="ok"?"on":"")+'" data-id="'+c.id+'" data-v="ok">I checked this</button><button class="no '+(s.v==="prob"?"on":"")+'" data-id="'+c.id+'" data-v="prob">Problem</button><textarea data-id="'+c.id+'" placeholder="Note (optional)">'+esc(s.n||"")+"</textarea></div></div>"}
@@ -71,6 +71,6 @@ else if(b.id==="export"){const who=document.getElementById("who").value.trim();i
 const out={reviewer:who,date:new Date().toISOString(),commit:D.built.commit,manuscript:D.built.tex,claims:D.claims.map(c=>({id:c.id,claim:c.text,paper:c.paper,data:c.data,dataMatches:c.ok,verdict:(st[c.id]||{}).v||"not checked",note:(st[c.id]||{}).n||""}))};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));a.download="signoff-"+who.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".json";a.click()}});
 document.addEventListener("input",e=>{const t=e.target;if(t.tagName==="TEXTAREA"){(st[t.dataset.id]=st[t.dataset.id]||{}).n=t.value;save()}else if(t.id==="who"){st._who=t.value;save()}});
-document.getElementById("who").value=st._who||"";document.getElementById("built").textContent="Built from commit "+D.built.commit+", manuscript "+D.built.tex+". "+D.claims.filter(c=>c.ok).length+" of "+D.claims.length+" claims match the data automatically.";
+document.getElementById("who").value=st._who||"";document.getElementById("built").textContent=(D.built.commit==="unavailable"?"Manuscript ":"Working copy based on "+D.built.commit+", manuscript ")+D.built.tex+". "+D.claims.filter(c=>c.ok).length+" of "+D.claims.length+" checks pass.";
 render();
 </script></body></html>

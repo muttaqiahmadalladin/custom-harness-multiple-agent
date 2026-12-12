@@ -11,17 +11,16 @@ rep("\\anonymoustrue", "\\anonymousfalse")
 # The venue block would read as if the paper were accepted there.
 i = s.index("% NDSS block"); j = s.index("\\maketitle")
 s = s[:i] + s[j:]
-rep("they are omitted from the review archive for size.",
-    "the code, raw records, grader labels, and a page that checks each reported number against the data are at \\url{%s}." % REPO)
+rep("The anonymous supplement includes", "The study repository (\\url{%s}) includes" % REPO)
 s = re.sub(r"^% (Target venue|co-located|US letter|Uses the IEEEtran).*\n", "", s, flags=re.M)
 s = re.sub(r"^% Before submission.*\n% citations.*\n% Do not attest.*\n", "", s, flags=re.M)
-shutil.rmtree("arxiv", ignore_errors=True); os.makedirs("arxiv")
+os.makedirs("arxiv", exist_ok=True)
 open("arxiv/main.tex", "w").write(s)
-for f in ["IEEEtran.cls", "refs.bib", "intervention-intervals.tex", "native-comparison.tex"]:
+for f in ["IEEEtran.cls", "refs.bib", "audit-tables.tex", "intervention-intervals.tex", "native-comparison.tex"]:
     shutil.copy(f, "arxiv/" + f)
 subprocess.run(["tectonic", "--keep-intermediates", "main.tex"], cwd="arxiv", check=True, capture_output=True)
 with tarfile.open("arxiv-source.tar.gz", "w:gz") as t:
-    for f in ["main.tex", "main.bbl", "IEEEtran.cls", "refs.bib", "intervention-intervals.tex", "native-comparison.tex"]:
+    for f in ["main.tex", "main.bbl", "IEEEtran.cls", "refs.bib", "audit-tables.tex", "intervention-intervals.tex", "native-comparison.tex"]:
         t.add("arxiv/" + f, arcname=f)
 for f in os.listdir("arxiv"):
     if f.split(".")[-1] in ("aux", "log", "out", "blg"): os.remove("arxiv/" + f)

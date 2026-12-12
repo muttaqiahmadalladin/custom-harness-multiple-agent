@@ -8,11 +8,10 @@ configuration, delivered report and any files the agents wrote.
 
 The data is synthetic. Record fields are random strings.
 
-Two edits were made before release, both to remove details of the machine that
-ran the experiments and neither touching anything a model was sent or returned:
-home-directory and temp paths are rewritten to `/home/user` and `/tmp/scratch`,
-and the session-start line of each `raw.jsonl` has its lists of locally
-installed tools, plugins and directories removed.
+Historical archives were partially sanitized before release. Some machine-specific
+temporary paths remain in the full records. For double-blind review, use the
+projected records in the paper's supplementary ZIP. It retains scoring inputs,
+omits process streams and unrelated files, and masks machine paths.
 
 To recompute the paper's tree, exposure, relay and merge counts, from the
 repository root:

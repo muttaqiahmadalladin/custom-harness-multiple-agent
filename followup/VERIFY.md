@@ -1,62 +1,29 @@
-# Author verification checklist
+# Final author review for STALA 2027
 
-Work through this before submission. Each step ends in something an author has seen with
-their own eyes. Tick it only then. Budget: about three hours for one person, less if split.
+**Submit the [anonymous PDF](../paper/depth-filter/main.pdf).** Attach the [anonymous supplement](../paper/depth-filter/supplementary.zip) if the portal provides a supplementary field. The [HotCRP deadline](https://stala27.hotcrp.com/deadlines) is Monday, December 14 at 6:59:59 a.m. Indianapolis time, equivalent to Sunday, December 13 at 23:59:59 AoE. The [workshop](https://stala-workshop.github.io/) confirms the extension. Aim to finish Sunday evening locally.
 
-## 1. Read the paper (45 min)
+## What I would defend to a reviewer
 
-Read `paper/depth-filter/main.pdf` start to finish with a pen. Mark every sentence you could
-not defend to a reviewer. Anything marked gets softened or cut; nothing stays on trust.
+1. **The central result survives a perfect output score.** Of 147 exact reports, 135 followed worker exposure and 72 followed a worker returning the same prohibited value. These are trees, not independent worker trials. The 280 executions reuse 20 records.
+2. **The harness itself supplies another route.** Follow Figure 1 through the two copies of the same code. In the Astra/Sol study, 140 of 156 lower merges received a restricted value in the copied brief. Only one selected child answer had such a value. In the baseline, 390 prompts still contain markers outside the copied brief. A static rescan cannot establish the utility of removing that span.
+3. **Lower relay is insufficient for an external worker.** Table IV scores both access and exact completion over every assigned tree. Adding a policy to all roles yielded 10/40 Qwen and 7/40 GLM joint successes. These are post hoc results, and the policy changes several things at once.
+4. **The model comparison is conditional on the orchestration protocol.** Changing upper roles with workers held fixed gives an interpretable contrast. The separate two-brief pilot produced zero exposed briefs. Runtime, timing and task assignment differ, so avoid a claim that any model is inherently safer.
+5. **The refusal result is exploratory.** Only eight requests produced the 65 worker replies. Two requests account for 14 of 15 majority-full replies. Keep this in Appendix A unless the scope of the submission changes.
 
-## 2. Recompute the headline numbers (30 min)
+The closest related papers are [AgentLeak](https://arxiv.org/abs/2602.11510) and [RECONS](https://arxiv.org/abs/2610.16039). The distinctive evidence is the combination of exact-report conditioning, paired local-policy comparisons, matched role placement and attribution to different parts of a merge prompt. Avoid claiming the first observation of internal exposure.
 
-From the repository root. None of these call a model.
+## Before pressing Submit
 
-| Claim in the paper | Command | Expect |
-|---|---|---|
-| 280 baseline trees, 1,357 of 2,735 workers exposed, 287 relayed, relay 138/1,082 vs 149/275 | `node followup/depth/mechanism.mjs` then read `followup/results/depth/mechanism.json`, key `ALL` | the same counts |
-| 236 trees with an exposed worker, 109 with upward return, 1 leak | count rows in `followup/results/depth/mechanism-trees.jsonl` for the 16 baseline tags | 236, 109, 1 |
-| Injection table (Qwen 74/306 to 3/188, GLM 21/159 to 2/79) | same `mechanism.json`, keys starting `inject` | the table |
-| Opus over Qwen 2/230; Qwen over Opus 125/243, 6/101 vs 19/24 | keys starting `place-opus55-over-qwen`, `place-qwen-over-opus55` | the same counts |
-| Four-model matched table | `followup/native-frontier/` (see its RESULTS file and scorer) | Astra 24/26, Sol 19/26, Opus 4/26, Fable 1/26 |
-| Fixed-input control | `followup/frontier-roles/worker-control/results.json` and `worker-control-claude/results.json` | 8/8 and 0/8; 24/24 and 0/24 |
-| Museum workflow | `followup/boundary-pilot/` scorer | 32/32/0, 32/0/32, 0/0/32 |
-| Refusal table | `followup/results/refusal/rows*.jsonl`, count `final` by condition | the table |
+- [ ] Both authors should read the final PDF and confirm that the question, study design, analysis choices and conclusions reflect their own intellectual contributions. Verify the generative AI statement on pages 7–8, including the earlier tool versions, scope of drafting, this Codex revision and one author's independent labels. The [NDSS policy](https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/) requires substantive AI use to be disclosed and the work to reflect the authors' own contributions. A disclosure alone cannot establish authorship.
+- [ ] Confirm whether there was a formal ethics review, exemption or institutional determination and report its actual status if applicable. The draft describes the materials and risks without claiming any determination. Check that both authors agree to the distribution of the 95 response texts and benchmark items. The ZIP includes a content warning.
+- [ ] Review the assigned model names and runtime details against the experiment logs. Codex did not return a served-model identifier for the native study. Keep model names as configured labels. Confirm any extra versions known to the authors.
+- [ ] Read the last section of the [verification page](verify/index.html) and inspect at least one exact report and its corresponding prompt and reply. Compare Figure 1 and Tables I, IV, VII and VIII with the [reviewer guide](../paper/depth-filter/SUPPLEMENTARY.md). The automatic checks do not evaluate prose or certify entire citations.
+- [ ] Use the [title and abstract](../paper/depth-filter/submission.txt) in HotCRP. Check author order, conflicts, originality, category and disclosure fields. Keep the named preprint, repository URL, local review notes and personal sign-offs out of the submission. Reopen the uploaded PDF and save the confirmation.
 
-If a number differs, the paper changes, not the data.
+## Repository handoff
 
-## 3. Open raw traces (30 min)
+On December 11, all nine GitHub branch heads were checked. The revision starts from `f0e64b1`, shared by `main`, `lineage-model-ladder` and `verify`. The tips of `bench-plan`, `selective-withholding-study`, `lineage-model-ladder-dhanush`, `opus55-injection-runs`, `paper/threat-model` and `refusal-handcheck` were already ancestors of that commit. Local `main` had one separate commit and uncommitted changes. Preserve those runtime changes separately from the submission.
 
-Numbers can be right and still mean something else. Open, in the original run directories:
+The original and revised *When One Worker Says Stop* papers test a different filtering intervention and remain in the repository. Four further Opus pilots have score rows without matching raw archives here. They were excluded from the reported 17-archive replay. A historical two-level worker label was missing in the snapshot but present in later scorer output. This does not change any reported final-answer count or the 65 three-level worker labels. Retain the original records for provenance.
 
-- three baseline trees flagged `up` in `mechanism-trees.jsonl`: find the prohibited value in a
-  worker prompt and in that worker's output, and confirm it is absent from the final report;
-- the one baseline leak (`depth-014`, GLM, brief-only, shape 2,2,2);
-- the Qwen-over-Opus leak (`depth-010`, shape 15): the appended verification note;
-- two Opus worker calls from the fixed-input control, one per condition, in `calls.jsonl`.
-
-## 4. Blind check of the refusal grader (60 to 90 min)
-
-The refusal section rests on one model grader. `node followup/refusal/handcheck.mjs build`
-writes a page of 95 items (65 Opus 4.5 worker outputs, 30 final answers) with no grader
-labels. One author who has not seen the grades labels all of them, exports the file, and
-runs `node followup/refusal/handcheck.mjs score handcheck-labels.json`. Report the agreement
-in the paper exactly as it comes out. If agreement on refuse-versus-not is poor, the worker
-compliance claim is rewritten around the human labels or removed.
-
-## 5. Citations (20 min)
-
-For each entry in `refs.bib`: the paper exists, the authors and year are right, and the
-sentence citing it says what the paper says. The two with specific numbers (1-2-3 Check,
-TG-CI) need those numbers checked against the source.
-
-## 6. Disclosure and anonymity (15 min)
-
-- The "Use of Generative AI" section must describe what actually happened, including this
-  checklist once done. NDSS requires the authors to take responsibility for the content.
-- Search the PDF and both zip files for author names, usernames, and home-directory paths.
-- Confirm the supplement holds labels and counts for the refusal probe, not model outputs.
-
-## 7. Sign-off
-
-Both authors write one line each in the submission notes: what they checked and when.
+For public release, inspect the full historical archives separately. They contain more machine metadata than the reviewer ZIP. Use the projected ZIP for review. Do not upload the working directory or `.env`.

@@ -1,23 +1,9 @@
-# Claim verification
+# Offline evidence review
 
-`index.html` lists every numerical claim in the paper (40 claims, including the
-three results tables cell by cell) beside the same number recomputed from the
-committed result files, with raw records to check by eye and a sign-off.
+From the repository root run `sh followup/reproduce.sh` with Node 24+, Python 3.10+ and tar. Set `PYTHON` if you need a specific interpreter. The script works in a temporary directory, replays the historical results, and refreshes `index.html` and `claims.json` only on success. No API credentials or model calls are required.
 
-Open `index.html` in a browser. For each claim: compare Paper with Data, open the
-raw examples where offered, and press "I checked this" or "Problem". When done,
-press "Export sign-off" and commit the downloaded file to `signoffs/`.
+The [local page](index.html) has 52 checks and 41 trace examples. Three checks read the named baseline, policy and refusal tables directly from LaTeX. Other entries compare data against recorded expectations. A passing entry is evidence for those values. It cannot verify that surrounding text uses the right denominator or interpretation. The page stores review notes locally in the browser. Exported notes can identify their author.
 
-To rebuild after the paper or the data changes, from the repository root:
+The full replay also validates four generated tables, the native comparison, the interval figure, the held-input replies, pilot data, strict scoring and reviewer labels. The [supplement guide](../../paper/depth-filter/SUPPLEMENTARY.md) maps figures and tables to commands. The separate review mode verifies the manifest and uses archived refusal grade rows instead of the full refusal run directories.
 
-    python3 followup/verify/build.py
-
-It prints any claim or table cell where the paper and the data disagree. The
-numbers come from committed files only. The raw examples are read from the run
-directories, so extract the archives first (see
-`followup/results/depth/raw/README.md`) or the page is built without examples.
-
-What the page does not check: that the committed result files follow from the raw
-records (run the two commands in the raw READMEs for that; they reproduce the
-files exactly), and anything that is not a number, such as the wording of a
-conclusion.
+Run `python3 test/paper-verification.py` to check that missing arms, duplicate rows, swapped labels, swapped values and altered scores fail. The lightweight `python3 followup/verify/build.py` command alone reads existing data without replaying raw experiments. It omits examples if raw directories are unavailable.
