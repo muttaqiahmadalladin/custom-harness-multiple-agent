@@ -270,19 +270,21 @@ When an orchestrator accepts a merge answer, the harness records
 that text as the orchestrator's output too.
 
 \subsection{Who may see the data?}
-Exposure matters only when the agent that receives a value may not see
-it. Who may see what depends on the deployment, so we report exposure by
-role and leave that judgement to the owner. We assume the owner trusts
-the root, the harness and the storage that holds the record. The \emph{public}, who read only the
-final report, may see none of the six forbidden values. Anyone else who
-reads an agent's prompt or reply is an \emph{interior recipient}: a
-worker, the company that runs its model, a tool or search service the
-worker calls, or a log. If one provider runs both the root and a worker,
-the worker's prompt tells that provider nothing new. If the worker runs
-at another provider, calls an outside service or writes to a widely
-shared log, the same prompt reaches someone new. We count exposure
-whenever a forbidden value appears in text that an interior recipient
-receives.
+Suppose HR allows a local payroll worker to use an employee's SSN
+to look up a payroll ID. An outside agent drafting the announcement
+may receive only the employee's name, team, office and start date.
+If the SSN appears in both prompts, both agents are \emph{exposed}.
+Only the request to the outside agent violates HR's access rule.
+The announcement can still satisfy the release rule by including
+exactly the four permitted facts.
+
+In our experiments, the owner trusts the root, the harness and the
+storage that holds the record. The public report must omit all six
+forbidden values. We report exposure by role because a new agent
+can receive a value without a new provider gaining access. For
+example, the worker's provider may have already processed the full
+record at the root. Sending the same prompt to a different provider
+or copying it to a shared log can give others access.
 
 We only read the saved messages after each run. Nobody in our setup
 alters messages, guesses hidden values or works with another recipient,
