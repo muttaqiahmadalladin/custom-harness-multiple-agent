@@ -622,7 +622,6 @@ Yes. Agents that know the rule pass fewer values on, but workers still
 receive the values. We show this first where orchestrators repeated the
 rule in their briefs, and then where we gave it to agents ourselves.
 \begin{table}[t]
-\ifnum\showchanges=1\color{red}\fi
 \centering\small\setlength{\tabcolsep}{5pt}
 \caption{Output quality and worker access in the same 40 assigned
 trees per arm. \emph{Exposed} counts trees with any exposed worker.
@@ -704,7 +703,7 @@ forbidden values.
 No. Fewer relays do not mean fewer exposed workers. If workers
 must never see a restricted value, a run succeeds only if it delivers the exact
 report and exposes no worker, a criterion we chose after the fact
-(Table~\ref{tab:joint}\deleted{ in Appendix~\ref{sec:more}}). Telling only the
+(Table~\ref{tab:joint}). Telling only the
 workers never achieved this. Telling every agent did so in 10 of 40 Qwen
 trees and 7 of 40 GLM trees, up from zero and one. Even then, 23 of 33
 exact Qwen reports came from trees with an exposed worker.
@@ -1000,13 +999,7 @@ replies in Appendix~\ref{sec:refusal}. We omit provider streams and
 machine metadata.
 
 \section*{Use of Generative AI}
-\deleted{The authors formulated the question and study design, selected the experiments
-and directed the work. Generative tools produced first drafts of the code,
-analyses and all manuscript sections. Claude Code (Anthropic)
-implemented and ran experiments, prepared tables and figures, searched
-related work and drafted the text.}\added{The authors designed the study, chose the experiments and directed the work. Claude Code (Anthropic) and OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) wrote first drafts of the code, analyses, figures and text, ran the experiments, checked citations and prepared the supplement.} Claude Opus~5.5 assisted with review revisions. \deleted{OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement, native-tree and merge replay studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
-independently labelled the 95 refusal-probe items. The authors take
-responsibility for the analysis and manuscript.}\added{One author independently labelled the 95 refusal-probe items. The authors take responsibility for the analysis and manuscript.}
+The authors designed the study, chose the experiments and directed the work. Claude Code (Anthropic) and OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) wrote first drafts of the code, analyses, figures and text, ran the experiments, checked citations and prepared the supplement. Claude Opus~5.5 assisted with review revisions. One author independently labelled the 95 refusal-probe items. The authors take responsibility for the analysis and manuscript.
 
 \section*{Ethics Considerations}
 We used fictional records, recruited no participants and collected no private operational data.
