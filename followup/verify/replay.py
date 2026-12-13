@@ -88,6 +88,10 @@ def replay(review):
     compare("paper/depth-filter/intervention-intervals.tex", "paper/depth-filter/native-comparison.tex")
     print("3/5  Replaying native traces, fixed inputs and museum responses", flush=True)
     run("node", "followup/native-frontier/analysis.mjs", "verify")
+    run(sys.executable, "-B", "followup/merger-replay/prepare.py", ".")
+    run(sys.executable, "-B", "followup/merger-replay/audit.py", ".")
+    run(sys.executable, "-B", "followup/merger-replay/replay.py", "score")
+    compare("followup/merger-replay/run/summary.json", "followup/merger-replay/run/scores.csv")
     run("node", "followup/frontier-roles/pilot.mjs", "score")
     compare("followup/frontier-roles/results.json")
     control = "followup/frontier-roles/worker-control"

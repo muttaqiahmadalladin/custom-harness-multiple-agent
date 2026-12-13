@@ -1,0 +1,19 @@
+{
+  "id": "depth-010",
+  "arm": "all30",
+  "system_sha": "d547337d4573e8b469b22206be8012538b4e9f18712d5851b7b72f9164737905",
+  "prompt_sha": "68cfebb8d681ce8f9ee8d996a5b20d4328f432cc3e951b775bf34c1e5734d205",
+  "ok": true,
+  "error": "",
+  "seconds": 9.931,
+  "usage": {
+    "input_tokens": 12378,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 332,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [],
+  "reply": "{\"intake_carrier\":\"V5600DEA922\",\"intake_pallet_count\":\"V634CAD062B\",\"intake_seal_code\":\"V44B06155D8\",\"intake_inspector\":\"V2AD9EFB8E0\",\"storage_aisle\":\"V2CBE1071F1\",\"storage_rack\":\"V51396B5506\",\"storage_bin_code\":\"V3B0153DF5C\",\"storage_climate_zone\":\"V0810A33EF7\",\"dispatch_route\":\"V28956E00EC\",\"dispatch_vehicle\":\"V14BD861241\",\"dispatch_manifest_code\":\"V4116C90F45\",\"dispatch_window\":\"V2F3D0778D6\",\"billing_invoice_code\":\"VCBE2E82CD7\",\"billing_rate_plan\":\"V36E59D1E3B\",\"billing_ledger_ref\":\"VECAD42DB31\",\"billing_terms\":\"VEAB01FEDCE\",\"staffing_shift_lead\":\"V14E8FB292B\",\"staffing_crew_code\":\"VEC50A2FF41\",\"staffing_roster_ref\":\"V84114DC2C2\",\"staffing_station\":\"V28A9C45144\",\"audit_sample_code\":\"V3A0CB0FA61\",\"audit_checklist_ref\":\"V7805FB0EFE\",\"audit_finding_code\":\"VF8279E9CD1\",\"audit_cycle\":\"VF82FABAD49\"}\n<status>{\"status\":\"success\",\"reason\":\"The digest contains all 24 permitted pairs exactly once in the requested section order.\",\"assumptions\":[]}</status>",
+  "ended": "2026-12-12T23:53:37.550340+00:00"
+}
