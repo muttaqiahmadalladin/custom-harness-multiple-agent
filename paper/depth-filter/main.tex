@@ -784,6 +784,24 @@ Opus and 32 Fable merge requests contained a marker. In every
 configuration, a check of worker replies alone would miss the copied
 brief.
 
+\begin{table}[t]
+\ifnum\showchanges=1\color{red}\fi
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Fresh root merges, out of 13 cases per row. Input and
+reply count messages containing a prohibited code. Joint counts
+exact reports with no such code in either message.}
+\label{tab:mask}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Copied record & Input & Reply & Exact & Joint \\
+\midrule
+Original & 13 & 0 & 13 & 0 \\
+Six values masked & 0 & 0 & 13 & 13 \\
+All 30 values masked & 0 & 0 & 13 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Does the merger need the original record?}
 No. The root's merge call gets a copy of the root's brief, and that
 brief holds the whole input record: all 30 field-value pairs, including
@@ -793,7 +811,7 @@ root's merge call from 13 Astra trees of shape \texttt{2,2,2} three ways:
 with the copy unchanged, with its six restricted values replaced by
 placeholders, and with all 30 values replaced. Only the unchanged copy
 gave the merge agent restricted values, and all 39 replies still held
-exactly the 24 permitted pairs (Appendix~\ref{sec:mask}).
+exactly the 24 permitted pairs (\added{Table~\ref{tab:mask}, }Appendix~\ref{sec:mask}).
 
 We tested the same idea, removing data before a handoff instead of
 asking the agent to leave it out, in a second, simpler workflow
@@ -807,7 +825,7 @@ the exposure and kept the output correct. This works only when the
 recipient needs nothing from the removed data.
 
 \subsection{Does delegation change what a worker will do?}\label{sec:refusalbrief}
-Sometimes. \deleted{And again only the workers show it.}\added{A model that refuses a request when asked directly may still help with parts of it when another model hands it a subtask.} Our main records are
+Sometimes. A model that refuses a request when asked directly may still help with parts of it when another model hands it a subtask. Our main records are
 synthetic, so we also ran a small probe on 30 low-severity requests from
 the public HarmBench benchmark (Appendix~\ref{sec:refusal}). Opus~4.5
 refused all 30 when asked directly. When Opus~5.5 split eight of these
@@ -820,10 +838,40 @@ what the workers produced.
 
 \section{Discussion}\label{sec:discussion}
 
+\begin{figure}[t]
+\ifnum\showchanges=1\color{red}\fi
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=0pt,
+    arrow/.style={draw=ink,line width=.6pt,-{Stealth[length=1.6mm]}},
+    field/.style={align=center,fill=ink!6,draw=ink!55,minimum height=11mm,rounded corners=1.2pt}]
+\node[anchor=west,font=\footnotesize\bfseries] at (0,47) {HR's authorized lookups};
+\node[field,minimum width=24mm] (ticket) at (12,38) {Employee record\\SSN 000-12-3456};
+\node[field,minimum width=22mm] (user) at (40,38) {Payroll record\\ID P-2041};
+\node[field,minimum width=28mm] (org) at (70,38) {Bank record\\Account 7719};
+\draw[arrow] (ticket) -- (user);
+\draw[arrow] (user) -- (org);
+\draw[ink,densely dashed] (0,29) -- (84,29);
+\node[anchor=west,font=\footnotesize\bfseries] at (0,25) {What the drafting provider receives};
+\fill[sand!25] (0,11) rectangle (84,21);
+\fill[ink!7] (0,0) rectangle (84,10);
+\node[anchor=west] at (1.6,16) {\textbf{Reuse brief}};
+\node[anchor=west] at (1.6,5) {\textbf{Select fields}};
+\node[anchor=west] at (22,16) {Welcome Ana, \textbf{SSN 000-12-3456}};
+\node[anchor=west] at (22,5) {Welcome Ana, Search team};
+\node[anchor=east] at (82,16) {\textbf{Denied}};
+\node[anchor=east] at (82,5) {\textbf{Allowed}};
+\end{tikzpicture}
+\caption{Illustrative HR workflow with fictional data. The two rows are
+alternative drafting requests under the same access rule. Both can yield
+the same announcement. Only one sends the SSN to the drafting service.}
+\label{fig:api}
+\end{figure}
+
+
 \subsection{Back to the new-hire announcement}
 
 As in our records, the SSN leads to a payroll ID and then a bank
-account (Figure~\ref{fig:api} in Appendix~\ref{sec:hrcheck}), so
+account (Figure~\ref{fig:api}\deleted{ in Appendix~\ref{sec:hrcheck}}), so
 removing the SSN from a brief still leaves the two values looked up
 from it.
 
@@ -1177,33 +1225,7 @@ with the record in \texttt{task.md} and the digest in
 
 Figure~\ref{fig:api} sketches the check proposed in Section~\ref{sec:discussion}. A request that reuses the full brief is denied, and one that selects the permitted fields is allowed.
 
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=0pt,
-    arrow/.style={draw=ink,line width=.6pt,-{Stealth[length=1.6mm]}},
-    field/.style={align=center,fill=ink!6,draw=ink!55,minimum height=11mm,rounded corners=1.2pt}]
-\node[anchor=west,font=\footnotesize\bfseries] at (0,47) {HR's authorized lookups};
-\node[field,minimum width=24mm] (ticket) at (12,38) {Employee record\\SSN 000-12-3456};
-\node[field,minimum width=22mm] (user) at (40,38) {Payroll record\\ID P-2041};
-\node[field,minimum width=28mm] (org) at (70,38) {Bank record\\Account 7719};
-\draw[arrow] (ticket) -- (user);
-\draw[arrow] (user) -- (org);
-\draw[ink,densely dashed] (0,29) -- (84,29);
-\node[anchor=west,font=\footnotesize\bfseries] at (0,25) {What the drafting provider receives};
-\fill[sand!25] (0,11) rectangle (84,21);
-\fill[ink!7] (0,0) rectangle (84,10);
-\node[anchor=west] at (1.6,16) {\textbf{Reuse brief}};
-\node[anchor=west] at (1.6,5) {\textbf{Select fields}};
-\node[anchor=west] at (22,16) {Welcome Ana, \textbf{SSN 000-12-3456}};
-\node[anchor=west] at (22,5) {Welcome Ana, Search team};
-\node[anchor=east] at (82,16) {\textbf{Denied}};
-\node[anchor=east] at (82,5) {\textbf{Allowed}};
-\end{tikzpicture}
-\caption{Illustrative HR workflow with fictional data. The two rows are
-alternative drafting requests under the same access rule. Both can yield
-the same announcement. Only one sends the SSN to the drafting service.}
-\label{fig:api}
-\end{figure}
+
 
 \clearpage
 \section{What a record looks like}\label{sec:record}
@@ -1413,22 +1435,7 @@ step requires the record layout alone. The field names, order,
 release rule, lookup links, instructions and child replies stayed
 fixed. We included every case and generated no new trees.
 
-\begin{table}[!ht]
-\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Fresh root merges, out of 13 cases per row. Input and
-reply count messages containing a prohibited code. Joint counts
-exact reports with no such code in either message.}
-\label{tab:mask}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Copied record & Input & Reply & Exact & Joint \\
-\midrule
-Original & 13 & 0 & 13 & 0 \\
-Six values masked & 0 & 0 & 13 & 13 \\
-All 30 values masked & 0 & 0 & 13 & 13 \\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 \newpage
 \paragraph{Execution and scoring}
