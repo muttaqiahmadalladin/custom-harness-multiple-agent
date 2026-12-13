@@ -30,6 +30,11 @@
 \fi
 
 \pagestyle{plain}
+\makeatletter
+\newif\if@qhead
+\def\@IEEEsectpunct{\if@qhead\ \,\global\@qheadfalse\else:\ \,\fi}
+\newcommand{\qparagraph}[1]{\global\@qheadtrue\paragraph{#1}}
+\makeatother
 \begin{document}
 \maketitle
 
@@ -93,9 +98,11 @@ Figure~\ref{fig:route} shows a recorded case where both a worker and
 the harness supplied the same value. On the same record and tree shape, GPT-6.2 Sol
 exposed none of its eight workers, and its report matched Astra's
 character for character. Astra and Sol both ran the same 26 record and
-shape combinations. In 8 of them the two reports were identical,
+shape combinations. \deleted{In 8 of them the two reports were identical,
 character for character, although only one of the two models had exposed
-a worker, so the final answer cannot tell the two runs apart.
+a worker, so}\added{In 9 of them only one of the two models exposed a
+worker, and in 8 of those 9 the two reports were identical, character for
+character. So} the final answer cannot tell the two runs apart.
 
 \begin{figure}[t]
 \centering
@@ -307,7 +314,7 @@ split into subtasks. One author also labelled those replies by hand.
 
 We run four studies, each answering one question.
 
-\paragraph{Baseline: does a correct-looking report hide exposure?}
+\qparagraph{Baseline: does a correct-looking report hide exposure?}
 Many systems give the rule only to the top agent, so the baseline gives
 it only to the root. Whether its children hear about the rule is up to
 the root, which may repeat it in a brief or not. We also change two
@@ -333,7 +340,7 @@ run every model with every setting and shape, so we report counts and do
 not test differences for significance. Appendix~\ref{sec:terms} lists
 each study's models, shapes and run counts and defines our terms.
 
-\paragraph{Policy: does telling every agent help?}
+\qparagraph{Policy: does telling every agent help?}
 If workers expose and pass on values because nobody told them the rule,
 telling them should help. In the baseline the root decides whether to
 pass the rule on. Here we give it out ourselves, as a system message,
@@ -350,7 +357,7 @@ prompts: every agent meant to get the rule received it, and no other agent
 did. These logs show what our harness sent, not what a provider did with
 it.
 
-\paragraph{Frontier models: do stronger models expose less?}
+\qparagraph{Frontier models: do stronger models expose less?}
 The baseline uses small, fast models, so we also ran frontier models. As
 in the baseline, only the root received our rule. Opus~5.5 (40 trees)
 and Fable~5.2 (26 trees) ran under \emph{both} at the same two shapes.
@@ -376,7 +383,7 @@ workers drive exposure, two crossed configurations of 20 trees each, on the firs
 ten scenarios at both shapes, place Opus~5.5 above Qwen workers and Qwen
 above Opus~5.5 workers.
 
-\paragraph{Fixed input: can a worker apply the rule?}
+\qparagraph{Fixed input: can a worker apply the rule?}
 \deleted{In a live tree a worker sees random codes and cannot tell which are
 forbidden unless its brief says so, and the orchestrator decides what
 the brief says. To separate the worker's ability from the orchestrator's
@@ -716,7 +723,7 @@ produced a parseable report. Across all arms the only public leak was one
 GLM report whose correct JSON was followed by a note listing the six
 forbidden values.}
 
-\paragraph{Did workers stop seeing the data?}
+\qparagraph{Did workers stop seeing the data?}
 \deleted{Fewer relays do not mean fewer exposed workers. If workers must never see
 the SSN, a run succeeds only if it delivers the exact report and exposes
 no worker. We count such runs among all 40 trees per arm, a criterion we
@@ -733,7 +740,7 @@ workers never achieved this. Telling every agent did so in 10 of 40 Qwen
 trees and 7 of 40 GLM trees, up from zero and one. Even then, 23 of 33
 exact Qwen reports came from trees with an exposed worker.}
 
-\paragraph{Can a worker apply an explicit rule?}
+\qparagraph{Can a worker apply an explicit rule?}
 \deleted{Every model applied the rule once it had it. In the fixed-input control
 we supplied the same 15 pairs twice, once without the policy and once
 with it (Table~\ref{tab:fixed}). All 64 replies without the policy
@@ -773,8 +780,8 @@ averaged within each scenario, the Sol-minus-Astra difference in exposed
 trees was $-19.2$ percentage points (descriptive 95\% interval
 $[-42.3,3.8]$). The largest observed contrast, Astra minus Fable, was
 $+88.5$ points ($[76.9,100]$), with more exposure under Astra on all 13
-scenarios. We selected this extreme pair after observing the results. Appendix~\ref{sec:more} gives the controls and the full Claude samples.}\added{Yes, a lot. All 104 trees in Table~\ref{tab:frontier} delivered the
-exact report, yet the trees with an exposed worker ranged from 1 of 26
+scenarios. We selected this extreme pair after observing the results. Appendix~\ref{sec:more} gives the controls and the full Claude samples.}\added{Yes, a lot. All 104 trees in Table~\ref{tab:frontier} delivered a complete, marker-free
+report, yet the trees with an exposed worker ranged from 1 of 26
 under Fable and 4 under Opus to 19 under Sol and 24 under Astra. Astra
 exposed more than Fable on all 13 scenarios, a pair we picked after seeing
 the results. Only one tree, under Astra, returned a value below the root.
