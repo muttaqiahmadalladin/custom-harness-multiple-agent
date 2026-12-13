@@ -104,7 +104,7 @@ def tables(rows, paths):
     # Partition trees by response quality and the strongest observed worker event.
     # The plotted groups are disjoint even if multiple workers saw a value.
     chart = ["\\newcommand{\\outcomeBars}{%"]
-    for y, label, indices in [(18, "Exact", (0,)), (9, "Other complete", (1,)), (0, "Remaining", (2, 3))]:
+    for y, label, indices in [(14, "Exact", (0,)), (7, "Other complete", (1,)), (0, "Remaining", (2, 3))]:
         n, seen, same = (sum(totals[i][k] for i in indices) for k in (1, 2, 3))
         require(0 <= same <= seen <= n, "Inconsistent worker outcomes")
         chart.append(f"\\exposureRow{{{y}}}{{{label}}}{{{same}}}{{{seen - same}}}{{{n - seen}}}%")

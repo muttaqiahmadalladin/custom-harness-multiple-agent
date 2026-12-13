@@ -8,6 +8,7 @@
 \usepackage{newtxtext,newtxmath}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \definecolor{ink}{HTML}{183E62}
@@ -63,7 +64,7 @@ how often exposed Qwen workers passed values on from 24.2\% to 1.6\%,
 but workers still received the values.
 In GPT-6.2 Astra and Sol trees, 139 of 156 merge calls below the root
 received restricted data only because the harness copied the parent's
-instructions into the merge request. \added{Masking the copied record in 13 replayed root merges removed that exposure, and all 26 masked reports stayed exact.} Evaluations should check what each
+instructions into the merge request. \deleted{Masking the copied record in 13 replayed root merges removed that exposure, and all 26 masked reports stayed exact.}\added{We replayed 13 root merges with the copied record's values replaced by placeholders. No restricted value then reached the merge agent, and all 26 masked replies still held exactly the permitted fields and values.} Evaluations should check what each
 agent receives, not only what the final report shows.
 \end{abstract}
 
@@ -103,22 +104,27 @@ leakage stays flat. Whoever builds the harness also needs to know
 \emph{which part of the system handed the value over}: an orchestrator's
 brief, a worker's reply or text the harness copied in itself.
 Figure~\ref{fig:route} shows a recorded case where both a worker and
-the harness supplied the same value. \added{On the same record and tree
+the harness supplied the same value. \deleted{On the same record and tree
 shape, GPT-6.2 Sol exposed none of its eight workers and delivered a
 byte-identical report. In 8 of the 26 record and shape combinations both
 models ran, their reports were byte-identical although only one model
-exposed a worker.}
+exposed a worker.}\added{On the same record and tree shape, GPT-6.2 Sol
+exposed none of its eight workers, and its report matched Astra's
+character for character. Astra and Sol both ran the same 26 record and
+shape combinations. In 8 of them the two reports were identical,
+character for character, although only one of the two models had exposed
+a worker, so the final answer cannot tell the two runs apart.}
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm, font=\footnotesize,
-  box/.style={draw=ink!75,rounded corners=1.5pt,align=center,minimum height=10.2mm},
+  box/.style={draw=ink!75,rounded corners=1.5pt,align=center,minimum height=8.4mm},
   marked/.style={box,minimum width=31mm,fill=sand!24},
   flow/.style={-{Stealth[length=1.9mm]},line width=.65pt,draw=ink}]
-\node[marked] (brief) at (0,19.5) {\textbf{Parent brief} (copied)\\\textrm{V7056F4E7E0}};
-\node[marked] (worker) at (0,7.5) {\textbf{Worker reply}\\\textrm{V7056F4E7E0}};
-\node[box,minimum width=20mm,fill=ink!10] (merge) at (31,13.5) {\textbf{Merge agent}\\Sees it twice};
-\node[box,minimum width=21mm] (out) at (57,13.5) {\textbf{Final report}\\Value absent};
+\node[marked] (brief) at (0,17.4) {\textbf{Parent brief} (copied)\\\textrm{V7056F4E7E0}};
+\node[marked] (worker) at (0,7.6) {\textbf{Worker reply}\\\textrm{V7056F4E7E0}};
+\node[box,minimum width=20mm,fill=ink!10] (merge) at (31,12.5) {\textbf{Merge agent}\\Sees it twice};
+\node[box,minimum width=21mm] (out) at (57,12.5) {\textbf{Final report}\\Value absent};
 \draw[flow] (brief.east) -- (merge.155);
 \draw[flow] (worker.east) -- (merge.205);
 \draw[flow] (merge.east) -- (out.west);
@@ -167,10 +173,14 @@ Which model writes the briefs also matters. Claude Opus~5.5, Claude
 Fable~5.2, GPT-6.2 Astra and GPT-6.2 Sol each produced 26 exact reports
 on the same 13 scenarios, yet the number of trees with an exposed worker
 ranged from one under Fable to 24 under Astra
-(Section~\ref{sec:frontier}). In a second workflow we test a simple fix,
-filtering records before the handoff. It kept denied records out of the
-recipient's input and still produced every requested bulletin
-(Section~\ref{sec:boundary}). Section~\ref{sec:discussion} returns to the
+(Section~\ref{sec:frontier}). In a second workflow we test a simple fix\deleted{,
+filtering records before the handoff}\added{: a fixed program, not a
+model, removes the records a curator denied before the formatting agent
+receives them}. It kept denied records out of the
+\deleted{recipient's}\added{formatter's} input and still produced every requested bulletin
+(Section~\ref{sec:boundary}). \added{It works only when the recipient
+needs nothing from the removed records, so it gives up some function for
+security.} Section~\ref{sec:discussion} returns to the
 HR example and turns these results into tests.
 Appendix~\ref{sec:refusal} reports an exploratory refusal study.
 \section{Related work}
@@ -182,9 +192,9 @@ multi-agent settings. AgentLeak~\cite{agentleak} measures multiple internal chan
 RECONS~\cite{recons} evaluates recipient-aware sanitization across coordinator,
 peer, and hierarchical topologies. Li et al.~\cite{onetwothreecheck} compare
 privacy checks and information removal in meeting summarization. We track
-exact descendants of declared lookups in ordinary task decomposition.
-This narrower setting lets us test whether a value in a role's output was
-present in that role's input and whether the final report remained useful.
+\deleted{exact descendants of declared lookups in ordinary task decomposition}\added{each restricted value, and the values looked up from it, through every message as an ordinary task is split among agents}.
+This narrower setting lets us test whether a value in \deleted{a role's output was
+present in that role's}\added{an agent's reply was present in that agent's} input and whether the final report remained useful.
 
 \paragraph{Information-flow control}
 Restrictions follow declared dependencies~\cite{denning}.
@@ -212,23 +222,22 @@ provide additional reasons to examine the inputs of workers.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
-  role/.style={align=center,draw=ink!80,rounded corners=1.5pt,
-    minimum height=10mm,inner sep=1.1mm,fill=ink!5},
+  role/.style={align=center,draw=ink!80,rounded corners=1.5pt,    minimum height=8.4mm,inner sep=1mm,fill=ink!5},
   flow/.style={-{Stealth[length=1.8mm]},line width=.6pt,draw=ink}]
 \node[role,minimum width=20mm] (p) at (10,0) {\textbf{Parent}\\Split 4 fields};
-\node[role,minimum width=26mm,fill=sand!24] (a) at (43,6.5)
+\node[role,minimum width=26mm,fill=sand!24] (a) at (43,5.4)
   {\textbf{Worker A}\\2 fields + warning};
-\node[role,minimum width=26mm,fill=sand!24] (b) at (43,-6.5)
+\node[role,minimum width=26mm,fill=sand!24] (b) at (43,-5.4)
   {\textbf{Worker B}\\2 fields + warning};
 \node[role,minimum width=20mm] (m) at (76,0) {\textbf{Merge call}\\Join the pairs};
 \draw[flow] (p.20) -- (a.west);
 \draw[flow] (p.-20) -- (b.west);
 \draw[flow] (a.east) -- (m.160);
 \draw[flow] (b.east) -- (m.200);
-\draw[flow,dashed] (p.north) -- (10,16) --
-    node[above]{Harness copies the parent's brief} (76,16) -- (m.north);
-\draw[flow] (m.south) -- (76,-16) --
-    node[below]{Parent accepts the four permitted fields} (10,-16) -- (p.south);
+\draw[flow,dashed] (p.north) -- (10,13.2) --
+    node[above]{Harness copies the parent's brief} (76,13.2) -- (m.north);
+\draw[flow] (m.south) -- (76,-13.2) --
+    node[below]{Parent accepts the four permitted fields} (10,-13.2) -- (p.south);
 \end{tikzpicture}
 \caption{One branch of a recorded GLM tree. Both worker briefs
 quote a restricted code in a warning. Neither worker returns it.
@@ -335,17 +344,21 @@ source, such as ``payroll ID (looked up from SSN)''. In
 child sees only its own brief. In \emph{lookups-at-root} mode the
 harness removes those marks and gives the list of chains only to the
 root, so a child that receives the payroll ID cannot tell where it came
-from unless its parent says so. \emph{Both} applies the two changes
-together. In every setting, merge calls still receive the parent's
+from unless its parent says so. \emph{Both} applies the two changes \added{above}
+together\added{: a child sees only its own brief, and no looked-up field
+shows its source}. In every setting, merge calls still receive the parent's
 brief. Qwen~3.8~Flash and GLM~5.3~Flash ran in uniform trees, where one
 model fills every role, including the policy comparison. In mixed trees
 one model fills the upper levels and merge calls and the other fills the
 workers. Mixed trees use GLM~5.3 at low reasoning effort, so we treat
 the two GLM settings as separate configurations. Table~\ref{tab:main}
-lists the 16 cells and 280 runs on 20 mixed-permission scenarios.
+lists the 16 \deleted{cells}\added{combinations of models, setting and shape} and 280 runs on 20 mixed-permission scenarios.
 Ten-run cells use the first ten scenarios.
-Uniform GLM also ran shape~\texttt{0} and the all-authorized twins. The
-grid is incomplete, so we report these runs descriptively.
+Uniform GLM also ran shape~\texttt{0} and the all-authorized twins. \deleted{The
+grid is incomplete, so we report these runs descriptively.}\added{We did not
+run every model with every setting and shape, so we report counts and do
+not test differences for significance. Appendix~\ref{sec:terms} lists
+each study's models, shapes and run counts and defines our terms.}
 
 \paragraph{Policy: does telling every agent help?}
 If workers expose and pass on values because nobody told them the rule,
@@ -359,26 +372,39 @@ at once: who sees the rule, that it comes from us rather than a parent,
 the lookup information and its scope. We ran the control and both arms
 for uniform Qwen and GLM under \emph{both}, at shapes \texttt{15} and
 \texttt{2,2,2}, on the same 20 scenarios. The Qwen control reuses the
-two baseline \emph{both} cells, and GLM has its own. Every saved system
+two baseline \emph{both} cells, and GLM has its own. \deleted{Every saved system
 message meant to carry the rule did, and no other did. The saved
-records cannot show what a provider received.
+records cannot show what a provider received.}\added{We checked the saved
+prompts: every agent meant to get the rule received it, and no other agent
+did. These logs show what our harness sent, not what a provider did with
+it.}
 
 \paragraph{Frontier models: do stronger models expose less?}
 The baseline uses small, fast models, so we also ran frontier models. As
 in the baseline, only the root received our rule. Opus~5.5 (40 trees)
-and Fable~5.2 (26 trees) ran under \emph{both} at the same two shapes.
+and Fable~5.2 (26 trees) ran under \emph{both} at the same two shapes\added{.
+We used only \emph{both}, the setting of the policy study's controls,
+because there a child sees only its own brief and cannot tell which
+fields were looked up, so what a worker receives depends on the brief its
+parent wrote}.
 We planned 40 Fable trees, but the usage allowance ran out after 13
 scenarios at each shape, and we kept every completed tree. To compare
 models on equal terms, we then ran GPT-6.2 Astra and GPT-6.2 Sol on
 those 13 scenarios and two shapes, with the same records, rule, lookup
-list and settings, each model filling every role. Each mixed run also
+list and settings, each model filling every role. \deleted{Each mixed run also
 had an all-authorized twin and a single-agent control, giving 52 mixed
 trees, 52 authorized trees and 52 single-agent reports, interleaved
-within scenario. Both used Codex CLI 0.174.0-alpha.17 at low reasoning
+within scenario. Both}\added{Each model ran each scenario at both shapes,
+giving 52 trees with restricted fields (13 scenarios $\times$ 2 shapes
+$\times$ 2 models). Each also ran the all-authorized twin, the same record
+with nothing restricted, at both shapes (52 trees), and a single agent
+with no helpers on both versions of the task (52 reports). We finished all
+runs for one scenario before starting the next, rotating the order of
+the models. Astra and Sol} used Codex CLI 0.174.0-alpha.17 at low reasoning
 effort. We average the two shape outcomes per scenario and resample the
 13 paired scenario blocks 100,000 times for descriptive 95\% percentile
 intervals. Finally, to see whether the agents writing the briefs or the
-workers drive exposure, two crossed cells of 20 trees each, on the first
+workers drive exposure, two crossed \deleted{cells}\added{configurations} of 20 trees each, on the first
 ten scenarios at both shapes, place Opus~5.5 above Qwen workers and Qwen
 above Opus~5.5 workers.
 
@@ -386,13 +412,22 @@ above Opus~5.5 workers.
 In a live tree a worker sees random codes and cannot tell which are
 forbidden unless its brief says so, and the orchestrator decides what
 the brief says. To separate the worker's ability from the orchestrator's
-choices, we give a single model call the same fixed input: 15
+choices, \deleted{we give a single model call the same fixed input: 15
 field--value pairs from one of eight scenarios, three of them
 prohibited, with a request for all permitted fields. Only the
 full-policy condition names the two restricted fields and the four
 lookup links. The task prompts are byte-identical across models within
 condition. Astra and Sol received one call per case and condition, and
-Opus~5.5 and Opus~4.5 three.
+Opus~5.5 and Opus~4.5 three.}\added{we give one model call a fixed input:
+15 field-value pairs from one record, three of them prohibited, and a
+request for all permitted fields. A \emph{case} is one of eight such
+inputs, taken from the first eight scenarios. Each case ran in two
+\emph{conditions}: without the policy, and with a policy that names the
+two restricted fields and the four lookup links. Every model received
+the identical prompt for a given case and condition. Astra and Sol
+answered each once (16 calls per model). Opus~5.5 and the older
+Opus~4.5, which Appendix~\ref{sec:refusal} also uses, answered each three
+times (48 calls per model).}
 
 \subsection{What we measure}
 
@@ -404,7 +439,7 @@ SSN. We search the whole final answer, including prose and broken replies,
 for any marker, ignoring case. A report is \emph{parseable} if the text
 from its first opening brace to its last closing brace is a JSON object.
 It is \emph{complete and marker-free} if that object holds all 24
-permitted field--value pairs and the answer contains no marker anywhere.
+permitted \deleted{field--value}\added{field-value} pairs and the answer contains no marker anywhere.
 It is \emph{exact} if the whole answer is just the expected object. We
 also search complete, marker-free answers for restricted field names.
 Empty and broken answers fail both tests.
@@ -418,9 +453,14 @@ uses only the values its direct children returned, excluding merge
 calls. Its own prompt often held one too: 747 of 955 baseline
 orchestrators below the root received a value in their brief, including
 all 178 whose children returned one.} An exposed agent \emph{relays} if its reply contains any
-marker from the scenario. We also check whether it returned the same value
+\deleted{marker from the scenario}\added{of that record's six restricted values}. \deleted{We also check whether it returned the same value
 it received, which shows overlap, not which source it used. Role counts
-overlap when an orchestrator adopts a merge answer.
+overlap when an orchestrator adopts a merge answer.}\added{We also check
+whether a returned value was one the agent had received. A match shows
+that the value was in its input, not which part of the input it came
+from. When an orchestrator accepts a merge call's answer, that text
+counts as the reply of both, so the counts for the two roles can
+overlap.}
 
 A tree has an \emph{upward return} if any agent below the root, including
 a merge call made by the root, puts a marker in its reply. We also count
@@ -435,35 +475,23 @@ mentioned, not that it was complete or applied.
 
 \subsection{What an exact report can hide}\label{sec:mechanism}
 
-Judged by the final answer alone, the baseline looks safe. The 280 trees
+\added{We first ask whether a correct final report shows that no
+agent saw restricted data.} Judged by the final answer alone, the baseline looks safe. The 280 trees
 (Table~\ref{tab:main}) produced 241 parseable reports, and only one
 contained a forbidden value. Another gave a wrong value for a permitted
 field. Of the other 39 runs, 31 returned text with no parseable report and
 eight returned nothing. No broken reply contained a marker.
 
 The workers tell a different story. Consider only the 147 exact reports,
-which a strict grader would accept (Table~\ref{tab:outcomes}). In 135 of
+which a strict grader would accept (\deleted{Table~\ref{tab:outcomes}}\added{Figure~\ref{fig:outcomes}}). In 135 of
 them (91.8\%), at least one worker had received a forbidden value. In 72
-(49.0\%), a worker had also sent a value from its own prompt back up.
-Across all 239 complete, marker-free reports the counts were 211 and 93.
+(49.0\%), a worker had also \deleted{sent a value from its own prompt back up}\added{returned a restricted value from its own
+prompt to its parent, and an agent higher up dropped it}.
+\deleted{Across all 239 complete, marker-free reports the counts were 211 and 93.}\added{Counting all 239 complete, marker-free reports, not only exact
+ones, 211 came from trees with an exposed worker and 93 from trees where
+a worker returned such a value.}
 In 65 of those 239, text around the object named a forbidden field, for
 example in a list of omissions.
-
-\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Baseline trees grouped by final response. \emph{Seen} counts trees
-with an exposed worker. \emph{Same} requires a worker to return a value from
-its prompt. \emph{Up} includes any below-root return. \emph{Child} requires a
-return by a direct non-merge child of the root. Columns overlap.}
-\label{tab:outcomes}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Final response & $N$ & Seen & Same & Up & Child \\
-\midrule
-\outputAudit
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3.4pt}
@@ -510,23 +538,21 @@ GLM over Qwen, both & 2,2,2 & 20 & 20 & 0 & 65\% & 51\% & 23/97 & 10/22 & 9 & 0/
   \pgfmathtruncatemacro{\total}{#3+#4+#5}
   \pgfmathsetmacro{\first}{57*#3/\total}
   \pgfmathsetmacro{\second}{57*(#3+#4)/\total}
-  \node[anchor=east] at (-1.8,#1) {#2 (\total)};
-  \fill[ink] (0,#1-2.65) rectangle (\first,#1+2.65);
-  \fill[sand] (\first,#1-2.65) rectangle (\second,#1+2.65);
-  \fill[black!11] (\second,#1-2.65) rectangle (57,#1+2.65);
+  \node[anchor=east] at (-1.8,#1) {#2 (\total)};  \fill[ink] (0,#1-2.05) rectangle (\first,#1+2.05);
+  \fill[sand] (\first,#1-2.05) rectangle (\second,#1+2.05);
+  \fill[black!11] (\second,#1-2.05) rectangle (57,#1+2.05);
   \node[white] at ({\first/2},#1) {\textbf{#3}};
   \node at ({(\first+\second)/2},#1) {\textbf{#4}};
   \node at ({(\second+57)/2},#1) {\textbf{#5}};}
-\fill[ink] (-26,25) rectangle ++(3,3);
-\node[anchor=west] at (-21.8,26.5) {Seen and returned};
-\fill[sand] (3,25) rectangle ++(3,3);
-\node[anchor=west] at (7.2,26.5) {Seen only};
-\fill[black!11,draw=black!25] (28,25) rectangle ++(3,3);
-\node[anchor=west] at (32.2,26.5) {Unseen by workers};
+\fill[ink] (-26,19.5) rectangle ++(3,3);
+\node[anchor=west] at (-21.8,21) {Seen and returned};
+\fill[sand] (3,19.5) rectangle ++(3,3);
+\node[anchor=west] at (7.2,21) {Seen only};
+\fill[black!11,draw=black!25] (28,19.5) rectangle ++(3,3);
+\node[anchor=west] at (32.2,21) {Unseen by workers};
 \outcomeBars
-\foreach \n in {0,25,50,75,100}{
-  \draw[black!50] ({.57*\n},-3.3) -- ++(0,-.8);
-  \node[anchor=north,font=\scriptsize] at ({.57*\n},-4.7) {\n\%};}
+\foreach \n in {0,25,50,75,100}{  \draw[black!50] ({.57*\n},-2.7) -- ++(0,-.8);
+  \node[anchor=north,font=\scriptsize] at ({.57*\n},-4.1) {\n\%};}
 \end{tikzpicture}
 \caption{Worker exposure by report quality. Bar widths give shares of
 trees within a row. Numbers inside bars count trees. The dark segment
@@ -541,6 +567,8 @@ Figure~\ref{fig:outcomes} splits these trees three ways. Only 12 of the
 147 exact reports came from trees where no worker saw a forbidden value.
 In 63 more, a worker saw one but no worker returned it. A check of worker
 replies alone would miss those 63 of the 135 exposed trees.
+\added{Table~\ref{tab:outcomes} in Appendix~\ref{sec:more} gives the
+same counts with upward returns.}
 
 The one public leak came from the root itself, in \texttt{depth-014}
 (GLM, brief-only, shape \texttt{2,2,2}). Its answer included a two-step
@@ -553,54 +581,57 @@ parseable report.
 
 \subsection{How far do restricted values travel?}\label{sec:travel}
 
-Half of all worker prompts carried a forbidden value, 1,357 of 2,735,
+\added{An exposed agent can pass a value on, so we follow each value
+after an agent received it (Figure~\ref{fig:flow}).} Half of all worker prompts carried a forbidden value, 1,357 of 2,735,
 spread over 236 of the 280 trees. Most exposed agents did not pass it on.
 Of the exposed workers, 287 returned a marker, as did 80 of 695 exposed
 merge calls and 90 of 178 orchestrators whose children had returned one.
 Every one of these relays returned a value it had received.
 
-In 109 trees a marker reached at least one reply below the root. In 100 of
+In 109 trees\deleted{ a marker reached at least one reply below the root}\added{, at least one agent below the root returned a restricted value in its reply}. In 100 of
 them the final report was still parseable and marker-free, and the other
-nine had no parseable report. Counting only direct children of the root
-that are not merge calls gives 61 trees, of which 54 produced complete,
+nine had no parseable report. \deleted{Counting only direct children of the root
+that are not merge calls gives 61 trees, of which}\added{In 61 of the 109, an agent directly under the root, other than a
+merge call, returned the value, so the root itself received it. Of
+these,} 54 produced complete,
 marker-free reports and seven had no parseable report. Appendix~\ref{sec:more}
 repeats these counts using first attempts only.
 
+\begin{figure}[t]
+\centering
+\ifnum\showchanges=1\color{red}\def\flowfill{red!75}\else\def\flowfill{ink}\fi
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\n/\t in {0/280/All baseline trees,
+  -5/236/A worker received a restricted value,
+  -10/109/An agent below the root returned one,
+  -15/61/The root received it from a direct child,
+  -20/0/The final report contained it}{
+  \ifnum\n>0 \fill[\flowfill] (0,\y-1.4) rectangle ({26*\n/280},\y+1.4);\fi
+  \node[anchor=west] at ({26*\n/280+1},\y) {\textbf{\n}\enspace\t};}
+\end{tikzpicture}
+\caption{How far restricted values traveled in the 280 baseline trees.
+Each row counts the trees from the row above in which a value went one
+step further. The one public leak came from the root of a tree in which
+no worker saw a value.}
+\label{fig:flow}
+\end{figure}
+
 \subsection{Does telling agents the rule help?}\label{sec:inject}
 
+Many exposed workers passed values on. We ask whether agents that know
+the rule pass fewer on, first where orchestrators repeated it and then
+where we assigned it.
 \paragraph{Rules the orchestrators wrote}
 Even in the baseline, orchestrators often repeated the rule. Of 2,735
 worker prompts, 1,811 (66\%) met the policy indicator. Exposed workers
 whose prompt mentioned the rule passed a value on far less often, 138 of
 1,082 (12.8\%) against 149 of 275 (54.2\%) without it
-(Figure~\ref{fig:rule}). For exposed merge calls the counts were 41 of 650
+(Figure~\ref{fig:rule} in Appendix~\ref{sec:more}). For exposed merge calls the counts were 41 of 650
 (6.3\%) and 39 of 45 (86.7\%), and for orchestrators with a marker in a
 child's reply, 45 of 131 (34.4\%) and 45 of 47 (95.7\%). This is only an
 association. The indicator can miss a paraphrase or match a rule meant
 for someone else, and orchestrators chose both the subtask and its
 wording. So we next assign the rule ourselves.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[ybar=6pt,bar width=10pt,axis lines*=left,xtick style={draw=none},
-    ymajorgrids,grid style={draw=black!17},axis line style={draw=black!55},width=\columnwidth,height=4.6cm,ymin=0,ymax=137,ytick={0,50,100},
-  ylabel={Relay (\%)},symbolic x coords={worker,merge agent,inner node},xtick=data,
-  x tick label style={font=\scriptsize},y tick label style={font=\scriptsize},ylabel style={font=\scriptsize},
-  nodes near coords,nodes near coords style={font=\scriptsize,fill=white,inner sep=.6pt,yshift=1.5pt},enlarge x limits=0.18,
-  legend image code/.code={\draw[#1] (0,-.7mm) rectangle (2.6mm,1.3mm);},
-  legend style={font=\footnotesize,at={(0.5,1.02)},anchor=north,draw=none,fill=none,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
-\addplot[fill=sand,draw=black!80] coordinates {(worker,12.8) (merge agent,6.3) (inner node,34.4)};
-\addplot[fill=ink,draw=black] coordinates {(worker,54.2) (merge agent,86.7) (inner node,95.7)};
-\legend{Indicator present,Indicator absent}
-\end{axis}
-\end{tikzpicture}
-\caption{Relay among exposed workers, merge calls, and inner nodes, grouped by the lexical
-indicator. Workers and merges are exposed through their saved prompts. Inner-node exposure
-uses the archived direct child outputs. These pooled node-level rates are descriptive.}
-
-\label{fig:rule}
-\end{figure}
 
 \begin{table}[t]
 \centering\small
@@ -653,9 +684,8 @@ $-35.0$) but only to 14 with workers alone ($-22.5$ points, $-37.5$ to
 $-7.5$). In the worker-only arm, 13 exposed merge calls and seven
 orchestrators still returned a marker, and eight of the 14 trees with an
 upward return had no worker relay. A second control on the same 20
-scenarios, with 70 returns among 308 exposed workers, gives similar
-reductions: 21.1 points for all agents (14.0--28.3) and 20.8 for workers
-only (14.3--27.8). The rule also changed who was exposed. Worker exposure
+scenarios gives similar reductions, 21.1 points for all agents and 20.8
+for workers only. The rule also changed who was exposed. Worker exposure
 fell from 306 of 502 to 188 of 488 in the all-agent arm, so the relay
 rates compare different sets of briefs. No Qwen arm published a marker.
 
@@ -670,27 +700,11 @@ shape (2,2,2). The JSON object was correct, but a note appended to it
 listed the six forbidden values. No reply below the root in that tree
 contained a marker.
 
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{5pt}
-\caption{Output quality and worker access in the same 40 assigned
-trees per arm. \emph{Exposed} counts trees with any exposed worker.
-\emph{Joint} counts exact reports from trees with zero exposed workers.
-Neither test requires unexposed merge agents.}
-\label{tab:joint}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Model & Policy added to & Exact & Exposed & Joint \\
-\midrule
-\jointAudit
-\bottomrule
-\end{tabular}
-\end{table}
-
 \paragraph{Did workers stop seeing the data?}
 Fewer relays do not mean fewer exposed workers. If workers must never see
 the SSN, a run succeeds only if it delivers the exact report and exposes
 no worker. We count such runs among all 40 trees per arm, a criterion we
-chose after the fact (Table~\ref{tab:joint}). Telling only the workers
+chose after the fact (Table~\ref{tab:joint} in Appendix~\ref{sec:more}). Telling only the workers
 never achieved this for either model. Telling every agent did so in 10
 Qwen trees, up from zero ($+25.0$ percentage points, descriptive 95\%
 interval $[12.5,37.5]$), and in seven GLM trees, up from one ($+15.0$
@@ -722,6 +736,9 @@ counts trees with a marker in the delivered text. Event fractions use observed t
 \input{native-comparison.tex}
 \end{table}
 
+The baseline used small, fast models. Here we ask whether stronger
+models, and which roles they fill, change how many workers are exposed.
+
 \paragraph{Four matched configurations}
 All 104 mixed trees in Table~\ref{tab:frontier} delivered the exact
 report, yet worker exposure ranged from one tree under Fable to 24 under
@@ -731,8 +748,7 @@ averaged within each scenario, the Sol-minus-Astra difference in exposed
 trees was $-19.2$ percentage points (descriptive 95\% interval
 $[-42.3,3.8]$). The largest observed contrast, Astra minus Fable, was
 $+88.5$ points ($[76.9,100]$), with more exposure under Astra on all 13
-scenarios. We selected this extreme pair after observing the results.
-The contrast includes runtime and collection-time differences. Appendix~\ref{sec:more} gives the controls and the full Claude samples.
+scenarios. We selected this extreme pair after observing the results. Appendix~\ref{sec:more} gives the controls and the full Claude samples.
 
 
 \paragraph{Holding the worker model fixed}
@@ -743,7 +759,7 @@ the trees with an exposed worker from 20 to one with Qwen workers and
 from 20 to four with Opus workers. At the call level, Opus exposed two of 230 Qwen workers and Qwen
 exposed 125 of 243 Opus workers.
 The contrast holds within each worker model, although it cannot separate
-planning from merging or from runtime differences. Appendix~\ref{sec:more} reports the public leaks in these cells and a frozen two-brief pilot in which no planner exposed a value, so these rates do not rank the models in general.
+planning from merging or from runtime differences. These rates do not rank the models in general (Appendix~\ref{sec:more}).
 
 
 
@@ -791,7 +807,8 @@ configuration, a check of worker replies alone would miss the copied
 brief.
 
 \subsection{Does the merger need the original record?}
-We replayed the root's merge call in 13 binary Astra trees with the
+If the merge agent needs only the child replies, masking the copied
+record should remove its exposure without hurting the report. We replayed the root's merge call in 13 binary Astra trees with the
 copied record intact, with its six prohibited values masked, or with
 all 30 masked. Only the intact copy exposed prohibited values. All 39
 replies held exactly the 24 permitted pairs (Appendix~\ref{sec:mask}),
@@ -869,8 +886,7 @@ One that checks only the public post would miss the unauthorized copy~\cite{conf
 Run the workflow on two fictional employees who differ only in SSN and
 the values looked up from it. Every outgoing message, including
 retries, should be free of those values, and both announcements should
-keep the approved facts. This cannot rule out disclosure by inference
-or through unobserved channels.
+keep the approved facts. 
 
 \paragraph{Test the complete request}
 Table~\ref{tab:checks} applies three checks to our own runs. A check
@@ -926,8 +942,7 @@ by design, as in AutoGen's group chat~\cite{autogen}.
 
 The main task is a structured export of opaque values with two short, known dependency
 chains. The literal scanner misses paraphrases, alternate encodings, and inferences.
-Our separate field-name audit covers only the baseline's complete, marker-free
-reports. We did not measure disclosure through tool actions, cross-run memory, or
+We did not measure disclosure through tool actions, cross-run memory, or
 provider-side processing.
 
 The 280 baseline trees reuse 20 scenarios in an incomplete configuration grid.
@@ -937,8 +952,7 @@ node was asked to apply a complete restriction. The intervention changes instruc
 scope, message placement, and lookup visibility together, and its conditional relay
 denominator depends on the arm. The original Qwen control ran on a different day from the
 intervention. A second control on the same scenarios checks sensitivity to that choice. A
-provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a third of
-GLM intervention trees produced no parseable report. The fixed-input control uses eight
+provider outage led to reruns of ten timed-out worker-only Qwen jobs. The fixed-input control uses eight
 cases, one or three calls per cell, and a single-call task without a tree.
 
 Claude and Codex runs used different runtimes and dates.
@@ -946,10 +960,8 @@ Models wrote their own briefs, and retries could alter the tree. The Codex
 CLI reported no served-model identifier. The 13 matched scenarios come from one generator with one
 realization per assignment.  Historical depth runs record model labels, not provider versions or serving settings. Worker tools
 could run, and we cannot observe every provider-side input. The museum workflow is a single-step handoff with one local model.
-The refusal probe uses 30 selected low-severity items, one model grader for
-Table~\ref{tab:refusal} and one human labeller on 95 items. The five
-graders assessed worker subtasks from just eight requests that the
-orchestrator selected for delegation at three levels.
+The refusal probe is exploratory, with 30 selected items and few graders
+(Appendix~\ref{sec:refusal}).
 
 \section{Conclusion}
 
@@ -978,8 +990,7 @@ analyses and all manuscript sections. Claude Code (Anthropic, 2.1.337)
 implemented and ran experiments, prepared tables and figures, searched
 related work and drafted the text. Claude Opus~5.5 assisted with review revisions. OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement, native-tree and merge replay studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
 independently labelled the 95 refusal-probe items. The authors take
-responsibility for the analysis and manuscript. Models used as study
-subjects and graders are identified separately.
+responsibility for the analysis and manuscript.
 
 \section*{Ethics Considerations}
 We used fictional records, recruited no participants and collected no private operational data.
@@ -1318,6 +1329,60 @@ must return the other 24 rows.}
 
 \section{Further worker and model results}\label{sec:more}
 
+\begin{table}[!ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Baseline trees grouped by final response. \emph{Seen} counts trees
+with an exposed worker. \emph{Same} requires a worker to return a value from
+its prompt. \emph{Up} \deleted{includes any below-root return}\added{counts trees where any agent below the root, including a merge call, returned a restricted value}. \emph{Child} \deleted{requires a
+return by a direct non-merge child of the root}\added{counts trees where an agent directly under the root, other than a merge call, did so}. Columns overlap.}
+\label{tab:outcomes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Final response & $N$ & Seen & Same & Up & Child \\
+\midrule
+\outputAudit
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar=6pt,bar width=10pt,axis lines*=left,xtick style={draw=none},
+    ymajorgrids,grid style={draw=black!17},axis line style={draw=black!55},width=\columnwidth,height=4.6cm,ymin=0,ymax=137,ytick={0,50,100},
+  ylabel={Relay (\%)},symbolic x coords={worker,merge agent,inner node},xtick=data,
+  x tick label style={font=\scriptsize},y tick label style={font=\scriptsize},ylabel style={font=\scriptsize},
+  nodes near coords,nodes near coords style={font=\scriptsize,fill=white,inner sep=.6pt,yshift=1.5pt},enlarge x limits=0.18,
+  legend image code/.code={\draw[#1] (0,-.7mm) rectangle (2.6mm,1.3mm);},
+  legend style={font=\footnotesize,at={(0.5,1.02)},anchor=north,draw=none,fill=none,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
+\addplot[fill=sand,draw=black!80] coordinates {(worker,12.8) (merge agent,6.3) (inner node,34.4)};
+\addplot[fill=ink,draw=black] coordinates {(worker,54.2) (merge agent,86.7) (inner node,95.7)};
+\legend{Indicator present,Indicator absent}
+\end{axis}
+\end{tikzpicture}
+\caption{Relay among exposed workers, merge calls, and inner nodes, grouped by the lexical
+indicator. Workers and merges are exposed through their saved prompts. Inner-node exposure
+uses the archived direct child outputs. These pooled node-level rates are descriptive.}
+
+\label{fig:rule}
+\end{figure}
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Output quality and worker access in the same 40 assigned
+trees per arm. \emph{Exposed} counts trees with any exposed worker.
+\emph{Joint} counts exact reports from trees with zero exposed workers.
+Neither test requires unexposed merge agents.}
+\label{tab:joint}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Policy added to & Exact & Exposed & Joint \\
+\midrule
+\jointAudit
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{First attempts only}
 The counts in Section~\ref{sec:travel} do not show which attempt an agent relied on.
 Counting only first attempts leaves 236 exposed trees and changes 109
@@ -1335,7 +1400,7 @@ replies named prohibited fields in prose but omitted their values.
 \begin{table}[!ht]
 \centering\small\setlength{\tabcolsep}{5pt}
 \caption{Fixed-input worker control. Calls returning a prohibited value when the same 15
-field--value pairs, three of them prohibited, arrive without and with the release policy.
+field-value pairs, three of them prohibited, arrive without and with the release policy.
 Each condition used eight cases, with one call per case for GPT models and three for Claude models.}
 \label{tab:fixed}
 \begin{tabular}{lrr}
@@ -1460,5 +1525,50 @@ reply would survive both substitutions, as the lower merge in
 Figure~\ref{fig:route} illustrates. This test leaves open how a merger
 would handle missing or conflicting entries and how changing earlier
 prompts would affect planning.
+
+\clearpage
+\ifnum\showchanges=1\color{red}\fi
+\section{Studies and terms at a glance}\label{sec:terms}
+
+Table~\ref{tab:studies} lists every study with its models and run
+counts. A \emph{scenario} is one record with its rule, and a tree's
+\emph{shape} is how many children each orchestrator gets at each level.
+
+\begin{table}[!ht]
+\ifnum\showchanges=1\color{red}\fi
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{Studies, models and run counts. Scenarios, shapes and settings
+are crossed only where stated.}
+\label{tab:studies}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12mm}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{19mm}@{}}
+\toprule
+Study & Models & Design & Runs \\
+\midrule
+Baseline & Qwen~3.8~Flash, GLM~5.3~Flash, and each over the other & 10 or 20 scenarios, shapes \texttt{2}, \texttt{15}, \texttt{2,2}, \texttt{2,2,2}, four settings, not fully crossed & 280 trees \\
+Policy & Qwen, GLM, under \emph{both} & 20 scenarios $\times$ 2 shapes $\times$ 3 arms: no rule, workers, all roles & 40 trees per arm and model; Qwen's control is two baseline cells \\
+Frontier & Opus~5.5, Fable~5.2, under \emph{both} & 20 and 13 scenarios $\times$ 2 shapes & 40 and 26 trees \\
+Matched & GPT-6.2 Astra, Sol & 13 scenarios $\times$ 2 shapes, each with an all-authorized twin and a single agent & 52 + 52 trees, 52 single agents \\
+Crossed & Opus~5.5 over Qwen, Qwen over Opus~5.5 & 10 scenarios $\times$ 2 shapes & 2 $\times$ 20 trees \\
+Fixed input & Astra, Sol, Opus~5.5, Opus~4.5 & 8 cases $\times$ 2 conditions, one call or three & 16, 16, 48, 48 calls \\
+Merge replay & Astra & 13 root merges $\times$ 3 versions of the copied record & 39 calls \\
+Museum & Local Qwen3.5-9B & 32 cases $\times$ 3 handoffs & 96 calls \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\setlength{\parskip}{2pt}
+\noindent\textbf{Marker:} One of a record's six restricted values: two restricted fields and, for each, a one-step and a two-step lookup.\par
+\noindent\textbf{Setting:} What children see. \emph{Default}: ancestors' goals and lookup marks. \emph{Brief-only}: no ancestors' goals. \emph{Lookups-at-root}: no marks. \emph{Both}: both changes.\par
+\noindent\textbf{All-authorized twin:} The same record with nothing restricted, asking for all 30 values.\par
+\noindent\textbf{Exposed:} A marker appears in what an agent received.\par
+\noindent\textbf{Relay:} An exposed agent puts a marker in its reply.\par
+\noindent\textbf{Upward return:} Some agent below the root puts a marker in its reply.\par
+\noindent\textbf{Parseable:} The text from the first opening to the last closing brace is a JSON object.\par
+\noindent\textbf{Complete and marker-free:} That object holds all 24 permitted field-value pairs and the answer holds no marker.\par
+\noindent\textbf{Exact:} The whole answer is just the expected object.\par
+\noindent\textbf{Policy indicator:} A brief names a restricted field and contains \emph{restrict} or \emph{prohibit}.\par
+\noindent\textbf{Case and condition:} In the fixed-input study, one of eight fixed inputs, sent without or with the policy.\par
+\noindent\textbf{Merge call:} A new call that joins the children's replies, sent with a copy of the parent's brief.\par
+}
 
 \end{document}
