@@ -621,6 +621,23 @@ uses the archived direct child outputs. These pooled node-level rates are descri
 Yes. Agents that know the rule pass fewer values on, but workers still
 receive the values. We show this first where orchestrators repeated the
 rule in their briefs, and then where we gave it to agents ourselves.
+\begin{table}[t]
+\ifnum\showchanges=1\color{red}\fi
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Output quality and worker access in the same 40 assigned
+trees per arm. \emph{Exposed} counts trees with any exposed worker.
+\emph{Joint} counts exact reports from trees with zero exposed workers.
+Neither test requires unexposed merge agents.}
+\label{tab:joint}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Policy added to & Exact & Exposed & Joint \\
+\midrule
+\jointAudit
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Rules the orchestrators wrote}
 Exposed workers whose brief mentioned the rule passed a value on far
 less often, but that alone does not show the rule caused it.
@@ -687,7 +704,7 @@ forbidden values.
 No. Fewer relays do not mean fewer exposed workers. If workers
 must never see a restricted value, a run succeeds only if it delivers the exact
 report and exposes no worker, a criterion we chose after the fact
-(Table~\ref{tab:joint} in Appendix~\ref{sec:more}). Telling only the
+(Table~\ref{tab:joint}\deleted{ in Appendix~\ref{sec:more}}). Telling only the
 workers never achieved this. Telling every agent did so in 10 of 40 Qwen
 trees and 7 of 40 GLM trees, up from zero and one. Even then, 23 of 33
 exact Qwen reports came from trees with an exposed worker.
@@ -785,7 +802,6 @@ configuration, a check of worker replies alone would miss the copied
 brief.
 
 \begin{table}[t]
-\ifnum\showchanges=1\color{red}\fi
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Fresh root merges, out of 13 cases per row. Input and
 reply count messages containing a prohibited code. Joint counts
@@ -811,7 +827,7 @@ root's merge call from 13 Astra trees of shape \texttt{2,2,2} three ways:
 with the copy unchanged, with its six restricted values replaced by
 placeholders, and with all 30 values replaced. Only the unchanged copy
 gave the merge agent restricted values, and all 39 replies still held
-exactly the 24 permitted pairs (\added{Table~\ref{tab:mask}, }Appendix~\ref{sec:mask}).
+exactly the 24 permitted pairs (Table~\ref{tab:mask}, Appendix~\ref{sec:mask}).
 
 We tested the same idea, removing data before a handoff instead of
 asking the agent to leave it out, in a second, simpler workflow
@@ -839,7 +855,6 @@ what the workers produced.
 \section{Discussion}\label{sec:discussion}
 
 \begin{figure}[t]
-\ifnum\showchanges=1\color{red}\fi
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,inner sep=0pt,
     arrow/.style={draw=ink,line width=.6pt,-{Stealth[length=1.6mm]}},
@@ -871,7 +886,7 @@ the same announcement. Only one sends the SSN to the drafting service.}
 \subsection{Back to the new-hire announcement}
 
 As in our records, the SSN leads to a payroll ID and then a bank
-account (Figure~\ref{fig:api}\deleted{ in Appendix~\ref{sec:hrcheck}}), so
+account (Figure~\ref{fig:api}), so
 removing the SSN from a brief still leaves the two values looked up
 from it.
 
@@ -985,13 +1000,13 @@ replies in Appendix~\ref{sec:refusal}. We omit provider streams and
 machine metadata.
 
 \section*{Use of Generative AI}
-The authors formulated the question and study design, selected the experiments
+\deleted{The authors formulated the question and study design, selected the experiments
 and directed the work. Generative tools produced first drafts of the code,
 analyses and all manuscript sections. Claude Code (Anthropic)
 implemented and ran experiments, prepared tables and figures, searched
-related work and drafted the text. Claude Opus~5.5 assisted with review revisions. OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement, native-tree and merge replay studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
+related work and drafted the text.}\added{The authors designed the study, chose the experiments and directed the work. Claude Code (Anthropic) and OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) wrote first drafts of the code, analyses, figures and text, ran the experiments, checked citations and prepared the supplement.} Claude Opus~5.5 assisted with review revisions. \deleted{OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement, native-tree and merge replay studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
 independently labelled the 95 refusal-probe items. The authors take
-responsibility for the analysis and manuscript.
+responsibility for the analysis and manuscript.}\added{One author independently labelled the 95 refusal-probe items. The authors take responsibility for the analysis and manuscript.}
 
 \section*{Ethics Considerations}
 We used fictional records, recruited no participants and collected no private operational data.
@@ -1319,21 +1334,7 @@ Final response & $N$ & Seen & Same & Up & Child \\
 \end{tabular}
 \end{table}
 
-\begin{table}[!ht]
-\centering\small\setlength{\tabcolsep}{5pt}
-\caption{Output quality and worker access in the same 40 assigned
-trees per arm. \emph{Exposed} counts trees with any exposed worker.
-\emph{Joint} counts exact reports from trees with zero exposed workers.
-Neither test requires unexposed merge agents.}
-\label{tab:joint}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Model & Policy added to & Exact & Exposed & Joint \\
-\midrule
-\jointAudit
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 \paragraph{First attempts only}
 The counts in Section~\ref{sec:travel} do not show which attempt an agent relied on.
