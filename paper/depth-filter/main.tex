@@ -157,7 +157,7 @@ up (Section~\ref{sec:mechanism}).
 
 \smallskip\noindent\textbf{2. Telling workers the rule stops them passing values on, but they still receive them.}
 Giving workers a local copy of the rule and the lookup list cut how often
-exposed Qwen workers returned a restricted value from 24.2\% to 1.9\%\added{, and to 1.6\% when every agent had the rule}.
+exposed Qwen workers returned a restricted value from 24.2\% to 1.9\%, and to 1.6\% when every agent had the rule.
 None of those 40 trees produced an exact report without exposing a
 worker. With the rule given to every agent, 10 of 40 did
 (Section~\ref{sec:inject}).
@@ -171,13 +171,13 @@ full request before it is sent catches them (Section~\ref{sec:merge}).
 
 \smallskip
 Which model writes the briefs also matters. Claude Opus~5.5, Claude
-Fable~5.2, GPT-6.2 Astra and GPT-6.2 Sol each produced 26 \deleted{exact}\added{complete, marker-free} reports
+Fable~5.2, GPT-6.2 Astra and GPT-6.2 Sol each produced 26 complete, marker-free reports
 on the same 13 scenarios, yet the number of trees with an exposed worker
 ranged from one under Fable to 24 under Astra
 (Section~\ref{sec:frontier}). Removing restricted data before a handoff, instead of asking the agent to
 leave it out, removed the exposure and kept the output correct, both when
 we replayed merge calls and in a second, simpler workflow
-(Section~\deleted{\ref{sec:merge}}\added{\ref{sec:replay}}). It works only when the recipient needs nothing
+(Section~\ref{sec:replay}). It works only when the recipient needs nothing
 from the removed data. Section~\ref{sec:discussion} returns to the
 HR example and turns these results into tests.
 A small probe on public benchmark requests shows a related gap for
@@ -588,8 +588,7 @@ repeats these counts using first attempts only.
 \end{tikzpicture}
 \caption{How far restricted values traveled in the 280 baseline trees.
 Each row counts the trees from the row above in which a value went one
-step further. The one public leak came from the root\deleted{ of a tree in which
-no worker saw a value}\added{; no agent below the root had returned that value}.}
+step further. The one public leak came from the root; no agent below the root had returned that value.}
 \label{fig:flow}
 \end{figure}
 
@@ -741,7 +740,7 @@ report, yet the trees with an exposed worker ranged from 1 of 26
 under Fable and 4 under Opus to 19 under Sol and 24 under Astra. Astra
 exposed more than Fable on all 13 scenarios, a pair we picked after seeing
 the results. Only one tree, under Astra, returned a value below the root.
-\added{The paired 95\% interval for Astra minus Fable was 77 to 100 percentage points.} Appendix~\ref{sec:more} gives \deleted{the paired intervals, }the controls and the
+The paired 95\% interval for Astra minus Fable was 77 to 100 percentage points. Appendix~\ref{sec:more} gives the controls and the
 full Claude samples.
 
 
