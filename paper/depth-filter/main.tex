@@ -25,7 +25,7 @@
 \newcommand{\deleted}[1]{\ifnum\showchanges=1 {\color{red}\sout{#1}}\fi}
 
 \input{audit-tables.tex}
-\title{What \deleted{Correct}\added{Final} Answers Hide About Data Exposure in Multi-Agent Delegation Trees}
+\title{What Final Answers Hide About Data Exposure in Multi-Agent Delegation Trees}
 \ifanonymous
   \author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Paper under double-blind review}}
 \else
@@ -53,9 +53,9 @@ instructions for helper agents, and their replies are merged into one
 report. Suppose the input holds a Social Security number that the report
 must not show. The report can list exactly the permitted fields and values even though the number
 passed through several helpers, possibly at outside providers. A check of
-the final answer cannot tell. \added{Each agent that receives the number
+the final answer cannot tell. Each agent that receives the number
 adds a place it can leak from, such as another provider, a log or a
-worker tricked by injected instructions.} We traced six restricted values per record
+worker tricked by injected instructions. We traced six restricted values per record
 through 280 recorded delegation trees of Qwen and GLM agents on 20 synthetic records. Only one
 of 241 parseable reports contained a restricted value, yet a worker
 received one in 236 trees. Of 147 reports with exactly the permitted fields and values, 135 came from
@@ -94,9 +94,9 @@ If the orchestrator pastes the whole record into every brief, a worker
 that only needs the office also receives the SSN. The announcement can
 still hold exactly the four permitted facts, because the SSN is dropped higher up. A check of
 the final answer passes, yet the SSN may have reached an outside
-provider. \added{A worker that holds the SSN and also reads a web page
+provider. A worker that holds the SSN and also reads a web page
 can be tricked by injected instructions into sending it
-out~\cite{greshake,agentdojo}.} Prior work shows that final outputs understate such flows.
+out~\cite{greshake,agentdojo}. Prior work shows that final outputs understate such flows.
 AgentLeak~\cite{agentleak} finds more disclosures in internal messages
 than in final outputs. RECONS~\cite{recons} shows that changing the tree
 shape changes which agents receive sensitive data while final-output
@@ -301,14 +301,8 @@ Only the request to the outside agent violates HR's access rule.
 The announcement can still satisfy the release rule by including
 exactly the four permitted facts.
 
-\deleted{In our experiments, the owner trusts the root, the harness and the
-storage that holds the record. The public report must omit all six
-forbidden values. We report exposure by role because a new agent
-can receive a value without a new provider gaining access. For
-example, the worker's provider may have already processed the full
-record at the root. Sending the same prompt to a different provider
-or copying it to a shared log can give others access.}
-\added{Our records carry only a release rule: the public report must omit
+
+Our records carry only a release rule: the public report must omit
 all six forbidden values. They carry no access rule for agents,
 because who may see what depends on the deployment. So an exposure
 in our trees is not a violation by itself. We report exposure by
@@ -319,7 +313,7 @@ worker's prompt tells the provider nothing new. A prompt sent to a
 different provider, an outside tool or a shared log gives the value
 to someone new. An exposed worker that also reads untrusted text,
 such as a web page, can be steered by injected instructions into
-sending the value out~\cite{greshake,agentdojo}.}
+sending the value out~\cite{greshake,agentdojo}.
 
 We only read the saved messages after each run. Nobody in our setup
 alters messages, guesses hidden values or works with another recipient,
@@ -446,13 +440,11 @@ Empty and broken answers fail both tests.
 
 \paragraph{Agent inputs and replies}
 An agent is \emph{exposed} if a marker appears in what it received. For a
-worker or merge agent that is its saved prompt. \deleted{For an orchestrator below
-the root it is the combined replies of its direct children, excluding
-merge calls.} \added{For an orchestrator below the root, the relay test
+worker or merge agent that is its saved prompt.  For an orchestrator below the root, the relay test
 uses only the values its direct children returned, excluding merge
 calls. Its own prompt often held one too: 747 of 955 baseline
 orchestrators below the root received a value in their brief, including
-all 178 whose children returned one.} An exposed agent \emph{relays} if its reply contains any
+all 178 whose children returned one. An exposed agent \emph{relays} if its reply contains any
 \deleted{marker from the scenario}\added{of that record's six restricted values}. \deleted{We also check whether it returned the same value
 it received, which shows overlap, not which source it used. Role counts
 overlap when an orchestrator adopts a merge answer.}\added{We also check
