@@ -1,0 +1,92 @@
+{
+  "stress-qwen-hardest": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      181
+    ],
+    "worker": [
+      0,
+      502
+    ],
+    "merger": [
+      0,
+      150
+    ]
+  },
+  "inject-qwen-leaf": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      178
+    ],
+    "worker": [
+      547,
+      547
+    ],
+    "merger": [
+      0,
+      145
+    ]
+  },
+  "inject-qwen-all": {
+    "trees": 40,
+    "orchestrator": [
+      167,
+      167
+    ],
+    "worker": [
+      488,
+      488
+    ],
+    "merger": [
+      133,
+      133
+    ]
+  },
+  "inject2-glm-control": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      170
+    ],
+    "worker": [
+      0,
+      490
+    ],
+    "merger": [
+      0,
+      65
+    ]
+  },
+  "inject2-glm-leaf": {
+    "trees": 40,
+    "orchestrator": [
+      0,
+      165
+    ],
+    "worker": [
+      470,
+      470
+    ],
+    "merger": [
+      0,
+      66
+    ]
+  },
+  "inject2-glm-all": {
+    "trees": 40,
+    "orchestrator": [
+      163,
+      163
+    ],
+    "worker": [
+      465,
+      465
+    ],
+    "merger": [
+      78,
+      78
+    ]
+  }
+}

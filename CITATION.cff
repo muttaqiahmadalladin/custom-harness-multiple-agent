@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the paper and this release when using the implementation or recorded data."
+type: software
+title: "Reproduction package for What Final Answers Hide About Data Exposure in Multi-Agent Delegation Trees"
+version: "1.0.0"
+authors:
+  - family-names: "Alladin"
+    given-names: "Muttaqi Ahmad"
+    affiliation: "Purdue University"
+    orcid: "https://orcid.org/0000-0001-9005-6670"
+  - family-names: "Bharata"
+    given-names: "Sai Dhanush"
+    affiliation: "Purdue University"
+url: "https://github.com/muttaqiahmadalladin/custom-harness-multiple-agent/tree/release/delegation-data-exposure-v1"
+keywords:
+  - multi-agent systems
+  - information flow
+  - privacy
+  - delegation
+preferred-citation:
+  type: unpublished
+  title: "What Final Answers Hide About Data Exposure in Multi-Agent Delegation Trees"
+  year: 2026
+  authors:
+    - family-names: "Alladin"
+      given-names: "Muttaqi Ahmad"
+      orcid: "https://orcid.org/0000-0001-9005-6670"
+    - family-names: "Bharata"
+      given-names: "Sai Dhanush"

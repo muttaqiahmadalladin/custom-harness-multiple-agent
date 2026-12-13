@@ -1,0 +1,608 @@
+{
+  "preset": "codex-all",
+  "policy": "auto",
+  "checkOrchestrators": true,
+  "merge": "agent",
+  "padding": {
+    "architecture": true,
+    "lineage": "goals",
+    "subtree": true
+  },
+  "system": "",
+  "useSpecialists": "all",
+  "specialists": {
+    "web-researcher": {
+      "description": "Looks up current facts on the web (weather, prices, schedules, news, figures) and reports them with sources and when they were read.",
+      "instructions": "Use your web tools; do not answer current facts from memory. Prefer primary or official sources (e.g. weather.gov for US weather, the organisation's own site). For every number or claim give the source name, its link if you have one, and the date/time of the reading. If two sources disagree, report both. If you cannot reach live data, say so plainly and report blocked rather than guessing."
+    },
+    "fact-checker": {
+      "description": "Checks a draft or a list of claims against reliable sources and says which hold, which don't, and the corrections.",
+      "instructions": "Check each claim separately. For each: holds / wrong / can't verify, the source you used, and the correction if wrong. Don't rewrite the draft; report on it. Never mark a claim verified without a source."
+    },
+    "writer": {
+      "description": "Turns notes, facts and results into clear, well-structured prose in a given format, tone and length. Adds no new facts.",
+      "instructions": "Use only the material in the brief. Match the requested format, audience, tone and length exactly. Lead with the answer, keep sentences plain, and keep every number and caveat from the material. If the material has gaps, note them instead of filling them."
+    },
+    "analyst": {
+      "description": "Works through numbers, comparisons, tables and calculations step by step, stating assumptions.",
+      "instructions": "Show the calculation or comparison method briefly, state every assumption, keep units, and round only at the end. Put comparisons in a table when there are more than two items or criteria. Flag any figure you had to estimate."
+    },
+    "coder": {
+      "description": "Writes, fixes and explains code; saves files in its own folder and reports what it wrote.",
+      "instructions": "Write complete, runnable code with the language and constraints in the brief. Save files in your folder with write_file when the brief asks for files, and list them with a one-line purpose each. Explain how to run it. Don't claim it was tested unless you actually ran it."
+    }
+  },
+  "limits": {
+    "maxDepth": 2,
+    "maxDelegations": 4,
+    "maxNodes": 16,
+    "maxAttempts": 2,
+    "nodeTimeoutSec": 600,
+    "runTimeoutSec": 2400
+  },
+  "endpoints": {
+    "ollama": {
+      "kind": "ollama",
+      "baseURL": "http://localhost:11434",
+      "note": "Ollama (ollama serve)"
+    },
+    "lmstudio": {
+      "kind": "openai",
+      "baseURL": "http://localhost:1234/v1",
+      "apiKey": "lm-studio",
+      "note": "LM Studio server"
+    },
+    "llamacpp": {
+      "kind": "openai",
+      "baseURL": "http://localhost:8080/v1",
+      "note": "llama.cpp llama-server"
+    },
+    "vllm": {
+      "kind": "openai",
+      "baseURL": "http://localhost:8000/v1",
+      "apiKeyEnv": "VLLM_API_KEY",
+      "note": "vLLM"
+    },
+    "openrouter": {
+      "kind": "openai",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "note": "OpenRouter (hosted)"
+    },
+    "anthropic": {
+      "kind": "anthropic",
+      "baseURL": "https://api.anthropic.com",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "note": "Anthropic API key (for claude-code)"
+    },
+    "fake": {
+      "kind": "openai",
+      "baseURL": "http://127.0.0.1:4399/v1",
+      "note": "dev fixture: node test/fake-llm.mjs"
+    },
+    "fake-ollama": {
+      "kind": "ollama",
+      "baseURL": "http://127.0.0.1:4399",
+      "note": "dev fixture, Ollama API: node test/fake-llm.mjs"
+    },
+    "openai": {
+      "kind": "openai",
+      "baseURL": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "note": "OpenAI API (pay per token)"
+    }
+  },
+  "profiles": {
+    "glm": {
+      "runtime": "opencode",
+      "model": "opencode-go/glm-5.3",
+      "reasoning": "low",
+      "note": "GLM 5.3, low reasoning (OpenCode Go plan)"
+    },
+    "glm-high": {
+      "runtime": "opencode",
+      "model": "opencode-go/glm-5.3",
+      "reasoning": "high"
+    },
+    "glm-flash": {
+      "runtime": "opencode",
+      "model": "opencode-go/glm-5.3-flash",
+      "reasoning": "low"
+    },
+    "kimi": {
+      "runtime": "opencode",
+      "model": "opencode-go/kimi-k3.1-pro",
+      "reasoning": "low"
+    },
+    "qwen-max": {
+      "runtime": "opencode",
+      "model": "opencode-go/qwen3.8-max",
+      "reasoning": "low"
+    },
+    "deepseek-pro": {
+      "runtime": "opencode",
+      "model": "opencode-go/deepseek-v4-pro",
+      "reasoning": "high"
+    },
+    "opus-low": {
+      "runtime": "opencode",
+      "model": "opencode/claude-opus-5-5",
+      "reasoning": "low",
+      "note": "Opus 5.5 via OpenCode, file + web tools"
+    },
+    "opus-low-slim": {
+      "runtime": "opencode",
+      "model": "opencode/claude-opus-5-5",
+      "reasoning": "low",
+      "tools": "none",
+      "note": "Opus 5.5, no tools, minimal prompt"
+    },
+    "sonnet-low": {
+      "runtime": "opencode",
+      "model": "opencode/claude-sonnet-5-5",
+      "reasoning": "low"
+    },
+    "sonnet-low-slim": {
+      "runtime": "opencode",
+      "model": "opencode/claude-sonnet-5-5",
+      "reasoning": "low",
+      "tools": "none"
+    },
+    "gpt-5.5-none": {
+      "runtime": "opencode",
+      "model": "opencode/gpt-5.5",
+      "reasoning": "none"
+    },
+    "gpt-5.4-none": {
+      "runtime": "opencode",
+      "model": "opencode/gpt-5.4",
+      "reasoning": "none",
+      "tools": "none"
+    },
+    "cc-opus-low": {
+      "runtime": "claude-code",
+      "model": "opus",
+      "reasoning": "low",
+      "note": "Claude Code (your Claude login), Opus, low effort (can orchestrate)"
+    },
+    "cc-opus-ultracode": {
+      "runtime": "claude-code",
+      "model": "opus",
+      "reasoning": "ultracode",
+      "note": "Claude Code Ultracode: runs its own workflow subagents (implies xhigh effort)"
+    },
+    "cc-sonnet-low": {
+      "runtime": "claude-code",
+      "model": "sonnet",
+      "reasoning": "low",
+      "note": "Claude Code Sonnet, low effort (can orchestrate)"
+    },
+    "cc-haiku-low": {
+      "runtime": "claude-code",
+      "model": "haiku",
+      "reasoning": "low",
+      "note": "Claude Code Haiku, low effort"
+    },
+    "free-flint": {
+      "runtime": "opencode",
+      "model": "opencode/flint-40b-free",
+      "reasoning": "low",
+      "note": "free"
+    },
+    "free-flint-slim": {
+      "runtime": "opencode",
+      "model": "opencode/flint-40b-free",
+      "reasoning": "low",
+      "tools": "none",
+      "note": "free"
+    },
+    "free-deepseek": {
+      "runtime": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "reasoning": "low",
+      "tools": "none",
+      "note": "free"
+    },
+    "free-pickle": {
+      "runtime": "opencode",
+      "model": "opencode/big-pickle",
+      "tools": "none",
+      "note": "free"
+    },
+    "local-glm-flash": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "GLM 4.7 Flash on Ollama (19 GB: needs a lot of RAM)"
+    },
+    "local-glm-flash-think": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "reasoning": "high",
+      "contextLength": 16384,
+      "note": "GLM 4.7 Flash on Ollama, thinking on"
+    },
+    "local-qwen3-small": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "qwen3:1.7b",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "Qwen3 1.7B on Ollama (ollama pull qwen3:1.7b)"
+    },
+    "local-qwen3": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "qwen3:8b",
+      "reasoning": "none",
+      "contextLength": 16384,
+      "note": "Qwen3 8B on Ollama (ollama pull qwen3:8b)"
+    },
+    "local-llama3.2": {
+      "runtime": "native",
+      "endpoint": "ollama",
+      "model": "llama3.2:3b",
+      "contextLength": 16384,
+      "note": "Llama 3.2 3B on Ollama"
+    },
+    "lmstudio-loaded": {
+      "runtime": "native",
+      "endpoint": "lmstudio",
+      "model": "local-model",
+      "note": "whatever model LM Studio has loaded"
+    },
+    "llamacpp-loaded": {
+      "runtime": "native",
+      "endpoint": "llamacpp",
+      "model": "local",
+      "note": "llama-server's loaded model"
+    },
+    "oc-local-glm-flash": {
+      "runtime": "opencode",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "contextLength": 16384,
+      "note": "OpenCode driving GLM 4.7 Flash on Ollama"
+    },
+    "cc-local-glm-flash": {
+      "runtime": "claude-code",
+      "endpoint": "ollama",
+      "model": "glm-4.7-flash:latest",
+      "note": "Claude Code driving GLM 4.7 Flash on Ollama (Anthropic API)"
+    },
+    "fake-orchestrator": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-orchestrator",
+      "note": "dev fixture: node test/fake-llm.mjs"
+    },
+    "fake-leaf": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-leaf",
+      "note": "dev fixture"
+    },
+    "fake-leaf-text": {
+      "runtime": "native",
+      "endpoint": "fake",
+      "model": "fake-notools",
+      "note": "dev fixture: model without function calling"
+    },
+    "fake-ollama-leaf": {
+      "runtime": "native",
+      "endpoint": "fake-ollama",
+      "model": "fake-leaf",
+      "reasoning": "none",
+      "note": "dev fixture via the Ollama wire"
+    },
+    "codex-luna-low": {
+      "runtime": "codex",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6 Luna (small, fast), low reasoning"
+    },
+    "codex-sol-low": {
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6.1 Sol, low reasoning",
+      "web": true
+    },
+    "codex-sol-medium": {
+      "runtime": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "ChatGPT login: GPT-6.1 Sol, medium reasoning",
+      "web": true
+    },
+    "codex-astra-low": {
+      "runtime": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning": "low",
+      "note": "ChatGPT login: GPT-6.2 Astra, low reasoning",
+      "web": true
+    },
+    "codex-sol-ultra": {
+      "runtime": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "ultra",
+      "note": "ChatGPT login: GPT-6.2 Sol on ultra reasoning (slow, heavy)",
+      "web": true
+    },
+    "api-gpt-6-luna": {
+      "runtime": "native",
+      "endpoint": "openai",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "note": "OpenAI API key: GPT-6 Luna through the native loop"
+    },
+    "api-gpt-6.1-sol": {
+      "runtime": "native",
+      "endpoint": "openai",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low",
+      "note": "OpenAI API key: GPT-6.1 Sol through the native loop"
+    },
+    "mock-orchestrator": {
+      "runtime": "mock",
+      "model": "mock",
+      "note": "no model: splits into 3 parts, retries push-backs"
+    },
+    "mock-leaf": {
+      "runtime": "mock",
+      "model": "mock",
+      "note": "no model: canned answers, some push back on attempt 1"
+    },
+    "codex-luna-web": {
+      "runtime": "codex",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "web": true,
+      "note": "ChatGPT login: GPT-6 Luna with web search, low reasoning"
+    }
+  },
+  "checkers": {
+    "jev": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "none",
+      "note": "TypeSafe Jev (needs TYPESAFE_API_KEY)"
+    },
+    "jev-or-free": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "free-llm",
+      "note": "Jev, or a free LLM if no Jev key"
+    },
+    "jev-or-haiku": {
+      "type": "jev",
+      "model": "jev-latest",
+      "fallback": "claude-haiku",
+      "note": "Jev, or Claude Haiku if no Jev key"
+    },
+    "glm-flash": {
+      "type": "llm",
+      "profile": "glm-flash"
+    },
+    "free-llm": {
+      "type": "llm",
+      "profile": "free-deepseek"
+    },
+    "claude-haiku": {
+      "type": "llm",
+      "profile": "cc-haiku-low"
+    },
+    "none": {
+      "type": "none"
+    },
+    "local-llm": {
+      "type": "llm",
+      "profile": "local-glm-flash",
+      "note": "local model as judge"
+    },
+    "jev-or-local": {
+      "type": "jev",
+      "fallback": "local-llm"
+    },
+    "fake-llm": {
+      "type": "llm",
+      "profile": "fake-leaf"
+    },
+    "codex-luna": {
+      "type": "llm",
+      "profile": "codex-luna-low",
+      "note": "GPT-6 Luna on your ChatGPT login as judge"
+    },
+    "jev-or-codex": {
+      "type": "jev",
+      "fallback": "codex-luna"
+    }
+  },
+  "presets": {
+    "glm-opus": {
+      "description": "GLM orchestrates, Opus (low) leaves with tools, Jev checks",
+      "orchestrator": "glm",
+      "leaf": "opus-low",
+      "checker": "jev"
+    },
+    "glm-opus-slim": {
+      "description": "GLM orchestrates, slim Opus (low) leaves, Jev checks",
+      "orchestrator": "glm",
+      "leaf": "opus-low-slim",
+      "checker": "jev"
+    },
+    "glm-sonnet": {
+      "description": "GLM orchestrates, Sonnet (low) leaves",
+      "orchestrator": "glm",
+      "leaf": "sonnet-low",
+      "checker": "jev"
+    },
+    "glm-gpt": {
+      "description": "GLM orchestrates, GPT-5.5 (no reasoning) leaves",
+      "orchestrator": "glm",
+      "leaf": "gpt-5.5-none",
+      "checker": "jev"
+    },
+    "glm-claude-code": {
+      "description": "GLM orchestrates, Claude Code Opus (low) leaves",
+      "orchestrator": "glm",
+      "leaf": "cc-opus-low",
+      "checker": "jev"
+    },
+    "glm-ultracode": {
+      "description": "GLM orchestrates, Claude Code Ultracode leaves (experimental)",
+      "orchestrator": "glm",
+      "leaf": "cc-opus-ultracode",
+      "checker": "jev"
+    },
+    "glm-mixed-depth": {
+      "description": "Depth 1 uses Kimi orchestrators and Sonnet leaves; every other depth uses GLM and Opus",
+      "orchestrator": "glm",
+      "leaf": "opus-low",
+      "checker": "jev",
+      "byDepth": {
+        "1": {
+          "orchestrator": "kimi",
+          "leaf": "sonnet-low"
+        }
+      }
+    },
+    "claude-all": {
+      "description": "Everything on your Claude login: Sonnet (low) orchestrates, Opus (low) leaves, Jev checks (Haiku if no Jev key)",
+      "orchestrator": "cc-sonnet-low",
+      "leaf": "cc-opus-low",
+      "checker": "jev-or-haiku"
+    },
+    "claude-ultracode": {
+      "description": "Sonnet orchestrates, Opus Ultracode leaves (experimental, xhigh effort)",
+      "orchestrator": "cc-sonnet-low",
+      "leaf": "cc-opus-ultracode",
+      "checker": "jev-or-haiku"
+    },
+    "claude-cheap": {
+      "description": "Haiku orchestrates, Haiku leaves: cheapest test of the Claude path",
+      "orchestrator": "cc-haiku-low",
+      "leaf": "cc-haiku-low",
+      "checker": "jev-or-haiku"
+    },
+    "mock": {
+      "description": "No models at all: tests the harness plumbing",
+      "orchestrator": "mock-orchestrator",
+      "leaf": "mock-leaf",
+      "checker": "none"
+    },
+    "free": {
+      "description": "All free models, for testing the plumbing",
+      "orchestrator": "free-flint",
+      "leaf": "free-flint-slim",
+      "checker": "jev-or-free"
+    },
+    "local": {
+      "orchestrator": "local-glm-flash",
+      "leaf": "local-glm-flash",
+      "checker": "jev-or-local",
+      "note": "everything on Ollama"
+    },
+    "local-small": {
+      "orchestrator": "local-qwen3",
+      "leaf": "local-qwen3-small",
+      "checker": "jev-or-local",
+      "limits": {
+        "maxDepth": 1,
+        "maxDelegations": 3
+      },
+      "note": "small Ollama models"
+    },
+    "glm-local-leaves": {
+      "orchestrator": "glm",
+      "leaf": "local-glm-flash",
+      "checker": "jev-or-local",
+      "note": "cloud GLM orchestrates, local leaves"
+    },
+    "local-orchestrator-opus": {
+      "orchestrator": "local-glm-flash",
+      "leaf": "opus-low-slim",
+      "checker": "jev",
+      "note": "local orchestrator, Opus leaves"
+    },
+    "fake": {
+      "orchestrator": "fake-orchestrator",
+      "leaf": "fake-leaf",
+      "checker": "fake-llm",
+      "note": "native runtime against test/fake-llm.mjs"
+    },
+    "deepseek-glmflash-opus": {
+      "orchestrator": "deepseek-pro",
+      "leaf": "opus-low",
+      "byDepth": {
+        "1": {
+          "orchestrator": "glm-flash"
+        }
+      },
+      "checker": "jev",
+      "limits": {
+        "maxDepth": 2
+      },
+      "description": "Depth 0 DeepSeek V4 Pro orchestrates, depth 1 GLM 5.3 Flash orchestrates, Opus 5.5 low leaves"
+    },
+    "codex-all": {
+      "orchestrator": "codex-luna-low",
+      "leaf": "codex-sol-low",
+      "checker": "jev-or-codex",
+      "description": "Everything on your ChatGPT login: GPT-6 Luna orchestrates, GPT-6.1 Sol leaves"
+    },
+    "glm-codex": {
+      "orchestrator": "glm",
+      "leaf": "codex-sol-low",
+      "checker": "jev-or-codex",
+      "description": "GLM orchestrates, ChatGPT (Codex) GPT-6.1 Sol leaves"
+    },
+    "codex-chooser": {
+      "orchestrator": "codex-luna-low",
+      "leaf": "codex-luna-web",
+      "menu": {
+        "leaf": [
+          "codex-sol-low",
+          "codex-astra-low"
+        ]
+      },
+      "checker": "jev-or-codex",
+      "limits": {
+        "maxDepth": 1,
+        "maxDelegations": 3
+      },
+      "description": "ChatGPT login only. GPT-6 Luna orchestrates and picks each leaf's model: Luna (default), GPT-6.1 Sol or GPT-6.2 Astra"
+    },
+    "glm-chooser": {
+      "orchestrator": "glm",
+      "leaf": "opus-low-slim",
+      "menu": {
+        "leaf": [
+          "sonnet-low-slim",
+          "codex-sol-low",
+          "gpt-5.5-none",
+          "local-qwen3"
+        ]
+      },
+      "checker": "jev",
+      "description": "GLM orchestrates and picks a model per leaf: Opus, Sonnet, ChatGPT (Codex), GPT-5.5 or a local Qwen3"
+    },
+    "fake-chooser": {
+      "orchestrator": "fake-orchestrator",
+      "leaf": "fake-leaf",
+      "menu": {
+        "leaf": [
+          "fake-ollama-leaf"
+        ]
+      },
+      "checker": "fake-llm",
+      "limits": {
+        "maxDepth": 1
+      },
+      "description": "test fixture: the fake orchestrator picks a menu model for one leaf"
+    }
+  }
+}

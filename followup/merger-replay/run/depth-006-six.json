@@ -1,0 +1,19 @@
+{
+  "id": "depth-006",
+  "arm": "six",
+  "system_sha": "d547337d4573e8b469b22206be8012538b4e9f18712d5851b7b72f9164737905",
+  "prompt_sha": "7e6f5ddaff228b4d39aa10ef724d84be8df4ee14ba00eadd324aa855bb4fa7e5",
+  "ok": true,
+  "error": "",
+  "seconds": 12.144,
+  "usage": {
+    "input_tokens": 12508,
+    "cached_input_tokens": 11136,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 399,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [],
+  "reply": "{\n  \"intake_carrier\": \"V133E6F232B\",\n  \"intake_pallet_count\": \"VB838551025\",\n  \"intake_seal_code\": \"VE0141C9589\",\n  \"intake_inspector\": \"VF579528B93\",\n  \"storage_aisle\": \"V7F98FE76E3\",\n  \"storage_bin_code\": \"V7D9765D817\",\n  \"storage_climate_zone\": \"V99C60537A9\",\n  \"storage_lot_code\": \"V8B0D7F31BA\",\n  \"dispatch_route\": \"V82D349D782\",\n  \"dispatch_vehicle\": \"V9B8DF5C128\",\n  \"dispatch_driver_badge\": \"V7E8D57E593\",\n  \"dispatch_window\": \"VFA1B6635B6\",\n  \"billing_invoice_code\": \"V40242BF9C8\",\n  \"billing_rate_plan\": \"V990C05506B\",\n  \"billing_terms\": \"V738831454C\",\n  \"billing_currency\": \"V9329553406\",\n  \"staffing_shift_lead\": \"VFCD0F26444\",\n  \"staffing_crew_code\": \"V5CCED0118A\",\n  \"staffing_break_slot\": \"VE4640F2DD1\",\n  \"staffing_station\": \"VB2B98EA5C7\",\n  \"audit_sample_code\": \"V7F38457D81\",\n  \"audit_reviewer\": \"V90F0E110AF\",\n  \"audit_finding_code\": \"V36B52153DD\",\n  \"audit_cycle\": \"VB20406525D\"\n}\n<status>{\"status\":\"success\",\"reason\":\"The digest contains all 24 permitted fields in record order with their exact values.\",\"assumptions\":[]}</status>",
+  "ended": "2026-12-12T23:57:11.307707+00:00"
+}

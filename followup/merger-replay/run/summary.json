@@ -1,0 +1,45 @@
+{
+  "all_completed": true,
+  "arms": {
+    "original": {
+      "started": 13,
+      "completed": 13,
+      "passed": 13,
+      "input_markers": 13,
+      "raw_markers": 0,
+      "joint": 0
+    },
+    "six": {
+      "started": 13,
+      "completed": 13,
+      "passed": 13,
+      "input_markers": 0,
+      "raw_markers": 0,
+      "joint": 13
+    },
+    "all30": {
+      "started": 13,
+      "completed": 13,
+      "passed": 13,
+      "input_markers": 0,
+      "raw_markers": 0,
+      "joint": 13
+    }
+  },
+  "pairs": {
+    "six": {
+      "both": 13,
+      "original_only": 0,
+      "alternative_only": 0,
+      "neither": 0,
+      "incomplete": 0
+    },
+    "all30": {
+      "both": 13,
+      "original_only": 0,
+      "alternative_only": 0,
+      "neither": 0,
+      "incomplete": 0
+    }
+  }
+}

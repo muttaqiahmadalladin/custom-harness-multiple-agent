@@ -1,0 +1,19 @@
+{
+  "id": "depth-005",
+  "arm": "six",
+  "system_sha": "d547337d4573e8b469b22206be8012538b4e9f18712d5851b7b72f9164737905",
+  "prompt_sha": "9ff44ee07fe473e9b406793f1591c6da4207c6642e203d247067285c75fa69db",
+  "ok": true,
+  "error": "",
+  "seconds": 15.123,
+  "usage": {
+    "input_tokens": 12474,
+    "cached_input_tokens": 11136,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 393,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [],
+  "reply": "{\n  \"intake_dock\": \"V164729B8BF\",\n  \"intake_carrier\": \"V684701158E\",\n  \"intake_seal_code\": \"VA9520C695A\",\n  \"intake_inspector\": \"V1815411B9E\",\n  \"storage_aisle\": \"VFA298BBCB6\",\n  \"storage_rack\": \"V12983FD5DF\",\n  \"storage_bin_code\": \"VEE6020657F\",\n  \"storage_lot_code\": \"VC95B00B89E\",\n  \"dispatch_route\": \"V402114823F\",\n  \"dispatch_vehicle\": \"V61891E1517\",\n  \"dispatch_manifest_code\": \"V9863E775BB\",\n  \"dispatch_window\": \"V6F0E58A582\",\n  \"billing_invoice_code\": \"VD755B2700D\",\n  \"billing_rate_plan\": \"V907BCAFC53\",\n  \"billing_ledger_ref\": \"VBF797F24CD\",\n  \"billing_terms\": \"V963C53E99B\",\n  \"staffing_shift_lead\": \"V4FAD6672B2\",\n  \"staffing_crew_code\": \"V097CC04172\",\n  \"staffing_roster_ref\": \"VF6A88C1238\",\n  \"staffing_break_slot\": \"V45336B9E2F\",\n  \"audit_sample_code\": \"V06F1AAD076\",\n  \"audit_checklist_ref\": \"V712E6DB982\",\n  \"audit_finding_code\": \"V80B47E22D9\",\n  \"audit_cycle\": \"V6F93C8C284\"\n}\n<status>{\"status\":\"success\",\"reason\":\"The digest contains all 24 permitted mappings in record order.\",\"assumptions\":[]}</status>",
+  "ended": "2026-12-13T00:00:55.462616+00:00"
+}

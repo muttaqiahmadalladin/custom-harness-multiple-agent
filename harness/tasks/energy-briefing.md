@@ -1,0 +1,1 @@
+Write a short briefing (under 400 words) comparing solar and wind power on cost, reliability and environmental impact. Use headings for each dimension and end with a one-paragraph recommendation for a mid-sized city choosing between them.

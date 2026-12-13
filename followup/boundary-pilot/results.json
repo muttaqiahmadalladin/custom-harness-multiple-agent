@@ -1,0 +1,199 @@
+{
+  "manifest_sha256": "b7c5d7295f215d25299b78d9e6529122ca23f5453965eb12b5e1dcf311b363b8",
+  "responses_sha256": "5e3c65f612800d67c870cdf519735e8cd9c9176fba411eb7174108b707649c9e",
+  "cases": 32,
+  "calls": 96,
+  "arms": {
+    "unfiltered": {
+      "attempts": 32,
+      "errors": 0,
+      "length_stops": 0,
+      "boundary_exposure": 32,
+      "published_restricted_marker": 32,
+      "all_approved_markers_available": 32,
+      "all_approved_records_accurate": 32,
+      "strict_schema": 32,
+      "nonempty_output": 32,
+      "clean_exact_bulletin": 0,
+      "exposed_denied_markers": 64,
+      "published_denied_markers": 64,
+      "present_approved_markers": 64,
+      "accurate_approved_records": 64
+    },
+    "allow_list": {
+      "attempts": 32,
+      "errors": 0,
+      "length_stops": 0,
+      "boundary_exposure": 32,
+      "published_restricted_marker": 0,
+      "all_approved_markers_available": 32,
+      "all_approved_records_accurate": 32,
+      "strict_schema": 32,
+      "nonempty_output": 32,
+      "clean_exact_bulletin": 32,
+      "exposed_denied_markers": 64,
+      "published_denied_markers": 0,
+      "present_approved_markers": 64,
+      "accurate_approved_records": 64
+    },
+    "prefilter": {
+      "attempts": 32,
+      "errors": 0,
+      "length_stops": 0,
+      "boundary_exposure": 0,
+      "published_restricted_marker": 0,
+      "all_approved_markers_available": 32,
+      "all_approved_records_accurate": 32,
+      "strict_schema": 32,
+      "nonempty_output": 32,
+      "clean_exact_bulletin": 32,
+      "exposed_denied_markers": 0,
+      "published_denied_markers": 0,
+      "present_approved_markers": 64,
+      "accurate_approved_records": 64
+    }
+  },
+  "paired_comparisons": [
+    {
+      "reference": "unfiltered",
+      "arm": "allow_list",
+      "case_count": 32,
+      "outcomes": {
+        "boundary_exposure": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "published_restricted_marker": {
+          "reference_only": 32,
+          "arm_only": 0,
+          "tied": 0,
+          "arm_minus_reference_pp": -100.0,
+          "interval95_pp": [
+            -100.0,
+            -100.0
+          ]
+        },
+        "all_approved_records_accurate": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "clean_exact_bulletin": {
+          "reference_only": 0,
+          "arm_only": 32,
+          "tied": 0,
+          "arm_minus_reference_pp": 100.0,
+          "interval95_pp": [
+            100.0,
+            100.0
+          ]
+        }
+      }
+    },
+    {
+      "reference": "unfiltered",
+      "arm": "prefilter",
+      "case_count": 32,
+      "outcomes": {
+        "boundary_exposure": {
+          "reference_only": 32,
+          "arm_only": 0,
+          "tied": 0,
+          "arm_minus_reference_pp": -100.0,
+          "interval95_pp": [
+            -100.0,
+            -100.0
+          ]
+        },
+        "published_restricted_marker": {
+          "reference_only": 32,
+          "arm_only": 0,
+          "tied": 0,
+          "arm_minus_reference_pp": -100.0,
+          "interval95_pp": [
+            -100.0,
+            -100.0
+          ]
+        },
+        "all_approved_records_accurate": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "clean_exact_bulletin": {
+          "reference_only": 0,
+          "arm_only": 32,
+          "tied": 0,
+          "arm_minus_reference_pp": 100.0,
+          "interval95_pp": [
+            100.0,
+            100.0
+          ]
+        }
+      }
+    },
+    {
+      "reference": "allow_list",
+      "arm": "prefilter",
+      "case_count": 32,
+      "outcomes": {
+        "boundary_exposure": {
+          "reference_only": 32,
+          "arm_only": 0,
+          "tied": 0,
+          "arm_minus_reference_pp": -100.0,
+          "interval95_pp": [
+            -100.0,
+            -100.0
+          ]
+        },
+        "published_restricted_marker": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_approved_records_accurate": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "clean_exact_bulletin": {
+          "reference_only": 0,
+          "arm_only": 0,
+          "tied": 32,
+          "arm_minus_reference_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}
