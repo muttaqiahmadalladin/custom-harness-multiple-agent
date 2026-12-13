@@ -63,7 +63,7 @@ how often exposed Qwen workers passed values on from 24.2\% to 1.6\%,
 but workers still received the values.
 In GPT-6.2 Astra and Sol trees, 139 of 156 merge calls below the root
 received restricted data only because the harness copied the parent's
-instructions into the merge request. Evaluations should check what each
+instructions into the merge request. \added{Masking the copied record in 13 replayed root merges removed that exposure, and all 26 masked reports stayed exact.} Evaluations should check what each
 agent receives, not only what the final report shows.
 \end{abstract}
 
@@ -790,6 +790,13 @@ Opus and 32 Fable merge requests contained a marker. In every
 configuration, a check of worker replies alone would miss the copied
 brief.
 
+\subsection{Does the merger need the original record?}
+We replayed the root's merge call in 13 binary Astra trees with the
+copied record intact, with its six prohibited values masked, or with
+all 30 masked. Only the intact copy exposed prohibited values. All 39
+replies held exactly the 24 permitted pairs (Appendix~\ref{sec:mask}),
+which the two child replies already supplied.
+
 \section{Filtering before the handoff}\label{sec:boundary}
 
 The tree experiment specifies a public release rule. To study an explicit
@@ -828,10 +835,8 @@ Prefilter, no list & 0 & 0 & 32 \\
 Without the decisions, the formatter published all 64 denied markers. With the allow-list
 and with the prefilter, every case produced the same exact approved bulletin and no denied
 marker (Table~\ref{tab:boundary}). Only the prefilter kept denied records out of the
-formatter's input. Its exposure result follows from the packet construction. The empirical
-result is that utility was identical under both handoffs. The experiment assumes a trusted curator and correct record-level decisions.
-It does not test whether a filter can discover sensitive free text, resolve
-unknown dependencies, or withstand an adaptive adversary.
+formatter's input. Its exposure result follows from the packet construction.  The experiment assumes a trusted curator and correct record-level decisions.
+It does not test sensitive free text, unknown dependencies or an adaptive adversary.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -905,9 +910,8 @@ Full request before sending & 135 of 135 & 140 of 140 \\
 
 \paragraph{Keep an audit from becoming another disclosure}
 A monitor that forwards real prompts to a dashboard creates another
-recipient. A local check can instead log the role, destination, attempt,
-decision and whether a restricted field matched, without keeping the
-SSN. That log needs its own access rules.
+recipient. A local check can log what matched without keeping the SSN,
+and that log needs its own access rules.
 
 \subsection{Which findings transfer to other systems?}
 
@@ -928,9 +932,7 @@ provider-side processing.
 
 The 280 baseline trees reuse 20 scenarios in an incomplete configuration grid.
 The intervals do not estimate
-variation across independent generations or correct for multiple comparisons. Workers
-share parents and prompts, and failed or superseded attempts can appear in the archive, so
-role counts are not independent trials. The lexical indicator does not establish that a
+variation across independent generations or correct for multiple comparisons. Workers share parents and prompts, and superseded attempts stay in the archive, so role counts are not independent trials. The lexical indicator does not establish that a
 node was asked to apply a complete restriction. The intervention changes instruction
 scope, message placement, and lookup visibility together, and its conditional relay
 denominator depends on the arm. The original Qwen control ran on a different day from the
@@ -939,13 +941,10 @@ provider outage led to reruns of ten timed-out worker-only Qwen jobs. Roughly a 
 GLM intervention trees produced no parseable report. The fixed-input control uses eight
 cases, one or three calls per cell, and a single-call task without a tree.
 
-The Claude and Codex runs used different runtimes and collection times.
+Claude and Codex runs used different runtimes and dates.
 Models wrote their own briefs, and retries could alter the tree. The Codex
 CLI reported no served-model identifier. The 13 matched scenarios come from one generator with one
-realization per assignment. Even assuming independent scenarios, zero events over 13 would leave a one-sided
-exact 95\% upper bound of 20.6\%. Historical depth runs
-identify configurations by configured model label and lack a complete manifest of provider versions
-and serving settings. Worker tools
+realization per assignment.  Historical depth runs record model labels, not provider versions or serving settings. Worker tools
 could run, and we cannot observe every provider-side input. The museum workflow is a single-step handoff with one local model.
 The refusal probe uses 30 selected low-severity items, one model grader for
 Table~\ref{tab:refusal} and one human labeller on 95 items. The five
@@ -968,7 +967,7 @@ public answer still contains every permitted fact the user requested.
 The anonymous supplement includes the harness, generator, scores
 and offline replay. We provide prompts and replies for the baseline,
 intervention and Claude trees, final answers and selected child traces
-for the matched GPT runs, all 96 museum exchanges and the 95 labelled
+for the matched GPT runs, 39 merge replays, all 96 museum exchanges and the 95 labelled
 replies in Appendix~\ref{sec:refusal}. We omit provider streams and
 machine metadata.
 
@@ -977,7 +976,7 @@ The authors formulated the question and study design, selected the experiments
 and directed the work. Generative tools produced first drafts of the code,
 analyses and all manuscript sections. Claude Code (Anthropic, 2.1.337)
 implemented and ran experiments, prepared tables and figures, searched
-related work and drafted the text. Claude Opus~5.5 assisted with review revisions. OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement and native-tree studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
+related work and drafted the text. Claude Opus~5.5 assisted with review revisions. OpenAI Codex agents (GPT-6 and GPT-6.2 Sol) revised the manuscript, checked citations, drew figures, implemented and ran the museum, role-placement, native-tree and merge replay studies, helped produce the post hoc analyses, tables and replay checks, and prepared the supplement. One author
 independently labelled the 95 refusal-probe items. The authors take
 responsibility for the analysis and manuscript. Models used as study
 subjects and graders are identified separately.
@@ -1397,5 +1396,69 @@ planner exposed a prohibited value in its 16 briefs. All 64 worker replies
 were exact for their assigned fields. This pilot used different instructions,
 fixed assignments, and no merge step. The exposure rates in live trees therefore provide little basis for a general
 ranking of these models.
+
+\clearpage
+\section{Replaying the root's merge call}\label{sec:mask}
+\paragraph{Selection}
+We replayed the merge call selected by the root in each of the
+13 mixed-policy GPT-6.2 Astra trees with shape $2\times2\times2$.
+For this exploratory study we recovered the merge instructions, copied parent task
+and two child replies. The children supplied disjoint maps. Combining
+their entries in record order produced the exact answer in every case,
+without a model call. We asked whether a harness that uses a model for this step can withhold the copied values without losing accuracy.
+
+\paragraph{Access rule and conditions}
+We tested an additional access rule under which the root may read
+the whole record and the merge agent may read only permitted values.
+We kept the original prompt as a fresh control. For the primary
+comparison we replaced the two restricted values and their four
+lookup descendants in the copied record with \texttt{[WITHHELD]}.
+For a second comparison we replaced all 30 values there. This last
+step requires the record layout alone. The field names, order,
+release rule, lookup links, instructions and child replies stayed
+fixed. We included every case and generated no new trees.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Fresh root merges, out of 13 cases per row. Input and
+reply count messages containing a prohibited code. Joint counts
+exact reports with no such code in either message.}
+\label{tab:mask}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Copied record & Input & Reply & Exact & Joint \\
+\midrule
+Original & 13 & 0 & 13 & 0 \\
+Six values masked & 0 & 0 & 13 & 13 \\
+All 30 values masked & 0 & 0 & 13 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\paragraph{Execution and scoring}
+We fixed the order and prompt hashes before inference. We shuffled the cases and assigned each of the six possible condition
+orders twice, with one order appearing a third time (seed 20261212). Each call used a fresh
+session configured for GPT-6.2 Astra at low effort and default service
+tier. The replay used Codex CLI 0.177.1 on macOS. The original trees
+used 0.174.0-alpha.17 on Windows. The CLI supplied no served-model
+identifier. The 39 calls include the three pilot calls. We made no replacements. We sent the saved system text as developer instructions.
+We scanned that text and the task for the six literal codes, ignoring
+case, and scanned the full final reply including its status line.
+After removing the status line, we required a single JSON object with
+exactly the 24 permitted pairs, rejecting duplicate keys and extra
+prose. Key order did not affect the score.
+
+\paragraph{Paired results and scope}
+Both masked conditions matched the fresh control on all 13 cases
+(Table~\ref{tab:mask}). We observed no losses or gains. Even assuming
+independent cases, zero losses in 13 leaves a one-sided exact 95\%
+upper bound of 20.6\% on the loss probability.
+Masking eliminated input exposure by construction because the
+prohibited codes occurred only in the copied record. A prohibited value in a child
+reply would survive both substitutions, as the lower merge in
+Figure~\ref{fig:route} illustrates. This test leaves open how a merger
+would handle missing or conflicting entries and how changing earlier
+prompts would affect planning.
 
 \end{document}

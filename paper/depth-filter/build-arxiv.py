@@ -8,6 +8,8 @@ def rep(a, b):
     global s
     assert a in s, a[:40]; s = s.replace(a, b)
 rep("\\anonymoustrue", "\\anonymousfalse")
+# Ship without the red review marks.
+s = s.replace("\\providecommand{\\showchanges}{1}", "\\providecommand{\\showchanges}{0}")
 # The venue block would read as if the paper were accepted there.
 i = s.index("% NDSS block"); j = s.index("\\maketitle")
 s = s[:i] + s[j:]

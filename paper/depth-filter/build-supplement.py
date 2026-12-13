@@ -35,11 +35,12 @@ SOURCE_GROUPS = (
     "followup/refusal/handcheck.mjs",
     "followup/refusal/handcheck/handcheck-items.json",
     "followup/native-frontier/**/*",
+    "followup/merger-replay/**/*",
     "paper/depth-filter/intervention-intervals.tex",
     "paper/depth-filter/native-comparison.tex",
     "paper/depth-filter/audit-tables.tex",
 )
-TEXT_SUFFIXES = {".html", ".csv", ".json", ".jsonl", ".md", ".mjs", ".py", ".sha256", ".tex", ".txt"}
+TEXT_SUFFIXES = {".html", ".csv", ".json", ".jsonl", ".md", ".mjs", ".py", ".sha256", ".start", ".tex", ".txt"}
 
 
 def checksum_list(files):
@@ -96,6 +97,7 @@ def anonymous_source():
     main = (HERE / "main.tex").read_bytes().replace(b"\r\n", b"\n")
     start = main.index(b"\\else", main.index(b"\\title{"))
     main = main[:start] + main[main.index(b"\\fi", start):]
+    main = main.replace(b"\\providecommand{\\showchanges}{1}", b"\\providecommand{\\showchanges}{0}")
     return main.replace(b"   % set to \\anonymousfalse for the camera-ready", b"")
 
 
@@ -120,7 +122,7 @@ def build(seed, output):
             if source.suffix not in TEXT_SUFFIXES | {".gz", ".png"} and source.name not in {".gitattributes", "SHA256", "SHA256SUMS"}:
                 continue
             data = source.read_bytes()
-            if source.suffix in TEXT_SUFFIXES and not name.startswith("replication/reference/"):
+            if source.suffix in TEXT_SUFFIXES and not name.startswith(("replication/reference/", "followup/merger-replay/")):
                 data = data.replace(b"\r\n", b"\n")
             files[PREFIX + name] = data
     raw = ROOT / "followup/results/depth/raw"

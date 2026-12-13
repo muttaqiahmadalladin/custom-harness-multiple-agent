@@ -12,6 +12,15 @@ The command verifies the SHA-256 manifest, works in a fresh temporary directory,
 
 **Content warning.** The refusal study contains benchmark requests and generated content that may be offensive or misleading. The replay runs without displaying those replies. The separate appendix reports aggregate results.
 
+## Root merge replay (Section IV-F and Appendix F)
+
+The review command also checks the 39 new merger calls against the archived
+native traces and verifies the paired scores in Table XIII. For this check
+alone, run `python3 -B followup/merger-replay/audit.py .` here. It uses the
+Python standard library and prints the paired IDs and aggregate metrics.
+Details are in `followup/merger-replay/README.md`. The historical tree totals
+exclude these calls. The generated HTML covers the original studies.
+
 ## Locate a result
 
 | Paper | Evidence and independent checks |
