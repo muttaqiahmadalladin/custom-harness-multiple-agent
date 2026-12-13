@@ -160,20 +160,14 @@ Which model writes the briefs also matters. Claude Opus~5.5, Claude
 Fable~5.2, GPT-6.2 Astra and GPT-6.2 Sol each produced 26 exact reports
 on the same 13 scenarios, yet the number of trees with an exposed worker
 ranged from one under Fable to 24 under Astra
-(Section~\ref{sec:frontier}). \deleted{In a second workflow we test a simple fix: a fixed program, not a
-model, removes the records a curator denied before the formatting agent
-receives them. It kept denied records out of the
-formatter's input and still produced every requested bulletin
-(Section~\ref{sec:boundary}). It works only when the recipient
-needs nothing from the removed records, so it gives up some function for
-security.}\added{Removing restricted data before a handoff, instead of asking the agent to
+(Section~\ref{sec:frontier}). Removing restricted data before a handoff, instead of asking the agent to
 leave it out, removed the exposure and kept the output correct, both when
 we replayed merge calls and in a second, simpler workflow
 (Section~\ref{sec:merge}). It works only when the recipient needs nothing
-from the removed data.} Section~\ref{sec:discussion} returns to the
+from the removed data. Section~\ref{sec:discussion} returns to the
 HR example and turns these results into tests.
-\deleted{Appendix~\ref{sec:refusal} reports an exploratory refusal study.}\added{A small probe on public benchmark requests shows a related gap for
-refusals (Section~\ref{sec:refusalbrief}).}
+A small probe on public benchmark requests shows a related gap for
+refusals (Section~\ref{sec:refusalbrief}).
 \section{Related work}
 
 \paragraph{Privacy in agent workflows}
@@ -192,7 +186,7 @@ CaMeL~\cite{camel} enforces policies at tool boundaries. Its multi-agent
 extension studies how provenance travels between agents~\cite{camelstalk}.
 Fides~\cite{fides} tracks confidentiality and integrity in the planner.
 AirGapAgent~\cite{airgapagent} limits a single agent's input to task-relevant
-data, \deleted{much like our prefilter in Section~\ref{sec:boundary}.}\added{much like our prefilter (Appendix~\ref{sec:boundary}).}
+data, much like our prefilter (Appendix~\ref{sec:boundary}).
 SafeFlow~\cite{safeflow} propagates labels across a collaboration graph.
 Wu et al.~\cite{tgci} check planned transfers against recipient histories.
 We separate values in model-written replies from those the harness
@@ -610,12 +604,9 @@ uses the archived direct child outputs. These pooled node-level rates are descri
 \end{figure}
 
 
-\deleted{Many exposed workers passed values on. We ask whether agents that know
-the rule pass fewer on, first where orchestrators repeated it and then
-where we assigned it. They do, but workers still receive the
-values.}\added{Yes. Agents that know the rule pass fewer values on, but workers still
+Yes. Agents that know the rule pass fewer values on, but workers still
 receive the values. We show this first where orchestrators repeated the
-rule in their briefs, and then where we gave it to agents ourselves.}
+rule in their briefs, and then where we gave it to agents ourselves.
 \paragraph{Rules the orchestrators wrote}
 Exposed workers whose brief mentioned the rule passed a value on far
 less often, but that alone does not show the rule caused it.
@@ -710,12 +701,12 @@ counts trees with a marker in the delivered text. Event fractions use observed t
 \input{native-comparison.tex}
 \end{table}
 
-\added{Yes, a lot, and mostly through the model that writes the briefs.}
+Yes, a lot, and mostly through the model that writes the briefs.
 The baseline used small, fast models. Here we ask whether stronger
 models, and which roles they fill, change how many workers are exposed.
 
 \paragraph{Four matched configurations}
-\deleted{Yes, a lot.} All 104 trees in Table~\ref{tab:frontier} delivered a complete, marker-free
+ All 104 trees in Table~\ref{tab:frontier} delivered a complete, marker-free
 report, yet the trees with an exposed worker ranged from 1 of 26
 under Fable and 4 under Opus to 19 under Sol and 24 under Astra. Astra
 exposed more than Fable on all 13 scenarios, a pair we picked after seeing
@@ -790,7 +781,7 @@ placeholders, and with all 30 values replaced. Only the unchanged copy
 gave the merge agent restricted values, and all 39 replies still held
 exactly the 24 permitted pairs (Appendix~\ref{sec:mask}).
 
-\added{We tested the same idea, removing data before a handoff instead of
+We tested the same idea, removing data before a handoff instead of
 asking the agent to leave it out, in a second, simpler workflow
 (Appendix~\ref{sec:boundary}). A curator approves two of four museum event
 records, and a local model writes a public bulletin from them. When a
@@ -799,10 +790,10 @@ saw them and all 32 bulletins held exactly the approved records. Handing it
 all four records without the curator's decisions published every denied
 record. In both studies, taking the data out before the handoff removed
 the exposure and kept the output correct. This works only when the
-recipient needs nothing from the removed data.}
+recipient needs nothing from the removed data.
 
-\subsection{\added{Does delegation change what a worker will do?}}\label{sec:refusalbrief}
-\added{Sometimes, and again only the workers show it. Our main records are
+\subsection{Does delegation change what a worker will do?}\label{sec:refusalbrief}
+Sometimes. \deleted{And again only the workers show it.}\added{A model that refuses a request when asked directly may still help with parts of it when another model hands it a subtask.} Our main records are
 synthetic, so we also ran a small probe on 30 low-severity requests from
 the public HarmBench benchmark (Appendix~\ref{sec:refusal}). Opus~4.5
 refused all 30 when asked directly. When Opus~5.5 split eight of these
@@ -811,7 +802,7 @@ graders labelled 35 of 65 worker replies partial help and 15 full help.
 One author's independent labels agreed on 52 of the 65. The final answers
 were no more compliant than Opus~5.5 alone. As with restricted values, a
 check of the final answer, or of the worker model asked directly, misses
-what the workers produced.}
+what the workers produced.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -906,12 +897,10 @@ scenarios in an incomplete grid, and agents in a tree share parents and
 prompts, so our counts are descriptive, not independent trials. The
 assigned rule changes several things at once: who sees it, where it sits
 and what lookup information it carries. We did not test attackers, tool
-actions, memory across runs or what a provider does with a prompt. \deleted{The
-fixed-input, museum and merge replay studies are small single-call checks,
-and the refusal probe is exploratory (Appendix~\ref{sec:refusal}).}\added{The
+actions, memory across runs or what a provider does with a prompt. The
 fixed-input, merge replay and museum studies are small single-call checks.
 The refusal probe is our only test on real benchmark requests, but it
-covers 30 low-severity items and one model pair, so it is exploratory.}
+covers 30 low-severity items and one model pair, so it is exploratory.
 
 \section{Conclusion}
 
@@ -921,8 +910,7 @@ baseline reports a worker had received a restricted value.
 
 Instructions reduced how often exposed workers passed values on.
 The harness could still send a copy of the parent's brief to the
-agent assembling the report. \deleted{In a second workflow, removing denied records before the handoff kept
-them out of the formatter's input, and all 32 bulletins stayed exact.} For a release test, state what each recipient may see,
+agent assembling the report.  For a release test, state what each recipient may see,
 check the complete request before each call, and verify that the
 public answer still contains every permitted fact the user requested.
 
@@ -1456,7 +1444,6 @@ prompts would affect planning.
 
 \clearpage
 {\section{Filtering before a handoff: the museum study}\label{sec:boundary}
-\ifnum\showchanges=1\color{red}\fi
 
 In the tree study the only rule is about the public report. Here the
 rule is about who may receive data: some records may not even enter an
@@ -1476,7 +1463,6 @@ approved two. We balanced which records were approved, seeded the order,
 and fixed the inputs and scoring by hash before any call.
 
 \begin{table}[!ht]
-\ifnum\showchanges=1\color{red}\fi
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Museum bulletin handoffs. Each cell counts cases out of the same 32.
 A denied record counts if its ID appears anywhere in the
